@@ -8,7 +8,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "pro_stats_2026.json"
+OUT = ROOT / "data" / "pro_stats_current.json"
 UA = {"User-Agent": "Mozilla/5.0 DRAFT-LAB-pro-stats/1.0"}
 READER = "https://r.jina.ai/http://"
 
@@ -50,7 +50,7 @@ SOURCES = {
         "label": f"LPL {YEAR}",
         "url": f"https://esports.op.gg/lpl/stats/champion?year={YEAR}&hl=en_US",
         "fallback": f"https://esports.op.gg/leagues/LPL/{YEAR}?hl=en_US",
-        "schedule": f"https://esports.op.gg/lpl/schedules?year={YEAR}&month=7",
+        "schedule": f"https://esports.op.gg/lpl/schedules?year={YEAR}&month={datetime.now(timezone.utc).month}",
         "kind": "league",
         "stageHint": "OP.GG current stats view",
     },
