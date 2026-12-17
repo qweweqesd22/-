@@ -136,12 +136,19 @@ def main():
     items = sections["item"]
     systems = sections["system"]
     champions = sections["champion"]
+    changed = (
+        patch != old.get("patch")
+        or champions != old.get("championChanges", [])
+        or items != old.get("itemChanges", [])
+        or systems != old.get("systemChanges", [])
+    )
+    now = datetime.now(timezone.utc)
     data = {
         "schemaVersion": 1,
         "patch": patch,
         "gameVersion": latest_game_version() or old.get("gameVersion", patch),
-        "updatedAt": datetime.now(timezone.utc).date().isoformat(),
-        "syncedAt": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+        "updatedAt": now.date().isoformat() if changed else old.get("updatedAt", now.date().isoformat()),
+        "syncedAt": now.isoformat(timespec="minutes") if changed else old.get("syncedAt", now.isoformat(timespec="minutes")),
         "source": "OP.GG",
         "sourceUrl": OPGG,
         "officialUrl": old.get("officialUrl", ""),
@@ -149,7 +156,7 @@ def main():
         "championChanges": champions,
         "itemChanges": items,
         "systemChanges": systems,
-        "rawText": raw[:120000],
+        "rawText": raw[:120000] if changed else old.get("rawText", raw[:120000]),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
