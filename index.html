@@ -134,6 +134,107 @@ h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.05em;line-height:1.12;margin:
 @media(max-width:1050px){.draft-layout{grid-template-columns:140px minmax(350px,1fr) 140px}.champ-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.shell{padding:15px 14px 35px}}
 @media(max-width:780px){.draft-layout{grid-template-columns:1fr 1fr}.center-pool{grid-column:1/-1;grid-row:1}.team-picks{grid-row:2;grid-template-rows:auto repeat(5,62px)}.champ-grid{grid-template-columns:repeat(7,minmax(0,1fr));max-height:330px}.recommend-layout{grid-template-columns:1fr}.recommend-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.recommend-controls label{margin:0}.recommend-controls select{width:auto;margin:0}.insight-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.shell{padding:11px 9px 28px}.header{margin-bottom:10px}.brand-sub,.patch-pill{display:none}.nav{width:100%;margin-bottom:11px}.nav-btn{padding:9px 11px;font-size:9px}.view-heading{display:block}.heading-note{margin-top:10px;max-width:none}.draft-top{grid-template-columns:1fr 68px 1fr;min-height:62px}.team-banner{padding:9px;font-size:9px;letter-spacing:.05em}.team-mini{gap:2px}.mini-square{width:12px;height:15px}.turn-clock strong{font-size:18px}.ban-row{gap:6px}.ban-slot{width:28px;height:28px;border-radius:6px}.draft-layout{grid-template-columns:1fr 1fr;gap:7px}.center-pool{grid-column:1/-1;grid-row:1}.team-picks{grid-row:2;grid-template-rows:auto repeat(5,51px);gap:4px}.pick-slot{min-height:50px;padding:5px;gap:5px}.pick-slot img{width:32px;height:32px}.pick-slot .pick-name{font-size:8px}.pick-slot .pick-role{font-size:7px}.role-tab{padding:6px 9px;font-size:9px}.champ-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-height:290px}.champ-card{padding:3px}.champ-card span{font-size:7px}.stat-strip{grid-template-columns:1fr 1fr;gap:6px}.stat-card{padding:9px}.stat-card strong{font-size:17px}.panel-body{padding:11px}.panel-head{padding:11px}.stats-toolbar{align-items:flex-start}.segment button{padding:7px 8px;font-size:8px}.composition-grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-bottom:5px}.attr-row{grid-template-columns:75px 1fr 22px}}
+
+/* DRAFT LAB · blue/white liquid-glass refresh */
+:root{color-scheme:light;--bg:#edf5ff;--panel:rgba(255,255,255,.70);--panel2:rgba(255,255,255,.84);--line:rgba(133,166,211,.30);--muted:#6c7f9e;--text:#142744;--blue:#2879e8;--blue2:#1559bd;--red:#d94d78;--red2:#a82e5a;--cyan:#4c9eff;--gold:#a87524}
+body{background:radial-gradient(ellipse at 7% 5%,rgba(151,205,255,.58),transparent 35%),radial-gradient(ellipse at 92% 12%,rgba(193,219,255,.72),transparent 38%),linear-gradient(145deg,#f8fbff 0%,#e9f3ff 48%,#f6f9ff 100%);color:var(--text)}
+.shell{max-width:1600px}
+.brand-mark{background:linear-gradient(145deg,#62b5ff,#2469d4);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(44,119,214,.25)}
+.brand-name{color:#16365f}.brand-sub{color:#7087a9}
+.patch-pill{color:#42658f;border:1px solid rgba(130,167,215,.38);background:rgba(255,255,255,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.btn{border:1px solid rgba(119,157,208,.38);background:rgba(255,255,255,.72);color:#294567;box-shadow:0 3px 12px rgba(39,91,157,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn:hover{border-color:#6da9ef;background:rgba(255,255,255,.94);color:#174f99}
+.btn.primary{background:linear-gradient(135deg,#5bb3ff,#2876e5);border-color:rgba(255,255,255,.85);color:#fff;box-shadow:0 7px 18px rgba(47,126,225,.22)}
+.btn.primary:hover{background:linear-gradient(135deg,#72c0ff,#3988f0)}
+.nav{border:1px solid rgba(136,171,215,.34);background:rgba(255,255,255,.56);box-shadow:0 8px 25px rgba(53,105,170,.08);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.nav-btn{color:#627b9e}
+.nav-btn:hover{background:rgba(96,157,231,.11);color:#174f99}
+.nav-btn.active{background:linear-gradient(115deg,#66baff,#2874df);color:#fff;box-shadow:0 5px 15px rgba(45,117,210,.22)}
+.eyebrow{color:#347fd4}
+h1{color:#142e50}
+.subtext{color:#7185a2}
+.heading-note{border:1px solid rgba(132,169,214,.35);background:rgba(255,255,255,.56);color:#5d7392;box-shadow:0 5px 18px rgba(53,105,170,.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.heading-note b{color:#276bbd}
+.panel{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.92);box-shadow:0 16px 42px rgba(50,94,150,.11),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%)}
+.panel-head{border-bottom:1px solid rgba(130,164,208,.20)}
+.panel-title{color:#19385e}.panel-kicker{color:#8296b3}
+.draft-top{border:1px solid rgba(255,255,255,.95);box-shadow:0 9px 24px rgba(40,94,157,.10)}
+.team-banner.blue{background:linear-gradient(105deg,#378ee9,#78c7ff)}
+.team-banner.red{background:linear-gradient(105deg,#ed8cac,#d94d78)}
+.turn-clock{background:rgba(255,255,255,.90);border-left:1px solid rgba(115,157,207,.22);border-right:1px solid rgba(115,157,207,.22);color:#1d426e}
+.turn-clock span{color:#6f86a7}
+.ban-slot{border:1px solid rgba(80,142,214,.58);background:rgba(255,255,255,.68);box-shadow:0 3px 9px rgba(44,96,158,.08)}
+.ban-slot.red{border-color:rgba(216,100,143,.60)}
+.ban-slot.empty:after{background:#8da5c3}
+.ban-slot .ban-x{background:rgba(20,44,78,.34)}
+.team-picks-head{color:#345575}.team-picks-head small{color:#8297b4}
+.pick-slot{border:1px solid rgba(132,165,207,.28);background:linear-gradient(120deg,rgba(255,255,255,.91),rgba(234,244,255,.72));box-shadow:0 3px 10px rgba(49,99,157,.05)}
+.pick-slot.blue-slot{border-left:3px solid #4b9cf0}.pick-slot.red-slot{border-right:3px solid #df7096}
+.pick-slot img{background:#e4effc}
+.pick-slot .pick-name{color:#244568}.pick-slot .pick-role{color:#8094b0}.pick-slot .pick-placeholder{color:#9aabc0}.pick-slot .slot-index{color:#8ba0bc}
+.role-tab{border-right-color:rgba(117,151,193,.38);color:#587392}
+.role-tab.active{color:#2377d5;text-shadow:none}
+.search{border:1px solid rgba(120,159,207,.42);background:rgba(255,255,255,.76);color:#19385e;box-shadow:inset 0 1px 3px rgba(35,76,125,.04)}
+.search::placeholder{color:#94a5bc}
+.search:focus{border-color:#58a4f3;box-shadow:0 0 0 3px rgba(71,151,235,.14)}
+.pool-meta{color:#8094af}
+.champ-card{border:1px solid rgba(128,162,205,.32);background:rgba(255,255,255,.75);color:#244568;box-shadow:0 3px 10px rgba(46,91,146,.06)}
+.champ-card:hover{border-color:#68aaf0;background:rgba(255,255,255,.98);box-shadow:0 8px 20px rgba(48,119,197,.18)}
+.champ-card img{background:#e4effb}
+.champ-card span{color:#29496d}
+.champ-card:disabled{opacity:.28}
+.next-turn{border:1px solid rgba(133,166,208,.35);background:rgba(255,255,255,.78);color:#53708f}
+.next-turn.blue{background:linear-gradient(110deg,#d8edff,#edf7ff);border-color:#acd3f7;color:#2467ad}
+.next-turn.red{background:linear-gradient(110deg,#ffe5ed,#fff2f6);border-color:#f1b5c8;color:#a43e66}
+.draft-actions small{color:#8093ad}
+.stat-card{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.68);box-shadow:0 8px 20px rgba(49,96,151,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.stat-card span{color:#758ba9}.stat-card strong{color:#1d416b}.stat-card small{color:#8da0ba}
+.segment{background:rgba(255,255,255,.66);border:1px solid rgba(131,164,207,.34)}
+.segment button{color:#6d82a0}
+.segment button.active{background:linear-gradient(110deg,#62b5fa,#327be0);color:white}
+.select-dark{background:rgba(255,255,255,.82);color:#29496d;border:1px solid rgba(126,160,205,.42)}
+.table-wrap{border:1px solid rgba(130,164,207,.30)}
+.stats-table th{background:rgba(225,239,255,.88);color:#6e84a3}
+.stats-table td{border-top:1px solid rgba(132,165,207,.19);color:#355575}
+.stats-table tbody tr:hover{background:rgba(212,233,255,.52)}
+.role-badge{color:#4778ad;background:#e6f1ff}
+.rate{color:#2678ce!important}.good{color:#24956d!important}.low{color:#c64f6d!important}
+.source-note{color:#8295b0}
+.source-links a{color:#286fb9;border:1px solid rgba(115,158,211,.34);background:rgba(255,255,255,.70)}
+.source-links a:hover{background:#e7f3ff;border-color:#80b4ec}
+.insight-card,.recommend-controls,.recommend-item,.comp-team{border:1px solid rgba(255,255,255,.94);background:rgba(255,255,255,.68);box-shadow:0 8px 22px rgba(48,94,148,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.insight-card h3,.comp-team h3{color:#244568}
+.insight-card p,.recommend-controls label{color:#7186a4}
+.recommend-item strong{color:#244568}.recommend-item p{color:#758aa7}
+.score-pill{border:1px solid #b7d8f8;color:#276eb6;background:#e8f4ff}
+.attr-row span{color:#7288a6}.attr-track{background:#dce9f8}.attr-row b{color:#355779}
+.comp-team.red .attr-track i{background:linear-gradient(90deg,#e28ba9,#efb0c4)}
+.archetype{border:1px solid #c5ddf6;background:#edf6ff;color:#3976b5}
+.comp-notes{border:1px solid rgba(128,164,208,.34);background:rgba(255,255,255,.70);color:#647d9e;box-shadow:0 8px 20px rgba(49,96,151,.06)}
+.comp-notes strong{color:#286eb8}
+.empty{color:#91a3ba}
+.toast{background:rgba(255,255,255,.94);color:#1f4f82;box-shadow:0 10px 30px rgba(35,78,130,.18);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(18px)}
+.footer{color:#879ab4}
+.champ-intel{position:fixed;z-index:90;width:min(318px,calc(100vw - 24px));max-height:min(72vh,560px);overflow:auto;padding:13px;border:1px solid rgba(255,255,255,.96);border-radius:17px;background:rgba(250,253,255,.88);box-shadow:0 18px 48px rgba(31,76,132,.22),inset 0 1px 0 white;backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);color:#244568;opacity:0;visibility:hidden;transform:translateY(7px) scale(.985);transition:opacity .14s ease,transform .14s ease,visibility .14s}
+.champ-intel.visible{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.intel-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(126,164,211,.22)}
+.intel-head img{width:48px;height:48px;object-fit:cover;border-radius:11px;box-shadow:0 4px 12px rgba(40,90,150,.15)}
+.intel-title{font-size:13px;font-weight:900;color:#1d3e65}.intel-meta{font:8px "DM Mono",monospace;color:#8095b1;margin-top:4px}
+.intel-status{margin-left:auto;align-self:flex-start;border-radius:99px;padding:5px 8px;font-size:8px;font-weight:900;white-space:nowrap;background:#e2f2ff;color:#2672bd;border:1px solid #c5e3ff}
+.intel-status.good{background:#e2f8ef;color:#21845e;border-color:#bcebd6}
+.intel-status.warn{background:#fff2df;color:#9b6a20;border-color:#f3ddb5}
+.intel-section{padding:9px 0 0}
+.intel-label{font:8px "DM Mono",monospace;letter-spacing:.10em;color:#7790af;margin-bottom:5px}
+.intel-reason{font-size:9px;line-height:1.58;color:#3e5d7f;margin:3px 0}
+.intel-reason:before{content:"•";color:#4c9ae8;font-weight:900;margin-right:6px}
+.intel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
+.intel-stat{border:1px solid rgba(126,164,211,.22);background:rgba(232,243,255,.72);border-radius:9px;padding:7px 6px;text-align:center}
+.intel-stat strong{display:block;font:800 11px "DM Mono",monospace;color:#276db3}
+.intel-stat span{display:block;font-size:7px;color:#8195af;margin-top:3px}
+.intel-foot{border-top:1px solid rgba(126,164,211,.20);margin-top:9px;padding-top:7px;font-size:7px;line-height:1.5;color:#8a9db5}
+@media(max-width:780px){.champ-intel{width:min(300px,calc(100vw - 20px));max-height:58vh}}
+@media(max-width:560px){.champ-intel{width:calc(100vw - 20px);left:10px!important;right:10px;top:auto!important;bottom:10px;max-height:52vh;transform:translateY(8px)}.champ-intel.visible{transform:translateY(0)}}
+
 </style>
 </head>
 <body>
@@ -212,6 +313,7 @@ h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.05em;line-height:1.12;margin:
 
   <footer class="footer"><span>© DRAFT LAB · 비공식 팬 제작 분석 도구. Riot Games와 제휴·승인된 서비스가 아닙니다.</span><span>챔피언 이미지: Riot Data Dragon · 프로 통계는 출처 및 집계 시점 표시</span></footer>
 </div>
+<div class="champ-intel" id="champIntel" role="tooltip" aria-live="polite"></div>
 <div class="toast" id="toast"></div>
 <script>
 const CDN='https://ddragon.leagueoflegends.com/cdn/';
@@ -259,7 +361,79 @@ function selectChampion(id){const step=currentStep();if(!step){toast('밴픽이 
 function renderBanSlots(team){const entries=state.entries.filter(e=>e.team===team&&e.kind==='ban');const el=$(team+'Bans');el.innerHTML=Array.from({length:5},(_,i)=>{const e=entries[i],c=e&&entryChamp(e);return '<div class="ban-slot '+(team==='red'?'red ':'')+(c?'':'empty')+'">'+(c?'<img src="'+img(c.id)+'" alt="'+c.name+'"><span class="ban-x">×</span>':'')+'</div>'}).join('')}
 function renderPickSlots(team){const entries=state.entries.filter(e=>e.team===team&&e.kind==='pick');const title=team==='blue'?'BLUE PICKS':'RED PICKS';let html='<div class="team-picks-head"><span>'+title+'</span><small>'+entries.length+'/5</small></div>';html+=Array.from({length:5},(_,i)=>{const e=entries[i],c=e&&entryChamp(e);return '<div class="pick-slot '+(team==='blue'?'blue-slot':'red-slot')+'"><span class="slot-index">'+(i+1)+'</span>'+(c?'<img src="'+img(c.id)+'" alt=""><div style="min-width:0"><div class="pick-name">'+c.name+'</div><div class="pick-role">'+LANE_KO[primaryRole(c)]+'</div></div>':'<span class="pick-placeholder">챔피언 대기</span>')+'</div>'}).join('');$(team+'Picks').innerHTML=html}
 function renderDraft(){renderBanSlots('blue');renderBanSlots('red');renderPickSlots('blue');renderPickSlots('red');const step=currentStep(),n=state.entries.length+1;$('clockStep').textContent=String(n).padStart(2,'0')+' / 20';$('clockPhase').textContent=step?(step[0]==='ban'?'BAN PHASE':'PICK PHASE'):'COMPLETE';$('currentTurnText').textContent=step?(step[1]==='blue'?'블루팀':'레드팀')+' '+(step[0]==='ban'?'밴':'픽')+' 차례':'밴픽 완료';$('draftProgress').textContent=state.entries.length+' / 20 단계 완료';$('nextTurn').textContent=step?(step[1]==='blue'?'블루팀':'레드팀')+' 차례입니다 · '+(step[0]==='ban'?'챔피언 밴':'챔피언 픽'):'모든 밴픽이 완료됐습니다.';$('nextTurn').className='next-turn '+(step?step[1]:'');$('undoBtn').disabled=!state.entries.length;$('champSearch').disabled=!step;renderChampions()}
-function renderChampions(){const q=state.search.trim().toLowerCase(),step=currentStep();const list=state.champions.filter(c=>(state.role==='ALL'||champRoles(c).includes(state.role))&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));$('champCount').textContent=list.length+' CHAMPIONS';$('poolCount').textContent=state.version?'PATCH '+state.version:'DATA';$('champGrid').innerHTML=list.map(c=>{const used=state.entries.some(e=>norm(e.champId)===norm(c.id));return '<button class="champ-card" data-id="'+c.id+'" '+(!step||used?'disabled':'')+'><img loading="lazy" src="'+img(c.id)+'" alt="'+c.name+'"><span>'+c.name+'</span></button>'}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';$('champGrid').querySelectorAll('[data-id]:not(:disabled)').forEach(b=>b.addEventListener('click',()=>selectChampion(b.dataset.id)))}
+
+function safeText(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function matchupReasons(candidate,enemies){
+ const cp=profile(candidate),out=[];
+ enemies.forEach(enemy=>{
+  const ep=profile(enemy),name=enemy.name;
+  if(cp[0]>=4&&ep[0]<=2.5)out.push(name+'처럼 사거리가 짧은 상대에게 거리 우위를 활용해 안전하게 견제할 수 있습니다.');
+  if(cp[7]>=4&&ep[7]<=2)out.push(name+'보다 기동성이 높아 스킬 회피나 측면 진입을 노릴 여지가 있습니다.');
+  if(cp[11]>=3&&ep[2]>=4)out.push(name+'의 진입에 맞춰 아군 핵심 딜러를 보호하거나 교전을 끊는 역할을 맡을 수 있습니다.');
+  if(cp[2]>=4&&ep[11]<=1.5)out.push(name+'의 후방을 압박하는 진입 선택지가 될 수 있습니다.');
+ });
+ return [...new Set(out)].slice(0,2);
+}
+function synergyReasons(candidate,allies){
+ const cp=profile(candidate),out=[];
+ allies.forEach(ally=>{
+  const explicit=SYNERGIES.find(x=>(norm(x.a)===norm(candidate.id)&&norm(x.b)===norm(ally.id))||(norm(x.b)===norm(candidate.id)&&norm(x.a)===norm(ally.id)));
+  if(explicit){out.push(ally.name+'와의 대표 연계: '+explicit.text+'.');return}
+  const ap=profile(ally);
+  if(cp[5]>=4&&ap[2]>=4)out.push(ally.name+'의 진입 이후 '+candidate.name+'의 지역 장악·광역 압박을 이어가기 좋습니다.');
+  else if(cp[2]>=4&&ap[9]>=4)out.push(ally.name+'의 후속 피해와 '+candidate.name+'의 진입을 연계할 수 있습니다.');
+  else if(cp[11]>=4&&ap[9]>=4)out.push(ally.name+'처럼 화력이 중요한 아군을 '+candidate.name+'의 보호 능력으로 보조할 수 있습니다.');
+  else if(cp[0]>=4&&ap[11]>=3)out.push(ally.name+'의 보호를 받으며 '+candidate.name+'이 사거리 기반 지속 화력을 유지하기 좋습니다.');
+ });
+ return [...new Set(out)].slice(0,2);
+}
+function hideChampionIntel(){const tip=$('champIntel');if(tip)tip.classList.remove('visible')}
+function showChampionIntel(id,card){
+ const tip=$('champIntel'),candidate=champ(id),step=currentStep();
+ if(!tip||!candidate||!state.stats)return;
+ const comp=state.stats.competitions[state.competition],team=step?.[1]||'blue',kind=step?.[0]||'pick';
+ const own=teamPicks(team),enemy=teamPicks(team==='blue'?'red':'blue');
+ const roles=champRoles(candidate),role=state.role!=='ALL'&&roles.includes(state.role)?state.role:primaryRole(candidate);
+ const stat=statFor(comp,candidate.id),m=stat?metrics(comp,stat):null;
+ const pickNumber=own.length+1;
+ const scored=recommendationScore(candidate,comp,role,team,pickNumber);
+ const matchups=matchupReasons(candidate,enemy),synergies=synergyReasons(candidate,own);
+ let status='상황별 후보',statusClass='warn';
+ if(kind==='ban'){status='밴 고려';statusClass=(m?.banRate||0)>=20?'good':'warn'}
+ else if(pickNumber<=2&&scored.score>=28){status='선픽 추천';statusClass='good'}
+ else if(matchups.length||synergies.length){status='조합 시너지';statusClass='good'}
+ else if(pickNumber<=2&&roles.length>1){status='범용 선픽 후보';statusClass='good'}
+ const reasons=[];
+ if(kind==='ban'){
+  reasons.push((m?.banRate!=null?'선택한 대회 밴률 '+pct(m.banRate)+'로 밴 우선도를 참고할 수 있습니다.':'선택한 대회의 밴 집계가 없어 챔피언 특성 중심으로 판단해야 합니다.'));
+  if(m?.pickRate!=null)reasons.push('픽률 '+pct(m.pickRate)+' · 승률 '+pct(m.winRate)+'도 함께 비교하세요.');
+ }else{
+  reasons.push((roles.length>1?'멀티 포지션: '+roles.map(r=>LANE_KO[r]).join(' / ')+'로 상대가 라인을 확정하기 어렵게 만들 수 있습니다.':'현재 선택 라인 '+LANE_KO[role]+'에 맞춘 후보입니다.'));
+  if(pickNumber<=2)reasons.push(m?'초반 픽 단계입니다. 대회 우선도와 라인 유연성을 함께 보는 것이 좋습니다.':'대회 집계 표본이 없어 범용성과 팀 조합을 중심으로 평가합니다.');
+  else if(enemy.length===0)reasons.push('상대 픽이 아직 없어 특정 챔피언 카운터보다 전체 조합 균형을 우선합니다.');
+ }
+ const matchupHtml=matchups.length?matchups.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join(''):'<div class="intel-reason">'+(enemy.length?'현재 상대 픽과 뚜렷한 속성상 우위가 확인되지 않았습니다.':'상대 픽이 들어오면 대응 근거를 이곳에 표시합니다.')+'</div>';
+ const synergyHtml=synergies.length?synergies.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join(''):'<div class="intel-reason">'+(own.length?'현재 아군 픽과 명시적인 시너지 규칙은 없지만 역할·속성 보완을 함께 확인하세요.':'아군 픽이 추가되면 연계와 역할 보완을 분석합니다.')+'</div>';
+ const statsHtml=m?'<div class="intel-stats"><div class="intel-stat"><strong>'+pct(m.pickRate)+'</strong><span>픽률</span></div><div class="intel-stat"><strong>'+pct(m.banRate)+'</strong><span>밴률</span></div><div class="intel-stat"><strong>'+pct(m.winRate)+'</strong><span>승률</span></div></div>':'<div class="intel-reason">선택한 대회 통계 표본에 포함되지 않은 챔피언입니다.</div>';
+ tip.innerHTML='<div class="intel-head"><img src="'+img(candidate.id)+'" alt=""><div><div class="intel-title">'+safeText(candidate.name)+'</div><div class="intel-meta">'+LANE_KO[role]+' · '+roles.length+' POSITION FLEX</div></div><span class="intel-status '+statusClass+'">'+status+'</span></div>'+
+ '<div class="intel-section"><div class="intel-label">'+(kind==='ban'?'BAN PRIORITY':'PICK POINT')+'</div>'+reasons.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join('')+'</div>'+
+ '<div class="intel-section"><div class="intel-label">VS OPPONENT PICKS · 상대 픽 대응</div>'+matchupHtml+'</div>'+
+ '<div class="intel-section"><div class="intel-label">TEAM SYNERGY · 아군 조합</div>'+synergyHtml+'</div>'+
+ '<div class="intel-section"><div class="intel-label">'+safeText(comp.label)+' · PRO DATA</div>'+statsHtml+'</div>'+
+ '<div class="intel-foot">추천은 현재 픽 순서·대회 집계·챔피언 전술 속성을 결합한 참고 지표입니다. 직접적인 라인전 상성 승률이나 실제 경기 예측값은 아닙니다.</div>';
+ tip.classList.remove('visible');
+ tip.style.visibility='hidden';tip.style.display='block';tip.style.left='12px';tip.style.top='12px';
+ const rect=card.getBoundingClientRect(),box=tip.getBoundingClientRect(),mobile=window.matchMedia('(max-width:560px)').matches;
+ if(mobile){tip.style.left='10px';tip.style.top='auto';tip.style.bottom='10px'}
+ else{
+  const left=rect.right+box.width+18<window.innerWidth?rect.right+10:Math.max(12,rect.left-box.width-10);
+  const top=Math.max(12,Math.min(rect.top,window.innerHeight-box.height-12));
+  tip.style.left=left+'px';tip.style.top=top+'px';tip.style.bottom='auto';
+ }
+ tip.style.visibility='';requestAnimationFrame(()=>tip.classList.add('visible'));
+}
+
+function renderChampions(){const q=state.search.trim().toLowerCase(),step=currentStep();const list=state.champions.filter(c=>(state.role==='ALL'||champRoles(c).includes(state.role))&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));$('champCount').textContent=list.length+' CHAMPIONS';$('poolCount').textContent=state.version?'PATCH '+state.version:'DATA';$('champGrid').innerHTML=list.map(c=>{const used=state.entries.some(e=>norm(e.champId)===norm(c.id));return '<button class="champ-card" data-id="'+c.id+'" '+(!step||used?'disabled':'')+'><img loading="lazy" src="'+img(c.id)+'" alt="'+safeText(c.name)+'"><span>'+safeText(c.name)+'</span></button>'}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';$('champGrid').querySelectorAll('[data-id]:not(:disabled)').forEach(b=>{b.addEventListener('click',()=>{hideChampionIntel();selectChampion(b.dataset.id)});b.addEventListener('pointerenter',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('pointerleave',hideChampionIntel);b.addEventListener('focus',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('blur',hideChampionIntel)})}
 function statFor(comp,id){return comp.champions.find(x=>norm(x.id)===norm(id))}
 function metrics(comp,s){if(comp===state.stats?.competitions?.worlds2026){const p=s.picks/comp.games*100,b=s.bans==null?null:s.bans/comp.games*100,w=s.picks?(s.wins/s.picks*100):null;return {pickRate:p,banRate:b,winRate:w,presence:b==null?null:p+b}}return {pickRate:s.pickRate,banRate:s.banRate,winRate:s.winRate,presence:s.pickRate==null||s.banRate==null?null:s.pickRate+s.banRate}} 
 function pct(v){return v==null?'—':v.toFixed(1)+'%'}
