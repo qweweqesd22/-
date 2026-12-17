@@ -10,7 +10,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
@@ -31,18 +31,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Set up Python
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor != 'github-actions[bot]')
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Sync latest OP.GG patch notes
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor != 'github-actions[bot]')
         continue-on-error: true
         run: python scripts/sync_patch_notes.py
-      - name: Commit updated patch notes
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Sync OP.GG tournament and league pick-ban stats
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor != 'github-actions[bot]')
+        continue-on-error: true
+        run: python scripts/sync_pro_stats.py
+      - name: Commit updated OP.GG snapshots
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor != 'github-actions[bot]')
         run: |
-          git add data/patch_notes.json
+          git add data/patch_notes.json data/pro_stats_2026.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
