@@ -192,6 +192,14 @@ def parse_stats_page(text, key, meta, champion_map):
     rows = list(unique.values())
     if not rows:
         return None
+    if not phase:
+        phase = {
+            "ewc2026": "Group B · OP.GG 기본 선택 구간",
+            "worlds2026": "Play-In · OP.GG 기본 선택 구간",
+            "msi2026": "Play-In · OP.GG 기본 선택 구간",
+            "lck2026": "2026 LCK · OP.GG 기본 리그 구간",
+            "lpl2026": "2026 LPL · OP.GG 기본 리그 구간",
+        }.get(key, "OP.GG 기본 선택 구간")
     games = parse_game_count(text, rows)
     if games:
         for row in rows:
@@ -215,6 +223,7 @@ def parse_stats_page(text, key, meta, champion_map):
         "blueWinRate": None,
         "dateRange": date_range,
         "phase": phase,
+        "scopeNote": "OP.GG 챔피언 통계 페이지에서 현재 기본 선택된 단계/스플릿의 스냅샷입니다. 전체 대회·연간 누적과 다를 수 있습니다.",
         "kind": meta["kind"],
         "champions": rows,
         "sources": [
@@ -297,14 +306,20 @@ def main():
     if not success:
         raise RuntimeError("No OP.GG tournament statistics were parsed. Existing data snapshot preserved. " + "; ".join(errors))
 
-    # Build a count-weighted 2026 cross-event meta only from rows with real game counts.
+    # Build an event-balanced 2026 meta so LCK/LPL's larger samples do not
+    # drown out the international tournaments. Missing champions in a full
+    # OP.GG table count as zero picks/bans for that event.
     aggregate = {}
     total_games = 0
+    included = []
+    rate_comps = []
     for key in SOURCES:
         comp = comps.get(key)
         if not comp or not comp.get("games"):
             continue
+        rate_comps.append((key, comp))
         total_games += comp["games"]
+        included.append(key)
         for row in comp.get("champions", []):
             item = aggregate.setdefault(row["id"], {
                 "id": row["id"], "name": row["name"], "role": row.get("role", ""),
@@ -315,28 +330,38 @@ def main():
             item["wins"] += row.get("wins") or 0
             item["losses"] += row.get("losses") or 0
             item["roles"] = sorted(set(item["roles"] + row.get("roles", [])))
+
     combined_rows = []
     for row in aggregate.values():
-        row["pickRate"] = row["picks"] / total_games * 100 if total_games else None
-        row["banRate"] = row["bans"] / total_games * 100 if total_games else None
+        by_event = []
+        for key, comp in rate_comps:
+            event_row = next((x for x in comp.get("champions", []) if x["id"] == row["id"]), None)
+            by_event.append(event_row)
+        pick_values = [(event_row or {}).get("pickRate") or 0 for event_row in by_event]
+        ban_values = [(event_row or {}).get("banRate") or 0 for event_row in by_event]
+        event_count = len(rate_comps)
+        row["pickRate"] = sum(pick_values) / event_count if event_count else None
+        row["banRate"] = sum(ban_values) / event_count if event_count else None
         picked_games = row["wins"] + row["losses"]
         row["winRate"] = row["wins"] / picked_games * 100 if picked_games else None
-        row["presence"] = (row["pickRate"] or 0) + (row["banRate"] or 0) if total_games else None
+        row["presence"] = (row["pickRate"] or 0) + (row["banRate"] or 0) if event_count else None
         combined_rows.append(row)
     combined_rows.sort(key=lambda x: ((x["pickRate"] or 0) + (x["banRate"] or 0) * .75), reverse=True)
-    meta_key = f"meta{YEAR}"
-    comps[meta_key] = {
-        "label": "2026 통합 프로 메타",
+    comps["meta2026"] = {
+        "label": "2026 OP.GG 선택 구간 종합 메타",
         "shortLabel": "2026 META",
-        "sourceLabel": "OP.GG Esports · EWC + Worlds + MSI + LCK + LPL",
+        "sourceLabel": "OP.GG Esports · 5개 대회/리그 균등 가중 평균",
         "games": total_games,
         "championsPicked": sum(1 for x in combined_rows if x["picks"] > 0),
         "blueWinRate": None,
-        "dateRange": "2026 시즌 · 대회별 경기 수 가중 집계",
-        "phase": "All events · count-weighted",
+        "dateRange": "각 OP.GG 페이지의 기본 선택 구간 · 2026",
+        "phase": "EWC · Worlds · MSI · LCK · LPL · event-balanced",
+        "scopeNote": "각 페이지의 기본 선택 구간만 포함합니다. EWC/Worlds/MSI의 모든 스테이지와 LCK/LPL의 모든 스플릿을 합친 연간 전체 통계라고 단정하지 않습니다.",
+        "includedCompetitions": included,
+        "weighting": "각 대회·리그의 픽률과 밴률을 동일 비중으로 평균. 승률은 선택 경기 수 기준으로 합산.",
         "kind": "combined",
         "champions": combined_rows,
-        "sources": [{"label": SOURCES[k]["label"] + " 챔피언 통계", "url": SOURCES[k]["url"]} for k in SOURCES],
+        "sources": [{"label": SOURCES[k]["label"] + " 챔피언 통계", "url": SOURCES[k]["url"]} for k, comp in rate_comps],
     }
     data = {
         "schemaVersion": 3,
@@ -350,7 +375,7 @@ def main():
         "source": "OP.GG Esports",
         "methodology": "각 대회·리그의 챔피언별 픽/밴 횟수와 비율을 OP.GG에서 수집합니다. 통합 메타는 경기 수 가중 집계이며, 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
         "competitions": comps,
-        "sync": {"successfulSources": success, "errors": errors, "schedule": "hourly"},
+        "sync": {"successfulSources": success, "errors": errors, "schedule": "every 30 minutes"},
     }
     # Avoid a needless commit/deploy every hour when OP.GG has not changed.
     comparable = dict(data)
