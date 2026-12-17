@@ -496,7 +496,7 @@ h1{color:#142e50}
   </section>
 
   <section class="view" id="view-firstpick">
-    <div class="view-heading"><div><div class="eyebrow">FIRST PICK LAB</div><h1>선픽 추천</h1><p class="subtext">대회 우선도와 라인 적합성, 현재 우리 팀 조합의 부족한 역할을 함께 고려합니다.</p></div><div class="heading-note"><b>추천 점수 구성</b><br>프로 대회 픽·밴 우선도 + 라인 유연성 + 조합 보완도. 실제 승률 예측 모델이 아니라 근거를 보여주는 추천 보조 지표입니다.</div></div>
+    <div class="view-heading"><div><div class="eyebrow">FIRST PICK LAB</div><h1>선픽 추천</h1><p class="subtext">대회 우선도와 라인 적합성, 현재 우리 팀 조합의 부족한 역할을 함께 고려합니다.</p></div><div class="heading-note"><b>추천 점수 구성</b><br>5개 대회·리그 평균 픽률·밴률 + 승률 + 멀티 포지션 유연성 + 조합 보완도 + 최신 패치. 실제 승률 예측 모델이 아니라 근거를 보여주는 추천 보조 지표입니다.</div></div>
     <div class="recommend-layout">
       <div class="recommend-controls"><label for="recommendComp">통계 기준</label><select class="select-dark" id="recommendComp"><option value="meta2026">2026 통합 메타</option><option value="ewc2026">EWC 2026</option><option value="worlds2026">월즈 2026</option><option value="msi2026">MSI 2026</option><option value="lck2026">LCK 2026</option><option value="lpl2026">LPL 2026</option></select><label for="recommendRole">추천 라인</label><select class="select-dark" id="recommendRole"><option value="TOP">탑</option><option value="JUNGLE">정글</option><option value="MID">미드</option><option value="ADC">원딜</option><option value="SUPPORT">서포터</option></select><button class="btn primary" id="recommendRefresh" style="width:100%">추천 갱신</button><p class="source-note">선픽은 밴픽 등장률·승률·멀티 포지션을 더 반영하고, 아군 픽이 쌓이면 조합 보완 점수도 함께 계산합니다. 데이터는 서버 30분 동기화, 화면은 10분마다 최신 스냅샷을 확인합니다.</p></div>
       <div class="recommend-list" id="recommendResults"><div class="empty">통계 데이터를 불러오는 중입니다.</div></div>
