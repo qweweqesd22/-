@@ -260,6 +260,7 @@ def parse_summary_rankings(text, key, meta, champion_map):
     }
 
 def main():
+    now = datetime.now(timezone.utc)
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"competitions": {}}
     version, champion_map = fetch_champion_map()
     comps = dict(old.get("competitions", {}))
