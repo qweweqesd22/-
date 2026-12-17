@@ -40,3 +40,23 @@ for src in srcs:
     pos+=len(term);count+=1
  except Exception as e:
   print("[CHUNK_ERROR]",src,str(e))
+
+query = """
+query ListChampionStatisticsBySerieId($serieId: ID!, $teamId: ID, $championId: ID, $playerId: ID) {
+  championStatisticsBySerie(serieId: $serieId, teamId: $teamId, championId: $championId, playerId: $playerId) {
+    tournamentId championId bans presence position games wins loses winRate kda kills deaths assists
+    wardsPlaced wardsKilled dpm dtpm gpm cspm dpgr firstBlood firstTower
+  }
+}
+"""
+body=json.dumps({"operationName":"ListChampionStatisticsBySerieId","variables":{"serieId":"741"},"query":query}).encode()
+req=urllib.request.Request("https://esports.op.gg/matches/graphql",data=body,headers={
+ **headers,"Content-Type":"application/json","Origin":"https://esports.op.gg",
+ "Referer":"https://esports.op.gg/worlds/stats/champion?hl=en_US"
+})
+try:
+ with urllib.request.urlopen(req,timeout=30) as r:
+  result=r.read().decode("utf-8","replace")
+  print("[GRAPHQL]",r.status,r.headers.get("Content-Type"),len(result),result[:6000])
+except Exception as e:
+ print("[GRAPHQL_ERROR]",type(e).__name__,str(e))
