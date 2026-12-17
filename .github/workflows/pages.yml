@@ -36,10 +36,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Probe direct OP.GG access
-        if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
-        continue-on-error: true
-        run: python scripts/probe_opgg.py
       - name: Sync latest OP.GG patch notes
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor != 'github-actions[bot]')
         continue-on-error: true
@@ -55,7 +51,9 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: sync latest OP.GG patch notes"
+            git commit -m "chore: sync latest OP.GG snapshots"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
       - name: Configure GitHub Pages
