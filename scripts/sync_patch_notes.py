@@ -27,6 +27,13 @@ def clean(line):
     line = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", line)
     return re.sub(r"\s+", " ", line).strip(" #|")
 
+def latest_game_version():
+    try:
+        versions = json.loads(get_text("https://ddragon.leagueoflegends.com/api/versions.json"))
+        return versions[0] if versions else ""
+    except Exception:
+        return ""
+
 def main():
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     raw = ""
@@ -100,10 +107,11 @@ def main():
 
     # OP.GG sometimes renders the status text without the "Image:" prefix.
     # Keep the previous trusted champion mapping if the page format changes.
-    if not changes:
+    same_patch = patch == old.get("patch")
+    if not changes and same_patch:
         changes = old.get("championChanges", [])
     if not changes:
-        raise RuntimeError("Patch note page was fetched, but champion changes were not parsed")
+        raise RuntimeError("Patch note page was fetched, but champion changes were not parsed; keeping previous snapshot")
 
     # Keep stable champion IDs from the previous snapshot where names match.
     old_by_name = {x.get("name"): x.get("id", "") for x in old.get("championChanges", [])}
@@ -114,7 +122,7 @@ def main():
     data = {
         "schemaVersion": 1,
         "patch": patch,
-        "gameVersion": old.get("gameVersion", patch),
+        "gameVersion": latest_game_version() or old.get("gameVersion", patch),
         "updatedAt": datetime.now(timezone.utc).date().isoformat(),
         "syncedAt": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "source": "OP.GG",
@@ -122,8 +130,8 @@ def main():
         "officialUrl": old.get("officialUrl", ""),
         "summary": f"OP.GG 최신 패치 {patch} · 챔피언 변경 {len(changes)}개",
         "championChanges": changes,
-        "itemChanges": old.get("itemChanges", []),
-        "systemChanges": old.get("systemChanges", []),
+        "itemChanges": old.get("itemChanges", []) if same_patch else [],
+        "systemChanges": old.get("systemChanges", []) if same_patch else [],
         "rawText": raw[:120000],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
