@@ -473,7 +473,7 @@ h1{color:#142e50}
       <div class="patch-metric"><span>최신 패치</span><strong id="patchVersionLabel">불러오는 중</strong></div>
       <div class="patch-metric"><span>챔피언 변경</span><strong id="patchChampionCount">—</strong></div>
       <div class="patch-metric"><span>아이템 변경</span><strong id="patchItemCount">—</strong></div>
-      <div class="patch-metric"><span>마지막 확인</span><strong id="patchDateLabel">—</strong></div>
+      <div class="patch-metric"><span>기타 변경</span><strong id="patchOtherCount">—</strong></div>
     </div>
     <div class="panel">
       <div class="panel-head"><div><div class="panel-title">PATCH CHANGELOG</div><div class="panel-kicker">CHAMPION · ITEM · SYSTEM</div></div><span class="patch-pill" id="patchSyncStatus">OP.GG SYNC</span></div>
@@ -656,7 +656,7 @@ function renderPatchNotes(){
  $('patchVersionLabel').textContent='V '+(d.patch||'—');
  $('patchChampionCount').textContent=champions.length+'종';
  $('patchItemCount').textContent=items.length+'건';
- $('patchDateLabel').textContent=(d.updatedAt||'—').replaceAll('-','.');
+ $('patchOtherCount').textContent=systems.length+'건';
  $('patchSyncStatus').textContent='SYNC · '+(d.syncedAt||d.updatedAt||'SNAPSHOT').slice(0,16);
  const all=[
   ...champions.map(x=>({...x,category:'champion',categoryLabel:'CHAMPION'})),
