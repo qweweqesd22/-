@@ -412,6 +412,52 @@ h1{color:#142e50}
 @media(max-width:780px){.patch-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.patch-change-list{grid-template-columns:1fr}}
 @media(max-width:560px){.patch-overview{gap:6px}.patch-metric{padding:9px}.patch-metric strong{font-size:16px}.patch-filter{padding:7px 9px;font-size:9px}.patch-change-card{padding:10px}}
 
+
+
+/* Readability pass: enlarge the full desktop interface to 150% of its former 90% scale. */
+@media(min-width:1100px){
+  body{zoom:1.35}
+  .shell{max-width:min(1320px,calc(74.074vw - 36px));}
+}
+
+/* Keep touch layouts readable without applying desktop zoom. */
+@media(max-width:1099px){
+  .champ-intel{width:min(420px,calc(100vw - 24px));padding:16px}
+  .intel-head{gap:12px;padding-bottom:12px}
+  .intel-head img{width:58px;height:58px}
+  .intel-title{font-size:16px}
+  .intel-meta{font-size:10px}
+  .intel-status{font-size:10px;padding:6px 10px}
+  .intel-section{padding-top:11px}
+  .intel-label{font-size:10px;margin-bottom:6px}
+  .intel-reason{font-size:12px;line-height:1.65;margin:5px 0}
+  .intel-stats{gap:7px;margin-top:9px}
+  .intel-stat{padding:9px 7px}
+  .intel-stat strong{font-size:13px}
+  .intel-stat span{font-size:9px}
+  .intel-foot{font-size:9px;line-height:1.6;margin-top:11px;padding-top:9px}
+  .nav-btn{font-size:13px;padding:12px 16px}
+  .stats-table th{font-size:10px;padding:13px 11px}
+  .stats-table td{font-size:12px;padding:11px}
+  .champ-cell{font-size:12px}
+  .role-badge{font-size:9px}
+  .stat-card span{font-size:11px}
+  .stat-card strong{font-size:25px}
+  .stat-card small{font-size:10px}
+  .segment button{font-size:11px;padding:9px 13px}
+  .patch-change-name{font-size:14px}
+  .patch-change-summary{font-size:12px}
+  .patch-metric span{font-size:11px}
+}
+@media(max-width:780px){
+  .nav{width:100%;gap:5px}
+  .nav-btn{font-size:12px;padding:11px 12px}
+  .role-tab{font-size:13px;padding:10px 11px}
+  .champ-card span{font-size:12px}
+  .champ-grid{gap:9px}
+  .champ-intel{width:calc(100vw - 20px);left:10px!important;right:10px;max-height:65vh}
+}
+
 </style>
 </head>
 <body>
