@@ -47,10 +47,10 @@ def main():
     if len(raw) < 1000:
         raise RuntimeError("OP.GG patch notes could not be fetched: " + "; ".join(errors))
 
-    version_match = re.search(r"\bv\s*(\d{1,2}\.\d{1,2})\b", raw, re.I)
+    version_match = re.search(r"(?:패치|patch)\s*(2\d\.\d{1,2})|(2\d\.\d{1,2})\s*(?:패치|patch)", raw, re.I)
     if not version_match:
-        version_match = re.search(r"(?:패치|patch)\s*(\d{1,2}\.\d{1,2})", raw, re.I)
-    patch = version_match.group(1) if version_match else old.get("patch")
+        version_match = re.search(r"\bv\s*(2\d\.\d{1,2})\b", raw, re.I)
+    patch = next((x for x in (version_match.groups() if version_match else []) if x), None) or old.get("patch")
     if not patch:
         raise RuntimeError("Could not identify the latest patch version")
 
@@ -117,11 +117,15 @@ def main():
         pending_image = ""
 
     same_patch = patch == old.get("patch")
-    if not sections["champion"]:
-        if same_patch:
-            sections["champion"] = old.get("championChanges", [])
+    if len(sections["champion"]) < 5:
+        old_champions = old.get("championChanges", [])
+        if same_patch and len(old_champions) >= 5:
+            sections["champion"] = old_champions
         else:
-            raise RuntimeError("OP.GG page fetched, but champion changes were not parsed; keeping previous snapshot")
+            raise RuntimeError(
+                f"Only {len(sections['champion'])} champion changes parsed for patch {patch}; "
+                "refusing to overwrite the trusted snapshot with incomplete data"
+            )
 
     old_champions = {x.get("name"): x.get("id", "") for x in old.get("championChanges", [])}
     for change in sections["champion"]:
