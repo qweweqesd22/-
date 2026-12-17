@@ -12,29 +12,31 @@ def fetch(url):
  with urllib.request.urlopen(req,timeout=25) as r:
   return r.read().decode("utf-8","replace")
 html=fetch(url)
-print("[HTML]",len(html),"Seraphine",("Seraphine" in html))
 m=re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
 if m:
- try:
-  data=json.loads(m.group(1))
-  print("[NEXT_KEYS]",list(data.keys()))
-  props=data.get("props",{}).get("pageProps",{})
-  print("[PAGEPROPS_KEYS]",list(props.keys()))
-  print("[PAGEPROPS]",json.dumps(props,ensure_ascii=False)[:6000])
- except Exception as e: print("[NEXT_ERROR]",e,m.group(1)[:1000])
-else: print("[NO_NEXT_DATA]")
+ data=json.loads(m.group(1))
+ props=data.get("props",{}).get("pageProps",{})
+ for league in props.get("leagues",[]):
+  if league.get("shortName") in ("EWC","Worlds","MSI","LCK","LPL"):
+   series=[]
+   for ser in league.get("series",[]):
+    if ser.get("year")==2026:
+     series.append({"serieId":ser.get("id"),"year":ser.get("year"),"season":ser.get("season"),"tournaments":[{"id":t.get("id"),"name":t.get("name")} for t in ser.get("tournaments",[])]})
+   print("[LEAGUE_STAGES]",league.get("shortName"),json.dumps(series,ensure_ascii=False))
 srcs=re.findall(r'<script[^>]+src="([^"]+)"',html)
 print("[SCRIPT_COUNT]",len(srcs))
-for src in srcs[:30]:
+for src in srcs:
  if src.startswith("/"): src="https://esports.op.gg"+src
  try:
   js=fetch(src)
-  hits=[]
-  for term in ["graphql","tournamentId","championStats","ChampionStats","stats/champion","__query__"]:
-   if term.lower() in js.lower(): hits.append(term)
-  if hits:
-   print("[CHUNK]",src,"bytes",len(js),"hits",hits)
-   for term in ["__query__","tournamentId","championStats","stats/champion"]:
-    i=js.lower().find(term.lower())
-    if i>=0: print("[SNIP]",term,js[max(0,i-250):i+700])
- except Exception as e: print("[CHUNK_ERROR]",src,str(e))
+  if any(x in js.lower() for x in ["championstats","championstatisticsbytournament","championstatsbytournament","championstat"]):
+   print("\n[CHUNK_BEGIN]",src,"bytes",len(js))
+   for term in ["ChampionStats","championStatisticsByTournament","championStats","statisticsByTournament","tournamentId","query "]:
+    starts=[];pos=0
+    while (pos:=js.find(term,pos))>=0 and len(starts)<4:
+     starts.append(pos);pos+=len(term)
+    for pos in starts:
+     print("[TERM]",term,"POS",pos,js[max(0,pos-300):pos+1100])
+   print("[CHUNK_END]")
+ except Exception as e:
+  print("[CHUNK_ERROR]",src,str(e))
