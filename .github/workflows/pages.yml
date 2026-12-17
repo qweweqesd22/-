@@ -36,6 +36,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Probe direct OP.GG access
+        if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        continue-on-error: true
+        run: python scripts/probe_opgg.py
       - name: Sync latest OP.GG patch notes
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor != 'github-actions[bot]')
         continue-on-error: true
