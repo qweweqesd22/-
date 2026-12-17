@@ -341,7 +341,7 @@ def main():
     data = {
         "schemaVersion": 3,
         "currentYear": YEAR,
-        "activeCompetitionKeys": [*SOURCES.keys(), meta_key],
+        "activeCompetitionKeys": [meta_key, *SOURCES.keys()],
         "defaultCompetitionKey": meta_key,
         "combinedCompetitionKey": meta_key,
         "updatedAt": datetime.now(timezone.utc).date().isoformat(),
