@@ -12,20 +12,21 @@
   "defaultCompetitionKey": "meta2026",
   "combinedCompetitionKey": "meta2026",
   "updatedAt": "2026-12-17",
-  "syncedAt": "2026-12-17T16:55+00:00",
+  "syncedAt": "2026-12-17T17:00+00:00",
   "gameVersion": "16.24.1",
   "source": "OP.GG Esports",
-  "methodology": "각 대회·리그의 챔피언별 픽/밴 횟수와 비율을 OP.GG에서 수집합니다. 통합 메타는 경기 수 가중 집계이며, 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
+  "methodology": "각 OP.GG 챔피언 통계 화면에서 표시되는 집계 구간의 픽/밴 횟수와 비율을 수집합니다. 대회 화면이 Play-In·Group B 등 특정 단계만 표시할 경우 전체 대회 수치로 간주하지 않고 단계명을 표시합니다. 통합 메타는 각 수집 대회·리그의 픽률과 밴률을 동일 비중으로 평균하고, 승률은 선택 경기 수 기준으로 합산합니다. 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
   "competitions": {
     "worlds2026": {
-      "label": "Worlds 2026",
+      "label": "Worlds 2026 · Play-In",
       "shortLabel": "WORLDS 2026",
       "sourceLabel": "OP.GG Esports · Champion Stats",
       "games": 22,
       "championsPicked": 84,
       "blueWinRate": null,
-      "dateRange": "OP.GG 최신 집계",
-      "phase": "",
+      "dateRange": "Play-In",
+      "phase": "Play-In",
+      "scopeNote": "OP.GG 챔피언 통계 페이지에서 현재 기본 선택된 단계/스플릿의 스냅샷입니다. 전체 대회·연간 누적과 다를 수 있습니다.",
       "kind": "tournament",
       "champions": [
         {
@@ -1379,14 +1380,15 @@
       ]
     },
     "lck2026": {
-      "label": "LCK 2026",
+      "label": "LCK 2026 · OP.GG current stats view",
       "shortLabel": "LCK 2026",
       "sourceLabel": "OP.GG Esports · Champion Stats",
       "games": 200,
       "championsPicked": 103,
       "blueWinRate": null,
-      "dateRange": "OP.GG 최신 집계",
-      "phase": "",
+      "dateRange": "OP.GG current stats view",
+      "phase": "OP.GG current stats view",
+      "scopeNote": "OP.GG 챔피언 통계 페이지에서 현재 기본 선택된 단계/스플릿의 스냅샷입니다. 전체 대회·연간 누적과 다를 수 있습니다.",
       "kind": "league",
       "champions": [
         {
@@ -3046,14 +3048,15 @@
       ]
     },
     "ewc2026": {
-      "label": "EWC 2026",
+      "label": "EWC 2026 · Group B",
       "shortLabel": "EWC 2026",
       "sourceLabel": "OP.GG Esports · Champion Stats",
       "games": 8,
       "championsPicked": 46,
       "blueWinRate": null,
-      "dateRange": "OP.GG 최신 집계",
-      "phase": "",
+      "dateRange": "Group B",
+      "phase": "Group B",
+      "scopeNote": "OP.GG 챔피언 통계 페이지에서 현재 기본 선택된 단계/스플릿의 스냅샷입니다. 전체 대회·연간 누적과 다를 수 있습니다.",
       "kind": "tournament",
       "champions": [
         {
@@ -3803,14 +3806,15 @@
       ]
     },
     "msi2026": {
-      "label": "MSI 2026",
+      "label": "MSI 2026 · Play-In",
       "shortLabel": "MSI 2026",
       "sourceLabel": "OP.GG Esports · Champion Stats",
       "games": 18,
       "championsPicked": 68,
       "blueWinRate": null,
-      "dateRange": "OP.GG 최신 집계",
-      "phase": "",
+      "dateRange": "Play-In",
+      "phase": "Play-In",
+      "scopeNote": "OP.GG 챔피언 통계 페이지에서 현재 기본 선택된 단계/스플릿의 스냅샷입니다. 전체 대회·연간 누적과 다를 수 있습니다.",
       "kind": "tournament",
       "champions": [
         {
@@ -4910,14 +4914,15 @@
       ]
     },
     "lpl2026": {
-      "label": "LPL 2026",
+      "label": "LPL 2026 · OP.GG current stats view",
       "shortLabel": "LPL 2026",
       "sourceLabel": "OP.GG Esports · Champion Stats",
       "games": 143,
       "championsPicked": 93,
       "blueWinRate": null,
-      "dateRange": "OP.GG 최신 집계",
-      "phase": "",
+      "dateRange": "OP.GG current stats view",
+      "phase": "OP.GG current stats view",
+      "scopeNote": "OP.GG 챔피언 통계 페이지에서 현재 기본 선택된 단계/스플릿의 스냅샷입니다. 전체 대회·연간 누적과 다를 수 있습니다.",
       "kind": "league",
       "champions": [
         {
@@ -6415,32 +6420,25 @@
       ]
     },
     "meta2026": {
-      "label": "2026 통합 프로 메타",
+      "label": "2026 OP.GG 선택 구간 종합 메타",
       "shortLabel": "2026 META",
-      "sourceLabel": "OP.GG Esports · EWC + Worlds + MSI + LCK + LPL",
+      "sourceLabel": "OP.GG Esports · 5개 대회/리그 균등 가중 평균",
       "games": 391,
       "championsPicked": 122,
       "blueWinRate": null,
-      "dateRange": "2026 시즌 · 대회별 경기 수 가중 집계",
-      "phase": "All events · count-weighted",
+      "dateRange": "각 OP.GG 페이지의 기본 선택 구간 · 2026",
+      "phase": "EWC · Worlds · MSI · LCK · LPL · event-balanced",
+      "scopeNote": "각 페이지의 기본 선택 구간만 포함합니다. EWC/Worlds/MSI의 모든 스테이지와 LCK/LPL의 모든 스플릿을 합친 연간 전체 통계라고 단정하지 않습니다.",
+      "includedCompetitions": [
+        "ewc2026",
+        "worlds2026",
+        "msi2026",
+        "lck2026",
+        "lpl2026"
+      ],
+      "weighting": "각 대회·리그의 픽률과 밴률을 동일 비중으로 평균. 승률은 선택 경기 수 기준으로 합산.",
       "kind": "combined",
       "champions": [
-        {
-          "id": "Orianna",
-          "name": "Orianna",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 38,
-          "bans": 257,
-          "wins": 22,
-          "losses": 16,
-          "pickRate": 9.718670076726342,
-          "banRate": 65.72890025575447,
-          "winRate": 57.89473684210527,
-          "presence": 75.44757033248081
-        },
         {
           "id": "Ezreal",
           "name": "Ezreal",
@@ -6452,42 +6450,10 @@
           "bans": 127,
           "wins": 46,
           "losses": 61,
-          "pickRate": 27.365728900255753,
-          "banRate": 32.48081841432225,
+          "pickRate": 27.46,
+          "banRate": 33.3,
           "winRate": 42.99065420560748,
-          "presence": 59.846547314578004
-        },
-        {
-          "id": "JarvanIV",
-          "name": "Jarvan IV",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 124,
-          "bans": 103,
-          "wins": 63,
-          "losses": 61,
-          "pickRate": 31.713554987212277,
-          "banRate": 26.342710997442452,
-          "winRate": 50.806451612903224,
-          "presence": 58.05626598465473
-        },
-        {
-          "id": "Varus",
-          "name": "Varus",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 39,
-          "bans": 207,
-          "wins": 17,
-          "losses": 22,
-          "pickRate": 9.974424552429667,
-          "banRate": 52.94117647058824,
-          "winRate": 43.58974358974359,
-          "presence": 62.915601023017906
+          "presence": 60.76
         },
         {
           "id": "Vi",
@@ -6500,90 +6466,10 @@
           "bans": 116,
           "wins": 50,
           "losses": 37,
-          "pickRate": 22.25063938618926,
-          "banRate": 29.66751918158568,
+          "pickRate": 19.7,
+          "banRate": 43.519999999999996,
           "winRate": 57.47126436781609,
-          "presence": 51.91815856777494
-        },
-        {
-          "id": "Nautilus",
-          "name": "Nautilus",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 78,
-          "bans": 121,
-          "wins": 30,
-          "losses": 48,
-          "pickRate": 19.948849104859335,
-          "banRate": 30.946291560102303,
-          "winRate": 38.46153846153847,
-          "presence": 50.89514066496164
-        },
-        {
-          "id": "Ryze",
-          "name": "Ryze",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 118,
-          "bans": 63,
-          "wins": 54,
-          "losses": 64,
-          "pickRate": 30.179028132992325,
-          "banRate": 16.11253196930946,
-          "winRate": 45.76271186440678,
-          "presence": 46.29156010230179
-        },
-        {
-          "id": "Karma",
-          "name": "Karma",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 68,
-          "bans": 128,
-          "wins": 43,
-          "losses": 25,
-          "pickRate": 17.391304347826086,
-          "banRate": 32.73657289002558,
-          "winRate": 63.23529411764706,
-          "presence": 50.12787723785166
-        },
-        {
-          "id": "Bard",
-          "name": "Bard",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 79,
-          "bans": 107,
-          "wins": 42,
-          "losses": 37,
-          "pickRate": 20.20460358056266,
-          "banRate": 27.365728900255753,
-          "winRate": 53.16455696202531,
-          "presence": 47.570332480818415
-        },
-        {
-          "id": "Nocturne",
-          "name": "Nocturne",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 58,
-          "bans": 130,
-          "wins": 28,
-          "losses": 30,
-          "pickRate": 14.83375959079284,
-          "banRate": 33.248081841432224,
-          "winRate": 48.275862068965516,
-          "presence": 48.08184143222506
+          "presence": 63.22
         },
         {
           "id": "LeeSin",
@@ -6596,10 +6482,26 @@
           "bans": 86,
           "wins": 46,
           "losses": 39,
-          "pickRate": 21.73913043478261,
-          "banRate": 21.994884910485936,
+          "pickRate": 25.36,
+          "banRate": 34.18,
           "winRate": 54.11764705882353,
-          "presence": 43.734015345268546
+          "presence": 59.54
+        },
+        {
+          "id": "Orianna",
+          "name": "Orianna",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 38,
+          "bans": 257,
+          "wins": 22,
+          "losses": 16,
+          "pickRate": 20.06,
+          "banRate": 40.160000000000004,
+          "winRate": 57.89473684210527,
+          "presence": 60.22
         },
         {
           "id": "Cassiopeia",
@@ -6612,26 +6514,42 @@
           "bans": 146,
           "wins": 22,
           "losses": 16,
-          "pickRate": 9.718670076726342,
-          "banRate": 37.34015345268542,
+          "pickRate": 18.419999999999998,
+          "banRate": 33.660000000000004,
           "winRate": 57.89473684210527,
-          "presence": 47.05882352941176
+          "presence": 52.08
         },
         {
-          "id": "Lucian",
-          "name": "Lucian",
-          "role": "ADC",
+          "id": "JarvanIV",
+          "name": "Jarvan IV",
+          "role": "JUNGLE",
           "roles": [
-            "ADC"
+            "JUNGLE"
           ],
-          "picks": 73,
-          "bans": 97,
-          "wins": 37,
-          "losses": 36,
-          "pickRate": 18.67007672634271,
-          "banRate": 24.808184143222505,
-          "winRate": 50.68493150684932,
-          "presence": 43.47826086956522
+          "picks": 124,
+          "bans": 103,
+          "wins": 63,
+          "losses": 61,
+          "pickRate": 28.860000000000003,
+          "banRate": 19.740000000000002,
+          "winRate": 50.806451612903224,
+          "presence": 48.60000000000001
+        },
+        {
+          "id": "Nautilus",
+          "name": "Nautilus",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 78,
+          "bans": 121,
+          "wins": 30,
+          "losses": 48,
+          "pickRate": 18.06,
+          "banRate": 30.7,
+          "winRate": 38.46153846153847,
+          "presence": 48.76
         },
         {
           "id": "Jayce",
@@ -6644,26 +6562,10 @@
           "bans": 114,
           "wins": 29,
           "losses": 30,
-          "pickRate": 15.089514066496163,
-          "banRate": 29.15601023017903,
+          "pickRate": 11.059999999999999,
+          "banRate": 39.92,
           "winRate": 49.152542372881356,
-          "presence": 44.24552429667519
-        },
-        {
-          "id": "Pantheon",
-          "name": "Pantheon",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 86,
-          "bans": 74,
-          "wins": 43,
-          "losses": 43,
-          "pickRate": 21.994884910485936,
-          "banRate": 18.925831202046037,
-          "winRate": 50.0,
-          "presence": 40.92071611253198
+          "presence": 50.980000000000004
         },
         {
           "id": "Rumble",
@@ -6676,106 +6578,42 @@
           "bans": 164,
           "wins": 4,
           "losses": 6,
-          "pickRate": 2.557544757033248,
-          "banRate": 41.94373401534527,
+          "pickRate": 11.7,
+          "banRate": 30.339999999999996,
           "winRate": 40.0,
-          "presence": 44.50127877237852
+          "presence": 42.03999999999999
         },
         {
-          "id": "XinZhao",
-          "name": "Xin Zhao",
-          "role": "JUNGLE",
+          "id": "Ryze",
+          "name": "Ryze",
+          "role": "MID",
           "roles": [
-            "JUNGLE"
+            "MID"
           ],
-          "picks": 86,
-          "bans": 47,
-          "wins": 41,
-          "losses": 45,
-          "pickRate": 21.994884910485936,
-          "banRate": 12.020460358056265,
-          "winRate": 47.674418604651166,
-          "presence": 34.015345268542205
+          "picks": 118,
+          "bans": 63,
+          "wins": 54,
+          "losses": 64,
+          "pickRate": 24.68,
+          "banRate": 12.5,
+          "winRate": 45.76271186440678,
+          "presence": 37.18
         },
         {
-          "id": "Caitlyn",
-          "name": "Caitlyn",
-          "role": "ADC",
+          "id": "Bard",
+          "name": "Bard",
+          "role": "SUPPORT",
           "roles": [
-            "ADC"
+            "SUPPORT"
           ],
-          "picks": 61,
-          "bans": 78,
-          "wins": 29,
-          "losses": 32,
-          "pickRate": 15.601023017902813,
-          "banRate": 19.948849104859335,
-          "winRate": 47.540983606557376,
-          "presence": 35.549872122762146
-        },
-        {
-          "id": "Ashe",
-          "name": "Ashe",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 72,
-          "bans": 56,
-          "wins": 41,
-          "losses": 31,
-          "pickRate": 18.414322250639387,
-          "banRate": 14.322250639386189,
-          "winRate": 56.94444444444444,
-          "presence": 32.73657289002558
-        },
-        {
-          "id": "Akali",
-          "name": "Akali",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 28,
-          "bans": 108,
-          "wins": 12,
-          "losses": 16,
-          "pickRate": 7.161125319693094,
-          "banRate": 27.621483375959077,
-          "winRate": 42.857142857142854,
-          "presence": 34.78260869565217
-        },
-        {
-          "id": "Jhin",
-          "name": "Jhin",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 94,
-          "bans": 18,
-          "wins": 46,
-          "losses": 48,
-          "pickRate": 24.04092071611253,
-          "banRate": 4.603580562659847,
-          "winRate": 48.93617021276596,
-          "presence": 28.644501278772378
-        },
-        {
-          "id": "Gnar",
-          "name": "Gnar",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 66,
-          "bans": 48,
+          "picks": 79,
+          "bans": 107,
           "wins": 42,
-          "losses": 24,
-          "pickRate": 16.879795396419436,
-          "banRate": 12.27621483375959,
-          "winRate": 63.63636363636363,
-          "presence": 29.156010230179028
+          "losses": 37,
+          "pickRate": 17.84,
+          "banRate": 21.6,
+          "winRate": 53.16455696202531,
+          "presence": 39.44
         },
         {
           "id": "Naafiri",
@@ -6788,344 +6626,74 @@
           "bans": 63,
           "wins": 25,
           "losses": 25,
-          "pickRate": 12.787723785166241,
-          "banRate": 16.11253196930946,
+          "pickRate": 20.22,
+          "banRate": 17.1,
           "winRate": 50.0,
-          "presence": 28.9002557544757
+          "presence": 37.32
         },
         {
-          "id": "Vayne",
-          "name": "Vayne",
+          "id": "Varus",
+          "name": "Varus",
           "role": "ADC",
           "roles": [
             "ADC"
           ],
-          "picks": 21,
-          "bans": 100,
-          "wins": 14,
-          "losses": 7,
-          "pickRate": 5.3708439897698215,
-          "banRate": 25.575447570332482,
-          "winRate": 66.66666666666666,
-          "presence": 30.946291560102303
-        },
-        {
-          "id": "Poppy",
-          "name": "Poppy",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 7,
-          "bans": 116,
-          "wins": 4,
-          "losses": 3,
-          "pickRate": 1.7902813299232736,
-          "banRate": 29.66751918158568,
-          "winRate": 57.14285714285714,
-          "presence": 31.457800511508953
-        },
-        {
-          "id": "Lulu",
-          "name": "Lulu",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 66,
-          "bans": 36,
-          "wins": 34,
-          "losses": 32,
-          "pickRate": 16.879795396419436,
-          "banRate": 9.207161125319693,
-          "winRate": 51.515151515151516,
-          "presence": 26.08695652173913
-        },
-        {
-          "id": "KSante",
-          "name": "K'Sante",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 68,
-          "bans": 29,
-          "wins": 33,
-          "losses": 35,
-          "pickRate": 17.391304347826086,
-          "banRate": 7.41687979539642,
-          "winRate": 48.529411764705884,
-          "presence": 24.808184143222505
-        },
-        {
-          "id": "Renekton",
-          "name": "Renekton",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 66,
-          "bans": 31,
-          "wins": 30,
-          "losses": 36,
-          "pickRate": 16.879795396419436,
-          "banRate": 7.928388746803069,
-          "winRate": 45.45454545454545,
-          "presence": 24.808184143222505
-        },
-        {
-          "id": "Yunara",
-          "name": "Yunara",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 64,
-          "bans": 26,
-          "wins": 31,
-          "losses": 33,
-          "pickRate": 16.36828644501279,
-          "banRate": 6.649616368286446,
-          "winRate": 48.4375,
-          "presence": 23.017902813299234
-        },
-        {
-          "id": "Ambessa",
-          "name": "Ambessa",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 54,
-          "bans": 38,
-          "wins": 25,
-          "losses": 29,
-          "pickRate": 13.810741687979538,
-          "banRate": 9.718670076726342,
-          "winRate": 46.2962962962963,
-          "presence": 23.52941176470588
-        },
-        {
-          "id": "Seraphine",
-          "name": "Seraphine",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 56,
-          "bans": 31,
-          "wins": 28,
-          "losses": 28,
-          "pickRate": 14.322250639386189,
-          "banRate": 7.928388746803069,
-          "winRate": 50.0,
-          "presence": 22.250639386189256
-        },
-        {
-          "id": "Yorick",
-          "name": "Yorick",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 49,
-          "bans": 40,
-          "wins": 24,
-          "losses": 25,
-          "pickRate": 12.531969309462914,
-          "banRate": 10.230179028132993,
-          "winRate": 48.97959183673469,
-          "presence": 22.762148337595907
-        },
-        {
-          "id": "Azir",
-          "name": "Azir",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 33,
-          "bans": 58,
+          "picks": 39,
+          "bans": 207,
           "wins": 17,
-          "losses": 16,
-          "pickRate": 8.439897698209718,
-          "banRate": 14.83375959079284,
-          "winRate": 51.515151515151516,
-          "presence": 23.273657289002557
-        },
-        {
-          "id": "Olaf",
-          "name": "Olaf",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 37,
-          "bans": 43,
-          "wins": 20,
-          "losses": 17,
-          "pickRate": 9.462915601023019,
-          "banRate": 10.997442455242968,
-          "winRate": 54.054054054054056,
-          "presence": 20.46035805626599
-        },
-        {
-          "id": "Ahri",
-          "name": "Ahri",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 51,
-          "bans": 24,
-          "wins": 28,
-          "losses": 23,
-          "pickRate": 13.043478260869565,
-          "banRate": 6.138107416879795,
-          "winRate": 54.90196078431373,
-          "presence": 19.18158567774936
-        },
-        {
-          "id": "Sivir",
-          "name": "Sivir",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 44,
-          "bans": 32,
-          "wins": 24,
-          "losses": 20,
-          "pickRate": 11.253196930946292,
-          "banRate": 8.184143222506394,
-          "winRate": 54.54545454545454,
-          "presence": 19.437340153452688
-        },
-        {
-          "id": "Milio",
-          "name": "Milio",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 66,
-          "bans": 2,
-          "wins": 34,
-          "losses": 32,
-          "pickRate": 16.879795396419436,
-          "banRate": 0.5115089514066496,
-          "winRate": 51.515151515151516,
-          "presence": 17.391304347826086
-        },
-        {
-          "id": "Neeko",
-          "name": "Neeko",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 53,
-          "bans": 17,
-          "wins": 23,
-          "losses": 30,
-          "pickRate": 13.554987212276215,
-          "banRate": 4.3478260869565215,
-          "winRate": 43.39622641509434,
-          "presence": 17.902813299232736
-        },
-        {
-          "id": "Ziggs",
-          "name": "Ziggs",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 31,
-          "bans": 39,
-          "wins": 13,
-          "losses": 18,
-          "pickRate": 7.928388746803069,
-          "banRate": 9.974424552429667,
-          "winRate": 41.935483870967744,
-          "presence": 17.902813299232736
-        },
-        {
-          "id": "Sion",
-          "name": "Sion",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 45,
-          "bans": 16,
-          "wins": 24,
-          "losses": 21,
-          "pickRate": 11.508951406649617,
-          "banRate": 4.092071611253197,
-          "winRate": 53.333333333333336,
-          "presence": 15.601023017902815
-        },
-        {
-          "id": "MonkeyKing",
-          "name": "Wukong",
-          "role": "",
-          "roles": [],
-          "picks": 40,
-          "bans": 22,
-          "wins": 18,
           "losses": 22,
-          "pickRate": 10.230179028132993,
-          "banRate": 5.626598465473146,
-          "winRate": 45.0,
-          "presence": 15.856777493606138
+          "pickRate": 11.040000000000001,
+          "banRate": 29.139999999999997,
+          "winRate": 43.58974358974359,
+          "presence": 40.18
         },
         {
-          "id": "Annie",
-          "name": "Annie",
-          "role": "MID",
+          "id": "Caitlyn",
+          "name": "Caitlyn",
+          "role": "ADC",
           "roles": [
-            "MID"
+            "ADC"
           ],
-          "picks": 17,
-          "bans": 43,
-          "wins": 11,
-          "losses": 6,
-          "pickRate": 4.3478260869565215,
-          "banRate": 10.997442455242968,
-          "winRate": 64.70588235294117,
-          "presence": 15.34526854219949
+          "picks": 61,
+          "bans": 78,
+          "wins": 29,
+          "losses": 32,
+          "pickRate": 15.16,
+          "banRate": 23.22,
+          "winRate": 47.540983606557376,
+          "presence": 38.379999999999995
         },
         {
-          "id": "Anivia",
-          "name": "Anivia",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 16,
-          "bans": 42,
-          "wins": 5,
-          "losses": 11,
-          "pickRate": 4.092071611253197,
-          "banRate": 10.741687979539643,
-          "winRate": 31.25,
-          "presence": 14.833759590792841
-        },
-        {
-          "id": "Trundle",
-          "name": "Trundle",
+          "id": "Akali",
+          "name": "Akali",
           "role": "TOP",
           "roles": [
             "TOP"
           ],
-          "picks": 22,
-          "bans": 34,
+          "picks": 28,
+          "bans": 108,
           "wins": 12,
-          "losses": 10,
-          "pickRate": 5.626598465473146,
-          "banRate": 8.695652173913043,
-          "winRate": 54.54545454545454,
-          "presence": 14.322250639386189
+          "losses": 16,
+          "pickRate": 10.66,
+          "banRate": 26.46,
+          "winRate": 42.857142857142854,
+          "presence": 37.120000000000005
+        },
+        {
+          "id": "Jhin",
+          "name": "Jhin",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 94,
+          "bans": 18,
+          "wins": 46,
+          "losses": 48,
+          "pickRate": 25.0,
+          "banRate": 6.4799999999999995,
+          "winRate": 48.93617021276596,
+          "presence": 31.48
         },
         {
           "id": "Camille",
@@ -7138,26 +6706,138 @@
           "bans": 39,
           "wins": 5,
           "losses": 13,
-          "pickRate": 4.603580562659847,
-          "banRate": 9.974424552429667,
+          "pickRate": 18.259999999999998,
+          "banRate": 14.4,
           "winRate": 27.77777777777778,
-          "presence": 14.578005115089514
+          "presence": 32.66
         },
         {
-          "id": "Alistar",
-          "name": "Alistar",
+          "id": "Lucian",
+          "name": "Lucian",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 73,
+          "bans": 97,
+          "wins": 37,
+          "losses": 36,
+          "pickRate": 16.32,
+          "banRate": 16.04,
+          "winRate": 50.68493150684932,
+          "presence": 32.36
+        },
+        {
+          "id": "Renekton",
+          "name": "Renekton",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 66,
+          "bans": 31,
+          "wins": 30,
+          "losses": 36,
+          "pickRate": 17.28,
+          "banRate": 13.84,
+          "winRate": 45.45454545454545,
+          "presence": 31.12
+        },
+        {
+          "id": "Nocturne",
+          "name": "Nocturne",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 58,
+          "bans": 130,
+          "wins": 28,
+          "losses": 30,
+          "pickRate": 10.74,
+          "banRate": 22.1,
+          "winRate": 48.275862068965516,
+          "presence": 32.84
+        },
+        {
+          "id": "Gnar",
+          "name": "Gnar",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 66,
+          "bans": 48,
+          "wins": 42,
+          "losses": 24,
+          "pickRate": 19.02,
+          "banRate": 10.7,
+          "winRate": 63.63636363636363,
+          "presence": 29.72
+        },
+        {
+          "id": "XinZhao",
+          "name": "Xin Zhao",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 86,
+          "bans": 47,
+          "wins": 41,
+          "losses": 45,
+          "pickRate": 18.419999999999998,
+          "banRate": 9.940000000000001,
+          "winRate": 47.674418604651166,
+          "presence": 28.36
+        },
+        {
+          "id": "Ziggs",
+          "name": "Ziggs",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 31,
+          "bans": 39,
+          "wins": 13,
+          "losses": 18,
+          "pickRate": 15.7,
+          "banRate": 13.26,
+          "winRate": 41.935483870967744,
+          "presence": 28.96
+        },
+        {
+          "id": "Ambessa",
+          "name": "Ambessa",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 54,
+          "bans": 38,
+          "wins": 25,
+          "losses": 29,
+          "pickRate": 18.32,
+          "banRate": 7.640000000000001,
+          "winRate": 46.2962962962963,
+          "presence": 25.96
+        },
+        {
+          "id": "Karma",
+          "name": "Karma",
           "role": "SUPPORT",
           "roles": [
             "SUPPORT"
           ],
-          "picks": 36,
-          "bans": 13,
-          "wins": 15,
-          "losses": 21,
-          "pickRate": 9.207161125319693,
-          "banRate": 3.324808184143223,
-          "winRate": 41.66666666666667,
-          "presence": 12.531969309462916
+          "picks": 68,
+          "bans": 128,
+          "wins": 43,
+          "losses": 25,
+          "pickRate": 11.84,
+          "banRate": 16.14,
+          "winRate": 63.23529411764706,
+          "presence": 27.98
         },
         {
           "id": "Syndra",
@@ -7170,10 +6850,72 @@
           "bans": 44,
           "wins": 5,
           "losses": 7,
-          "pickRate": 3.0690537084398977,
-          "banRate": 11.253196930946292,
+          "pickRate": 11.2,
+          "banRate": 16.14,
           "winRate": 41.66666666666667,
-          "presence": 14.322250639386189
+          "presence": 27.34
+        },
+        {
+          "id": "MonkeyKing",
+          "name": "Wukong",
+          "role": "",
+          "roles": [],
+          "picks": 40,
+          "bans": 22,
+          "wins": 18,
+          "losses": 22,
+          "pickRate": 17.28,
+          "banRate": 7.359999999999999,
+          "winRate": 45.0,
+          "presence": 24.64
+        },
+        {
+          "id": "Poppy",
+          "name": "Poppy",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 7,
+          "bans": 116,
+          "wins": 4,
+          "losses": 3,
+          "pickRate": 1.8199999999999998,
+          "banRate": 27.119999999999997,
+          "winRate": 57.14285714285714,
+          "presence": 28.939999999999998
+        },
+        {
+          "id": "Pantheon",
+          "name": "Pantheon",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 86,
+          "bans": 74,
+          "wins": 43,
+          "losses": 43,
+          "pickRate": 11.44,
+          "banRate": 13.6,
+          "winRate": 50.0,
+          "presence": 25.04
+        },
+        {
+          "id": "Vayne",
+          "name": "Vayne",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 21,
+          "bans": 100,
+          "wins": 14,
+          "losses": 7,
+          "pickRate": 5.720000000000001,
+          "banRate": 20.44,
+          "winRate": 66.66666666666666,
+          "presence": 26.160000000000004
         },
         {
           "id": "Viktor",
@@ -7186,122 +6928,106 @@
           "bans": 18,
           "wins": 16,
           "losses": 14,
-          "pickRate": 7.672634271099745,
-          "banRate": 4.603580562659847,
+          "pickRate": 12.959999999999999,
+          "banRate": 10.3,
           "winRate": 53.333333333333336,
-          "presence": 12.276214833759592
+          "presence": 23.259999999999998
         },
         {
-          "id": "Galio",
-          "name": "Galio",
-          "role": "MID",
+          "id": "Olaf",
+          "name": "Olaf",
+          "role": "TOP",
           "roles": [
-            "MID"
+            "TOP"
           ],
-          "picks": 20,
-          "bans": 23,
-          "wins": 9,
-          "losses": 11,
-          "pickRate": 5.115089514066496,
-          "banRate": 5.88235294117647,
-          "winRate": 45.0,
-          "presence": 10.997442455242966
-        },
-        {
-          "id": "TwistedFate",
-          "name": "Twisted Fate",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 8,
-          "bans": 39,
-          "wins": 4,
-          "losses": 4,
-          "pickRate": 2.0460358056265986,
-          "banRate": 9.974424552429667,
-          "winRate": 50.0,
-          "presence": 12.020460358056265
-        },
-        {
-          "id": "Corki",
-          "name": "Corki",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 25,
-          "bans": 16,
-          "wins": 11,
-          "losses": 14,
-          "pickRate": 6.3938618925831205,
-          "banRate": 4.092071611253197,
-          "winRate": 44.0,
-          "presence": 10.485933503836318
-        },
-        {
-          "id": "Nami",
-          "name": "Nami",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 21,
-          "bans": 20,
-          "wins": 10,
-          "losses": 11,
-          "pickRate": 5.3708439897698215,
-          "banRate": 5.115089514066496,
-          "winRate": 47.61904761904761,
-          "presence": 10.485933503836318
-        },
-        {
-          "id": "Rell",
-          "name": "Rell",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 34,
-          "bans": 2,
-          "wins": 16,
-          "losses": 18,
-          "pickRate": 8.695652173913043,
-          "banRate": 0.5115089514066496,
-          "winRate": 47.05882352941176,
-          "presence": 9.207161125319693
-        },
-        {
-          "id": "Taliyah",
-          "name": "Taliyah",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 27,
-          "bans": 9,
-          "wins": 10,
+          "picks": 37,
+          "bans": 43,
+          "wins": 20,
           "losses": 17,
-          "pickRate": 6.905370843989769,
-          "banRate": 2.3017902813299234,
-          "winRate": 37.03703703703704,
-          "presence": 9.207161125319693
+          "pickRate": 10.2,
+          "banRate": 13.88,
+          "winRate": 54.054054054054056,
+          "presence": 24.08
         },
         {
-          "id": "MissFortune",
-          "name": "Miss Fortune",
+          "id": "Seraphine",
+          "name": "Seraphine",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 56,
+          "bans": 31,
+          "wins": 28,
+          "losses": 28,
+          "pickRate": 10.8,
+          "banRate": 12.440000000000001,
+          "winRate": 50.0,
+          "presence": 23.240000000000002
+        },
+        {
+          "id": "Lulu",
+          "name": "Lulu",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 66,
+          "bans": 36,
+          "wins": 34,
+          "losses": 32,
+          "pickRate": 14.0,
+          "banRate": 7.56,
+          "winRate": 51.515151515151516,
+          "presence": 21.56
+        },
+        {
+          "id": "Ashe",
+          "name": "Ashe",
           "role": "ADC",
           "roles": [
             "ADC"
           ],
-          "picks": 25,
-          "bans": 9,
-          "wins": 15,
-          "losses": 10,
-          "pickRate": 6.3938618925831205,
-          "banRate": 2.3017902813299234,
-          "winRate": 60.0,
-          "presence": 8.695652173913043
+          "picks": 72,
+          "bans": 56,
+          "wins": 41,
+          "losses": 31,
+          "pickRate": 11.459999999999999,
+          "banRate": 8.5,
+          "winRate": 56.94444444444444,
+          "presence": 19.96
+        },
+        {
+          "id": "KSante",
+          "name": "K'Sante",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 68,
+          "bans": 29,
+          "wins": 33,
+          "losses": 35,
+          "pickRate": 11.26,
+          "banRate": 8.040000000000001,
+          "winRate": 48.529411764705884,
+          "presence": 19.3
+        },
+        {
+          "id": "Yorick",
+          "name": "Yorick",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 49,
+          "bans": 40,
+          "wins": 24,
+          "losses": 25,
+          "pickRate": 10.559999999999999,
+          "banRate": 5.94,
+          "winRate": 48.97959183673469,
+          "presence": 16.5
         },
         {
           "id": "Sylas",
@@ -7314,88 +7040,26 @@
           "bans": 15,
           "wins": 9,
           "losses": 10,
-          "pickRate": 4.859335038363171,
-          "banRate": 3.8363171355498724,
+          "pickRate": 9.84,
+          "banRate": 6.88,
           "winRate": 47.368421052631575,
-          "presence": 8.695652173913043
+          "presence": 16.72
         },
         {
-          "id": "Skarner",
-          "name": "Skarner",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 17,
-          "bans": 17,
-          "wins": 11,
-          "losses": 6,
-          "pickRate": 4.3478260869565215,
-          "banRate": 4.3478260869565215,
-          "winRate": 64.70588235294117,
-          "presence": 8.695652173913043
-        },
-        {
-          "id": "Rakan",
-          "name": "Rakan",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 23,
-          "bans": 9,
-          "wins": 13,
-          "losses": 10,
-          "pickRate": 5.88235294117647,
-          "banRate": 2.3017902813299234,
-          "winRate": 56.52173913043478,
-          "presence": 8.184143222506393
-        },
-        {
-          "id": "Qiyana",
-          "name": "Qiyana",
+          "id": "Anivia",
+          "name": "Anivia",
           "role": "MID",
           "roles": [
             "MID"
           ],
-          "picks": 21,
-          "bans": 11,
-          "wins": 10,
+          "picks": 16,
+          "bans": 42,
+          "wins": 5,
           "losses": 11,
-          "pickRate": 5.3708439897698215,
-          "banRate": 2.813299232736573,
-          "winRate": 47.61904761904761,
-          "presence": 8.184143222506394
-        },
-        {
-          "id": "Locke",
-          "name": "Locke",
-          "role": "",
-          "roles": [],
-          "picks": 4,
-          "bans": 31,
-          "wins": 1,
-          "losses": 3,
-          "pickRate": 1.0230179028132993,
-          "banRate": 7.928388746803069,
-          "winRate": 25.0,
-          "presence": 8.951406649616368
-        },
-        {
-          "id": "Mel",
-          "name": "Mel",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 14,
-          "bans": 17,
-          "wins": 8,
-          "losses": 6,
-          "pickRate": 3.580562659846547,
-          "banRate": 4.3478260869565215,
-          "winRate": 57.14285714285714,
-          "presence": 7.928388746803069
+          "pickRate": 6.08,
+          "banRate": 11.879999999999999,
+          "winRate": 31.25,
+          "presence": 17.96
         },
         {
           "id": "Pyke",
@@ -7408,24 +7072,90 @@
           "bans": 14,
           "wins": 9,
           "losses": 7,
-          "pickRate": 4.092071611253197,
-          "banRate": 3.580562659846547,
+          "pickRate": 9.24,
+          "banRate": 7.220000000000001,
           "winRate": 56.25,
-          "presence": 7.672634271099744
+          "presence": 16.46
         },
         {
-          "id": "Zaahen",
-          "name": "Zaahen",
-          "role": "",
-          "roles": [],
+          "id": "Milio",
+          "name": "Milio",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 66,
+          "bans": 2,
+          "wins": 34,
+          "losses": 32,
+          "pickRate": 13.74,
+          "banRate": 1.22,
+          "winRate": 51.515151515151516,
+          "presence": 14.96
+        },
+        {
+          "id": "Qiyana",
+          "name": "Qiyana",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 21,
+          "bans": 11,
+          "wins": 10,
+          "losses": 11,
+          "pickRate": 11.379999999999999,
+          "banRate": 3.88,
+          "winRate": 47.61904761904761,
+          "presence": 15.259999999999998
+        },
+        {
+          "id": "Yunara",
+          "name": "Yunara",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 64,
+          "bans": 26,
+          "wins": 31,
+          "losses": 33,
+          "pickRate": 10.98,
+          "banRate": 3.46,
+          "winRate": 48.4375,
+          "presence": 14.440000000000001
+        },
+        {
+          "id": "Ahri",
+          "name": "Ahri",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 51,
+          "bans": 24,
+          "wins": 28,
+          "losses": 23,
+          "pickRate": 9.559999999999999,
+          "banRate": 5.0,
+          "winRate": 54.90196078431373,
+          "presence": 14.559999999999999
+        },
+        {
+          "id": "Rakan",
+          "name": "Rakan",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
           "picks": 23,
-          "bans": 4,
-          "wins": 15,
-          "losses": 8,
-          "pickRate": 5.88235294117647,
-          "banRate": 1.0230179028132993,
-          "winRate": 65.21739130434783,
-          "presence": 6.905370843989769
+          "bans": 9,
+          "wins": 13,
+          "losses": 10,
+          "pickRate": 7.959999999999999,
+          "banRate": 6.6,
+          "winRate": 56.52173913043478,
+          "presence": 14.559999999999999
         },
         {
           "id": "Leona",
@@ -7438,10 +7168,26 @@
           "bans": 7,
           "wins": 9,
           "losses": 11,
-          "pickRate": 5.115089514066496,
-          "banRate": 1.7902813299232736,
+          "pickRate": 12.040000000000001,
+          "banRate": 0.8,
           "winRate": 45.0,
-          "presence": 6.90537084398977
+          "presence": 12.840000000000002
+        },
+        {
+          "id": "Rell",
+          "name": "Rell",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 34,
+          "bans": 2,
+          "wins": 16,
+          "losses": 18,
+          "pickRate": 12.4,
+          "banRate": 0.24,
+          "winRate": 47.05882352941176,
+          "presence": 12.64
         },
         {
           "id": "Kaisa",
@@ -7454,106 +7200,74 @@
           "bans": 15,
           "wins": 7,
           "losses": 6,
-          "pickRate": 3.324808184143223,
-          "banRate": 3.8363171355498724,
+          "pickRate": 8.959999999999999,
+          "banRate": 4.74,
           "winRate": 53.84615384615385,
-          "presence": 7.161125319693095
+          "presence": 13.7
         },
         {
-          "id": "Xayah",
-          "name": "Xayah",
+          "id": "Sivir",
+          "name": "Sivir",
           "role": "ADC",
           "roles": [
             "ADC"
           ],
-          "picks": 19,
-          "bans": 7,
-          "wins": 12,
-          "losses": 7,
-          "pickRate": 4.859335038363171,
-          "banRate": 1.7902813299232736,
-          "winRate": 63.1578947368421,
-          "presence": 6.649616368286445
-        },
-        {
-          "id": "Jax",
-          "name": "Jax",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 13,
-          "bans": 14,
-          "wins": 7,
-          "losses": 6,
-          "pickRate": 3.324808184143223,
-          "banRate": 3.580562659846547,
-          "winRate": 53.84615384615385,
-          "presence": 6.90537084398977
-        },
-        {
-          "id": "Kalista",
-          "name": "Kalista",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 16,
-          "bans": 9,
-          "wins": 6,
-          "losses": 10,
-          "pickRate": 4.092071611253197,
-          "banRate": 2.3017902813299234,
-          "winRate": 37.5,
-          "presence": 6.3938618925831205
-        },
-        {
-          "id": "Aurora",
-          "name": "Aurora",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 6,
-          "bans": 21,
-          "wins": 2,
-          "losses": 4,
-          "pickRate": 1.5345268542199488,
-          "banRate": 5.3708439897698215,
-          "winRate": 33.33333333333333,
-          "presence": 6.90537084398977
-        },
-        {
-          "id": "Leblanc",
-          "name": "LeBlanc",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 9,
-          "bans": 17,
-          "wins": 3,
-          "losses": 6,
-          "pickRate": 2.3017902813299234,
-          "banRate": 4.3478260869565215,
-          "winRate": 33.33333333333333,
-          "presence": 6.649616368286445
-        },
-        {
-          "id": "Yone",
-          "name": "Yone",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 11,
-          "bans": 13,
-          "wins": 6,
-          "losses": 5,
-          "pickRate": 2.813299232736573,
-          "banRate": 3.324808184143223,
+          "picks": 44,
+          "bans": 32,
+          "wins": 24,
+          "losses": 20,
+          "pickRate": 9.34,
+          "banRate": 3.8400000000000007,
           "winRate": 54.54545454545454,
-          "presence": 6.138107416879796
+          "presence": 13.18
+        },
+        {
+          "id": "Skarner",
+          "name": "Skarner",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 17,
+          "bans": 17,
+          "wins": 11,
+          "losses": 6,
+          "pickRate": 5.54,
+          "banRate": 8.3,
+          "winRate": 64.70588235294117,
+          "presence": 13.84
+        },
+        {
+          "id": "Mel",
+          "name": "Mel",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 14,
+          "bans": 17,
+          "wins": 8,
+          "losses": 6,
+          "pickRate": 7.659999999999999,
+          "banRate": 5.24,
+          "winRate": 57.14285714285714,
+          "presence": 12.899999999999999
+        },
+        {
+          "id": "Trundle",
+          "name": "Trundle",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 22,
+          "bans": 34,
+          "wins": 12,
+          "losses": 10,
+          "pickRate": 7.08,
+          "banRate": 5.82,
+          "winRate": 54.54545454545454,
+          "presence": 12.9
         },
         {
           "id": "Shen",
@@ -7566,10 +7280,58 @@
           "bans": 18,
           "wins": 3,
           "losses": 4,
-          "pickRate": 1.7902813299232736,
-          "banRate": 4.603580562659847,
+          "pickRate": 4.76,
+          "banRate": 8.040000000000001,
           "winRate": 42.857142857142854,
-          "presence": 6.3938618925831205
+          "presence": 12.8
+        },
+        {
+          "id": "Taliyah",
+          "name": "Taliyah",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 27,
+          "bans": 9,
+          "wins": 10,
+          "losses": 17,
+          "pickRate": 8.620000000000001,
+          "banRate": 2.82,
+          "winRate": 37.03703703703704,
+          "presence": 11.440000000000001
+        },
+        {
+          "id": "Jax",
+          "name": "Jax",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 13,
+          "bans": 14,
+          "wins": 7,
+          "losses": 6,
+          "pickRate": 6.06,
+          "banRate": 5.66,
+          "winRate": 53.84615384615385,
+          "presence": 11.719999999999999
+        },
+        {
+          "id": "Alistar",
+          "name": "Alistar",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 36,
+          "bans": 13,
+          "wins": 15,
+          "losses": 21,
+          "pickRate": 8.9,
+          "banRate": 1.6600000000000001,
+          "winRate": 41.66666666666667,
+          "presence": 10.56
         },
         {
           "id": "Renata",
@@ -7582,74 +7344,150 @@
           "bans": 8,
           "wins": 6,
           "losses": 8,
-          "pickRate": 3.580562659846547,
-          "banRate": 2.0460358056265986,
+          "pickRate": 5.26,
+          "banRate": 6.459999999999999,
           "winRate": 42.857142857142854,
-          "presence": 5.626598465473146
+          "presence": 11.719999999999999
         },
         {
-          "id": "Maokai",
-          "name": "Maokai",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 9,
-          "bans": 6,
-          "wins": 6,
-          "losses": 3,
-          "pickRate": 2.3017902813299234,
-          "banRate": 1.5345268542199488,
-          "winRate": 66.66666666666666,
-          "presence": 3.836317135549872
-        },
-        {
-          "id": "Lux",
-          "name": "Lux",
+          "id": "Galio",
+          "name": "Galio",
           "role": "MID",
           "roles": [
             "MID"
           ],
-          "picks": 13,
-          "bans": 0,
-          "wins": 8,
-          "losses": 5,
-          "pickRate": 3.324808184143223,
-          "banRate": 0.0,
-          "winRate": 61.53846153846154,
-          "presence": 3.324808184143223
+          "picks": 20,
+          "bans": 23,
+          "wins": 9,
+          "losses": 11,
+          "pickRate": 6.44,
+          "banRate": 4.7,
+          "winRate": 45.0,
+          "presence": 11.14
         },
         {
-          "id": "Xerath",
-          "name": "Xerath",
-          "role": "SUPPORT",
+          "id": "Neeko",
+          "name": "Neeko",
+          "role": "MID",
           "roles": [
-            "SUPPORT"
+            "MID"
           ],
-          "picks": 8,
-          "bans": 4,
-          "wins": 4,
-          "losses": 4,
-          "pickRate": 2.0460358056265986,
-          "banRate": 1.0230179028132993,
-          "winRate": 50.0,
-          "presence": 3.069053708439898
+          "picks": 53,
+          "bans": 17,
+          "wins": 23,
+          "losses": 30,
+          "pickRate": 7.56,
+          "banRate": 2.84,
+          "winRate": 43.39622641509434,
+          "presence": 10.399999999999999
         },
         {
-          "id": "Ornn",
-          "name": "Ornn",
+          "id": "Sion",
+          "name": "Sion",
           "role": "TOP",
           "roles": [
             "TOP"
           ],
-          "picks": 10,
-          "bans": 1,
+          "picks": 45,
+          "bans": 16,
+          "wins": 24,
+          "losses": 21,
+          "pickRate": 7.5,
+          "banRate": 2.6,
+          "winRate": 53.333333333333336,
+          "presence": 10.1
+        },
+        {
+          "id": "Annie",
+          "name": "Annie",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 17,
+          "bans": 43,
+          "wins": 11,
+          "losses": 6,
+          "pickRate": 5.12,
+          "banRate": 5.76,
+          "winRate": 64.70588235294117,
+          "presence": 10.879999999999999
+        },
+        {
+          "id": "Locke",
+          "name": "Locke",
+          "role": "",
+          "roles": [],
+          "picks": 4,
+          "bans": 31,
+          "wins": 1,
+          "losses": 3,
+          "pickRate": 2.86,
+          "banRate": 8.34,
+          "winRate": 25.0,
+          "presence": 11.2
+        },
+        {
+          "id": "Kalista",
+          "name": "Kalista",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 16,
+          "bans": 9,
           "wins": 6,
-          "losses": 4,
-          "pickRate": 2.557544757033248,
-          "banRate": 0.2557544757033248,
-          "winRate": 60.0,
-          "presence": 2.813299232736573
+          "losses": 10,
+          "pickRate": 5.4399999999999995,
+          "banRate": 4.04,
+          "winRate": 37.5,
+          "presence": 9.48
+        },
+        {
+          "id": "Xayah",
+          "name": "Xayah",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 19,
+          "bans": 7,
+          "wins": 12,
+          "losses": 7,
+          "pickRate": 6.42,
+          "banRate": 2.7,
+          "winRate": 63.1578947368421,
+          "presence": 9.120000000000001
+        },
+        {
+          "id": "Zaahen",
+          "name": "Zaahen",
+          "role": "",
+          "roles": [],
+          "picks": 23,
+          "bans": 4,
+          "wins": 15,
+          "losses": 8,
+          "pickRate": 7.68,
+          "banRate": 0.4,
+          "winRate": 65.21739130434783,
+          "presence": 8.08
+        },
+        {
+          "id": "Azir",
+          "name": "Azir",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 33,
+          "bans": 58,
+          "wins": 17,
+          "losses": 16,
+          "pickRate": 3.2399999999999998,
+          "banRate": 5.68,
+          "winRate": 51.515151515151516,
+          "presence": 8.92
         },
         {
           "id": "Senna",
@@ -7662,298 +7500,90 @@
           "bans": 4,
           "wins": 1,
           "losses": 6,
-          "pickRate": 1.7902813299232736,
-          "banRate": 1.0230179028132993,
+          "pickRate": 4.74,
+          "banRate": 3.44,
           "winRate": 14.285714285714285,
-          "presence": 2.813299232736573
+          "presence": 8.18
         },
         {
-          "id": "Yuumi",
-          "name": "Yuumi",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 6,
-          "bans": 5,
-          "wins": 5,
-          "losses": 1,
-          "pickRate": 1.5345268542199488,
-          "banRate": 1.278772378516624,
-          "winRate": 83.33333333333334,
-          "presence": 2.813299232736573
-        },
-        {
-          "id": "Gwen",
-          "name": "Gwen",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 5,
-          "bans": 6,
-          "wins": 0,
-          "losses": 5,
-          "pickRate": 1.278772378516624,
-          "banRate": 1.5345268542199488,
-          "winRate": 0.0,
-          "presence": 2.813299232736573
-        },
-        {
-          "id": "Tristana",
-          "name": "Tristana",
+          "id": "TwistedFate",
+          "name": "Twisted Fate",
           "role": "MID",
           "roles": [
             "MID"
           ],
-          "picks": 6,
-          "bans": 4,
-          "wins": 3,
-          "losses": 3,
-          "pickRate": 1.5345268542199488,
-          "banRate": 1.0230179028132993,
-          "winRate": 50.0,
-          "presence": 2.557544757033248
-        },
-        {
-          "id": "Elise",
-          "name": "Elise",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 6,
-          "bans": 3,
-          "wins": 2,
+          "picks": 8,
+          "bans": 39,
+          "wins": 4,
           "losses": 4,
-          "pickRate": 1.5345268542199488,
-          "banRate": 0.7672634271099744,
-          "winRate": 33.33333333333333,
-          "presence": 2.3017902813299234
-        },
-        {
-          "id": "Draven",
-          "name": "Draven",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 5,
-          "bans": 4,
-          "wins": 3,
-          "losses": 2,
-          "pickRate": 1.278772378516624,
-          "banRate": 1.0230179028132993,
-          "winRate": 60.0,
-          "presence": 2.3017902813299234
-        },
-        {
-          "id": "Kennen",
-          "name": "Kennen",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 5,
-          "bans": 4,
-          "wins": 2,
-          "losses": 3,
-          "pickRate": 1.278772378516624,
-          "banRate": 1.0230179028132993,
-          "winRate": 40.0,
-          "presence": 2.3017902813299234
-        },
-        {
-          "id": "Zeri",
-          "name": "Zeri",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 7,
-          "bans": 1,
-          "wins": 5,
-          "losses": 2,
-          "pickRate": 1.7902813299232736,
-          "banRate": 0.2557544757033248,
-          "winRate": 71.42857142857143,
-          "presence": 2.0460358056265986
-        },
-        {
-          "id": "Hwei",
-          "name": "Hwei",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 6,
-          "bans": 2,
-          "wins": 3,
-          "losses": 3,
-          "pickRate": 1.5345268542199488,
-          "banRate": 0.5115089514066496,
+          "pickRate": 2.7199999999999998,
+          "banRate": 5.4,
           "winRate": 50.0,
-          "presence": 2.0460358056265986
+          "presence": 8.120000000000001
         },
         {
-          "id": "Aphelios",
-          "name": "Aphelios",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 5,
-          "bans": 3,
-          "wins": 3,
-          "losses": 2,
-          "pickRate": 1.278772378516624,
-          "banRate": 0.7672634271099744,
-          "winRate": 60.0,
-          "presence": 2.0460358056265986
-        },
-        {
-          "id": "KogMaw",
-          "name": "Kog'Maw",
-          "role": "ADC",
-          "roles": [
-            "ADC"
-          ],
-          "picks": 5,
-          "bans": 2,
-          "wins": 2,
-          "losses": 3,
-          "pickRate": 1.278772378516624,
-          "banRate": 0.5115089514066496,
-          "winRate": 40.0,
-          "presence": 1.7902813299232738
-        },
-        {
-          "id": "Sejuani",
-          "name": "Sejuani",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 5,
-          "bans": 0,
-          "wins": 2,
-          "losses": 3,
-          "pickRate": 1.278772378516624,
-          "banRate": 0.0,
-          "winRate": 40.0,
-          "presence": 1.278772378516624
-        },
-        {
-          "id": "Aatrox",
-          "name": "Aatrox",
+          "id": "Ornn",
+          "name": "Ornn",
           "role": "TOP",
           "roles": [
             "TOP"
           ],
-          "picks": 5,
-          "bans": 0,
-          "wins": 0,
+          "picks": 10,
+          "bans": 1,
+          "wins": 6,
+          "losses": 4,
+          "pickRate": 6.44,
+          "banRate": 0.1,
+          "winRate": 60.0,
+          "presence": 6.54
+        },
+        {
+          "id": "Yone",
+          "name": "Yone",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 11,
+          "bans": 13,
+          "wins": 6,
           "losses": 5,
-          "pickRate": 1.278772378516624,
-          "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 1.278772378516624
+          "pickRate": 1.92,
+          "banRate": 5.5600000000000005,
+          "winRate": 54.54545454545454,
+          "presence": 7.48
         },
         {
-          "id": "Thresh",
-          "name": "Thresh",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 4,
-          "bans": 1,
-          "wins": 2,
-          "losses": 2,
-          "pickRate": 1.0230179028132993,
-          "banRate": 0.2557544757033248,
-          "winRate": 50.0,
-          "presence": 1.278772378516624
-        },
-        {
-          "id": "DrMundo",
-          "name": "Dr. Mundo",
+          "id": "Maokai",
+          "name": "Maokai",
           "role": "TOP",
           "roles": [
             "TOP"
           ],
-          "picks": 3,
-          "bans": 1,
-          "wins": 0,
+          "picks": 9,
+          "bans": 6,
+          "wins": 6,
           "losses": 3,
-          "pickRate": 0.7672634271099744,
-          "banRate": 0.2557544757033248,
-          "winRate": 0.0,
-          "presence": 1.0230179028132993
-        },
-        {
-          "id": "Malphite",
-          "name": "Malphite",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 3,
-          "bans": 0,
-          "wins": 1,
-          "losses": 2,
-          "pickRate": 0.7672634271099744,
-          "banRate": 0.0,
-          "winRate": 33.33333333333333,
-          "presence": 0.7672634271099744
-        },
-        {
-          "id": "Lissandra",
-          "name": "Lissandra",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 3,
-          "bans": 0,
-          "wins": 2,
-          "losses": 1,
-          "pickRate": 0.7672634271099744,
-          "banRate": 0.0,
+          "pickRate": 1.92,
+          "banRate": 5.46,
           "winRate": 66.66666666666666,
-          "presence": 0.7672634271099744
+          "presence": 7.38
         },
         {
-          "id": "Khazix",
-          "name": "Kha'Zix",
-          "role": "JUNGLE",
+          "id": "MissFortune",
+          "name": "Miss Fortune",
+          "role": "ADC",
           "roles": [
-            "JUNGLE"
+            "ADC"
           ],
-          "picks": 3,
-          "bans": 0,
-          "wins": 2,
-          "losses": 1,
-          "pickRate": 0.7672634271099744,
-          "banRate": 0.0,
-          "winRate": 66.66666666666666,
-          "presence": 0.7672634271099744
-        },
-        {
-          "id": "Nidalee",
-          "name": "Nidalee",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 3,
-          "bans": 0,
-          "wins": 2,
-          "losses": 1,
-          "pickRate": 0.7672634271099744,
-          "banRate": 0.0,
-          "winRate": 66.66666666666666,
-          "presence": 0.7672634271099744
+          "picks": 25,
+          "bans": 9,
+          "wins": 15,
+          "losses": 10,
+          "pickRate": 4.9799999999999995,
+          "banRate": 0.9800000000000001,
+          "winRate": 60.0,
+          "presence": 5.96
         },
         {
           "id": "Blitzcrank",
@@ -7966,10 +7596,90 @@
           "bans": 0,
           "wins": 1,
           "losses": 1,
-          "pickRate": 0.5115089514066496,
+          "pickRate": 5.0,
           "banRate": 0.0,
           "winRate": 50.0,
-          "presence": 0.5115089514066496
+          "presence": 5.0
+        },
+        {
+          "id": "Corki",
+          "name": "Corki",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 25,
+          "bans": 16,
+          "wins": 11,
+          "losses": 14,
+          "pickRate": 3.3,
+          "banRate": 1.8,
+          "winRate": 44.0,
+          "presence": 5.1
+        },
+        {
+          "id": "Zeri",
+          "name": "Zeri",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 7,
+          "bans": 1,
+          "wins": 5,
+          "losses": 2,
+          "pickRate": 4.54,
+          "banRate": 0.1,
+          "winRate": 71.42857142857143,
+          "presence": 4.64
+        },
+        {
+          "id": "Nami",
+          "name": "Nami",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 21,
+          "bans": 20,
+          "wins": 10,
+          "losses": 11,
+          "pickRate": 2.9,
+          "banRate": 1.9600000000000002,
+          "winRate": 47.61904761904761,
+          "presence": 4.86
+        },
+        {
+          "id": "KogMaw",
+          "name": "Kog'Maw",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 5,
+          "bans": 2,
+          "wins": 2,
+          "losses": 3,
+          "pickRate": 2.96,
+          "banRate": 1.0,
+          "winRate": 40.0,
+          "presence": 3.96
+        },
+        {
+          "id": "Leblanc",
+          "name": "LeBlanc",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 9,
+          "bans": 17,
+          "wins": 3,
+          "losses": 6,
+          "pickRate": 2.0,
+          "banRate": 1.9,
+          "winRate": 33.33333333333333,
+          "presence": 3.9
         },
         {
           "id": "Volibear",
@@ -7982,170 +7692,74 @@
           "bans": 0,
           "wins": 2,
           "losses": 0,
-          "pickRate": 0.5115089514066496,
+          "pickRate": 3.4,
           "banRate": 0.0,
           "winRate": 100.0,
-          "presence": 0.5115089514066496
+          "presence": 3.4
         },
         {
-          "id": "Nasus",
-          "name": "Nasus",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 2,
-          "bans": 0,
-          "wins": 0,
-          "losses": 2,
-          "pickRate": 0.5115089514066496,
-          "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Kled",
-          "name": "Kled",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 2,
-          "bans": 0,
-          "wins": 1,
-          "losses": 1,
-          "pickRate": 0.5115089514066496,
-          "banRate": 0.0,
-          "winRate": 50.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Gragas",
-          "name": "Gragas",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 2,
-          "bans": 0,
-          "wins": 1,
-          "losses": 1,
-          "pickRate": 0.5115089514066496,
-          "banRate": 0.0,
-          "winRate": 50.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Illaoi",
-          "name": "Illaoi",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 2,
-          "bans": 0,
-          "wins": 2,
-          "losses": 0,
-          "pickRate": 0.5115089514066496,
-          "banRate": 0.0,
-          "winRate": 100.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "TahmKench",
-          "name": "Tahm Kench",
-          "role": "TOP",
-          "roles": [
-            "TOP"
-          ],
-          "picks": 2,
-          "bans": 0,
-          "wins": 0,
-          "losses": 2,
-          "pickRate": 0.5115089514066496,
-          "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Braum",
-          "name": "Braum",
-          "role": "SUPPORT",
-          "roles": [
-            "SUPPORT"
-          ],
-          "picks": 2,
-          "bans": 0,
-          "wins": 2,
-          "losses": 0,
-          "pickRate": 0.5115089514066496,
-          "banRate": 0.0,
-          "winRate": 100.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Graves",
-          "name": "Graves",
+          "id": "Elise",
+          "name": "Elise",
           "role": "JUNGLE",
           "roles": [
             "JUNGLE"
           ],
-          "picks": 2,
+          "picks": 6,
+          "bans": 3,
+          "wins": 2,
+          "losses": 4,
+          "pickRate": 3.0,
+          "banRate": 0.3,
+          "winRate": 33.33333333333333,
+          "presence": 3.3
+        },
+        {
+          "id": "Tristana",
+          "name": "Tristana",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 6,
+          "bans": 4,
+          "wins": 3,
+          "losses": 3,
+          "pickRate": 2.56,
+          "banRate": 0.54,
+          "winRate": 50.0,
+          "presence": 3.1
+        },
+        {
+          "id": "Sejuani",
+          "name": "Sejuani",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 5,
           "bans": 0,
-          "wins": 0,
-          "losses": 2,
-          "pickRate": 0.5115089514066496,
+          "wins": 2,
+          "losses": 3,
+          "pickRate": 2.92,
           "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 0.5115089514066496
+          "winRate": 40.0,
+          "presence": 2.92
         },
         {
-          "id": "Yasuo",
-          "name": "Yasuo",
-          "role": "TOP",
+          "id": "Yuumi",
+          "name": "Yuumi",
+          "role": "SUPPORT",
           "roles": [
-            "TOP"
+            "SUPPORT"
           ],
-          "picks": 1,
-          "bans": 1,
-          "wins": 0,
+          "picks": 6,
+          "bans": 5,
+          "wins": 5,
           "losses": 1,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.2557544757033248,
-          "winRate": 0.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Zoe",
-          "name": "Zoe",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 1,
-          "bans": 1,
-          "wins": 1,
-          "losses": 0,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.2557544757033248,
-          "winRate": 100.0,
-          "presence": 0.5115089514066496
-        },
-        {
-          "id": "Vladimir",
-          "name": "Vladimir",
-          "role": "MID",
-          "roles": [
-            "MID"
-          ],
-          "picks": 1,
-          "bans": 1,
-          "wins": 1,
-          "losses": 0,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.2557544757033248,
-          "winRate": 100.0,
-          "presence": 0.5115089514066496
+          "pickRate": 2.42,
+          "banRate": 0.5,
+          "winRate": 83.33333333333334,
+          "presence": 2.92
         },
         {
           "id": "Urgot",
@@ -8158,10 +7772,10 @@
           "bans": 0,
           "wins": 0,
           "losses": 1,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 2.5,
           "banRate": 0.0,
           "winRate": 0.0,
-          "presence": 0.2557544757033248
+          "presence": 2.5
         },
         {
           "id": "Udyr",
@@ -8174,74 +7788,186 @@
           "bans": 0,
           "wins": 0,
           "losses": 1,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 2.5,
           "banRate": 0.0,
           "winRate": 0.0,
-          "presence": 0.2557544757033248
+          "presence": 2.5
         },
         {
-          "id": "Twitch",
-          "name": "Twitch",
+          "id": "Draven",
+          "name": "Draven",
           "role": "ADC",
           "roles": [
             "ADC"
           ],
-          "picks": 1,
-          "bans": 0,
-          "wins": 0,
-          "losses": 1,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 0.2557544757033248
+          "picks": 5,
+          "bans": 4,
+          "wins": 3,
+          "losses": 2,
+          "pickRate": 1.44,
+          "banRate": 1.34,
+          "winRate": 60.0,
+          "presence": 2.7800000000000002
         },
         {
-          "id": "Chogath",
-          "name": "Cho'Gath",
+          "id": "Aurora",
+          "name": "Aurora",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 6,
+          "bans": 21,
+          "wins": 2,
+          "losses": 4,
+          "pickRate": 0.7,
+          "banRate": 2.2800000000000002,
+          "winRate": 33.33333333333333,
+          "presence": 2.9800000000000004
+        },
+        {
+          "id": "Yasuo",
+          "name": "Yasuo",
           "role": "TOP",
           "roles": [
             "TOP"
           ],
           "picks": 1,
-          "bans": 0,
-          "wins": 1,
-          "losses": 0,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.0,
-          "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "bans": 1,
+          "wins": 0,
+          "losses": 1,
+          "pickRate": 1.1199999999999999,
+          "banRate": 1.1199999999999999,
+          "winRate": 0.0,
+          "presence": 2.2399999999999998
         },
         {
-          "id": "Velkoz",
-          "name": "Vel'Koz",
+          "id": "Kennen",
+          "name": "Kennen",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 5,
+          "bans": 4,
+          "wins": 2,
+          "losses": 3,
+          "pickRate": 1.3,
+          "banRate": 0.4,
+          "winRate": 40.0,
+          "presence": 1.7000000000000002
+        },
+        {
+          "id": "Xerath",
+          "name": "Xerath",
           "role": "SUPPORT",
           "roles": [
             "SUPPORT"
           ],
-          "picks": 1,
-          "bans": 0,
-          "wins": 1,
-          "losses": 0,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.0,
-          "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "picks": 8,
+          "bans": 4,
+          "wins": 4,
+          "losses": 4,
+          "pickRate": 1.16,
+          "banRate": 0.58,
+          "winRate": 50.0,
+          "presence": 1.7399999999999998
         },
         {
-          "id": "Lillia",
-          "name": "Lillia",
-          "role": "JUNGLE",
+          "id": "Hwei",
+          "name": "Hwei",
+          "role": "MID",
           "roles": [
-            "JUNGLE"
+            "MID"
           ],
-          "picks": 1,
+          "picks": 6,
+          "bans": 2,
+          "wins": 3,
+          "losses": 3,
+          "pickRate": 1.4,
+          "banRate": 0.2,
+          "winRate": 50.0,
+          "presence": 1.5999999999999999
+        },
+        {
+          "id": "Lux",
+          "name": "Lux",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 13,
+          "bans": 0,
+          "wins": 8,
+          "losses": 5,
+          "pickRate": 1.4600000000000002,
+          "banRate": 0.0,
+          "winRate": 61.53846153846154,
+          "presence": 1.4600000000000002
+        },
+        {
+          "id": "Aatrox",
+          "name": "Aatrox",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 5,
           "bans": 0,
           "wins": 0,
-          "losses": 1,
-          "pickRate": 0.2557544757033248,
+          "losses": 5,
+          "pickRate": 1.44,
           "banRate": 0.0,
           "winRate": 0.0,
-          "presence": 0.2557544757033248
+          "presence": 1.44
+        },
+        {
+          "id": "Lissandra",
+          "name": "Lissandra",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1,
+          "pickRate": 1.3599999999999999,
+          "banRate": 0.0,
+          "winRate": 66.66666666666666,
+          "presence": 1.3599999999999999
+        },
+        {
+          "id": "Gragas",
+          "name": "Gragas",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1,
+          "pickRate": 1.22,
+          "banRate": 0.0,
+          "winRate": 50.0,
+          "presence": 1.22
+        },
+        {
+          "id": "Malphite",
+          "name": "Malphite",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 3,
+          "bans": 0,
+          "wins": 1,
+          "losses": 2,
+          "pickRate": 1.2,
+          "banRate": 0.0,
+          "winRate": 33.33333333333333,
+          "presence": 1.2
         },
         {
           "id": "Shyvana",
@@ -8254,78 +7980,94 @@
           "bans": 0,
           "wins": 1,
           "losses": 0,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 1.1199999999999999,
           "banRate": 0.0,
           "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "presence": 1.1199999999999999
         },
         {
-          "id": "Morgana",
-          "name": "Morgana",
-          "role": "SUPPORT",
+          "id": "Nasus",
+          "name": "Nasus",
+          "role": "TOP",
           "roles": [
-            "SUPPORT"
+            "TOP"
           ],
-          "picks": 1,
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2,
+          "pickRate": 1.04,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 1.04
+        },
+        {
+          "id": "Kled",
+          "name": "Kled",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 2,
           "bans": 0,
           "wins": 1,
-          "losses": 0,
-          "pickRate": 0.2557544757033248,
+          "losses": 1,
+          "pickRate": 1.04,
           "banRate": 0.0,
-          "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "winRate": 50.0,
+          "presence": 1.04
         },
         {
-          "id": "AurelionSol",
-          "name": "Aurelion Sol",
-          "role": "MID",
+          "id": "Gwen",
+          "name": "Gwen",
+          "role": "TOP",
           "roles": [
-            "MID"
+            "TOP"
+          ],
+          "picks": 5,
+          "bans": 6,
+          "wins": 0,
+          "losses": 5,
+          "pickRate": 0.54,
+          "banRate": 0.58,
+          "winRate": 0.0,
+          "presence": 1.12
+        },
+        {
+          "id": "Twitch",
+          "name": "Twitch",
+          "role": "ADC",
+          "roles": [
+            "ADC"
           ],
           "picks": 1,
           "bans": 0,
           "wins": 0,
           "losses": 1,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 0.9,
           "banRate": 0.0,
           "winRate": 0.0,
-          "presence": 0.2557544757033248
+          "presence": 0.9
         },
         {
-          "id": "Irelia",
-          "name": "Irelia",
+          "id": "Chogath",
+          "name": "Cho'Gath",
           "role": "TOP",
           "roles": [
             "TOP"
           ],
           "picks": 1,
           "bans": 0,
-          "wins": 0,
-          "losses": 1,
-          "pickRate": 0.2557544757033248,
+          "wins": 1,
+          "losses": 0,
+          "pickRate": 0.9,
           "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 0.2557544757033248
+          "winRate": 100.0,
+          "presence": 0.9
         },
         {
-          "id": "Zyra",
-          "name": "Zyra",
-          "role": "JUNGLE",
-          "roles": [
-            "JUNGLE"
-          ],
-          "picks": 1,
-          "bans": 0,
-          "wins": 0,
-          "losses": 1,
-          "pickRate": 0.2557544757033248,
-          "banRate": 0.0,
-          "winRate": 0.0,
-          "presence": 0.2557544757033248
-        },
-        {
-          "id": "Soraka",
-          "name": "Soraka",
+          "id": "Velkoz",
+          "name": "Vel'Koz",
           "role": "SUPPORT",
           "roles": [
             "SUPPORT"
@@ -8334,26 +8076,202 @@
           "bans": 0,
           "wins": 1,
           "losses": 0,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 0.9,
           "banRate": 0.0,
           "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "presence": 0.9
         },
         {
-          "id": "RekSai",
-          "name": "Rek'Sai",
+          "id": "Lillia",
+          "name": "Lillia",
           "role": "JUNGLE",
           "roles": [
             "JUNGLE"
           ],
           "picks": 1,
           "bans": 0,
+          "wins": 0,
+          "losses": 1,
+          "pickRate": 0.9,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 0.9
+        },
+        {
+          "id": "Aphelios",
+          "name": "Aphelios",
+          "role": "ADC",
+          "roles": [
+            "ADC"
+          ],
+          "picks": 5,
+          "bans": 3,
+          "wins": 3,
+          "losses": 2,
+          "pickRate": 0.6,
+          "banRate": 0.33999999999999997,
+          "winRate": 60.0,
+          "presence": 0.94
+        },
+        {
+          "id": "Thresh",
+          "name": "Thresh",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 4,
+          "bans": 1,
+          "wins": 2,
+          "losses": 2,
+          "pickRate": 0.5,
+          "banRate": 0.1,
+          "winRate": 50.0,
+          "presence": 0.6
+        },
+        {
+          "id": "DrMundo",
+          "name": "Dr. Mundo",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 3,
+          "bans": 1,
+          "wins": 0,
+          "losses": 3,
+          "pickRate": 0.4,
+          "banRate": 0.13999999999999999,
+          "winRate": 0.0,
+          "presence": 0.54
+        },
+        {
+          "id": "Nidalee",
+          "name": "Nidalee",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1,
+          "pickRate": 0.4,
+          "banRate": 0.0,
+          "winRate": 66.66666666666666,
+          "presence": 0.4
+        },
+        {
+          "id": "Khazix",
+          "name": "Kha'Zix",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1,
+          "pickRate": 0.33999999999999997,
+          "banRate": 0.0,
+          "winRate": 66.66666666666666,
+          "presence": 0.33999999999999997
+        },
+        {
+          "id": "Graves",
+          "name": "Graves",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2,
+          "pickRate": 0.3,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 0.3
+        },
+        {
+          "id": "Vladimir",
+          "name": "Vladimir",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 1,
+          "bans": 1,
           "wins": 1,
           "losses": 0,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 0.13999999999999999,
+          "banRate": 0.13999999999999999,
+          "winRate": 100.0,
+          "presence": 0.27999999999999997
+        },
+        {
+          "id": "Illaoi",
+          "name": "Illaoi",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0,
+          "pickRate": 0.2,
           "banRate": 0.0,
           "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "presence": 0.2
+        },
+        {
+          "id": "TahmKench",
+          "name": "Tahm Kench",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2,
+          "pickRate": 0.2,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 0.2
+        },
+        {
+          "id": "Braum",
+          "name": "Braum",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0,
+          "pickRate": 0.2,
+          "banRate": 0.0,
+          "winRate": 100.0,
+          "presence": 0.2
+        },
+        {
+          "id": "Zoe",
+          "name": "Zoe",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 1,
+          "bans": 1,
+          "wins": 1,
+          "losses": 0,
+          "pickRate": 0.1,
+          "banRate": 0.1,
+          "winRate": 100.0,
+          "presence": 0.2
         },
         {
           "id": "Vex",
@@ -8366,10 +8284,106 @@
           "bans": 0,
           "wins": 1,
           "losses": 0,
-          "pickRate": 0.2557544757033248,
+          "pickRate": 0.13999999999999999,
           "banRate": 0.0,
           "winRate": 100.0,
-          "presence": 0.2557544757033248
+          "presence": 0.13999999999999999
+        },
+        {
+          "id": "Morgana",
+          "name": "Morgana",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0,
+          "pickRate": 0.1,
+          "banRate": 0.0,
+          "winRate": 100.0,
+          "presence": 0.1
+        },
+        {
+          "id": "AurelionSol",
+          "name": "Aurelion Sol",
+          "role": "MID",
+          "roles": [
+            "MID"
+          ],
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1,
+          "pickRate": 0.1,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 0.1
+        },
+        {
+          "id": "Irelia",
+          "name": "Irelia",
+          "role": "TOP",
+          "roles": [
+            "TOP"
+          ],
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1,
+          "pickRate": 0.1,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 0.1
+        },
+        {
+          "id": "Zyra",
+          "name": "Zyra",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1,
+          "pickRate": 0.1,
+          "banRate": 0.0,
+          "winRate": 0.0,
+          "presence": 0.1
+        },
+        {
+          "id": "Soraka",
+          "name": "Soraka",
+          "role": "SUPPORT",
+          "roles": [
+            "SUPPORT"
+          ],
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0,
+          "pickRate": 0.1,
+          "banRate": 0.0,
+          "winRate": 100.0,
+          "presence": 0.1
+        },
+        {
+          "id": "RekSai",
+          "name": "Rek'Sai",
+          "role": "JUNGLE",
+          "roles": [
+            "JUNGLE"
+          ],
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0,
+          "pickRate": 0.1,
+          "banRate": 0.0,
+          "winRate": 100.0,
+          "presence": 0.1
         }
       ],
       "sources": [
@@ -8405,6 +8419,6 @@
       "lpl2026"
     ],
     "errors": [],
-    "schedule": "hourly"
+    "schedule": "every 30 minutes"
   }
 }
