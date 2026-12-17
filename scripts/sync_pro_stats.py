@@ -149,7 +149,7 @@ def parse_stats_page(text, key, meta, champion_map):
         stripped = line.strip()
         if not phase and any(x in stripped.lower() for x in ("play-in", "group a", "group b", "swiss", "knockout", "playoffs", "rounds 1-2", "rounds 3-4")):
             phase = clean_cell(stripped.strip("# *"))
-        if not re.match(r"^\\|?\\s*\\d+\\s*\\|", stripped):
+        if not re.match(r"^\|?\s*\d+\s*\|", stripped):
             continue
         cells = [clean_cell(x) for x in stripped.strip("|").split("|")]
         if len(cells) < 9 or not cells[0].strip().isdigit():
