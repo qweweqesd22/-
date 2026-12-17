@@ -1,4 +1,5 @@
 name: Deploy DRAFT LAB to GitHub Pages
+# Publish the champion splash showcase and responsive typography refresh.
 # Rebuild the Pages artifact after the liquid-glass draft UI refresh.
 # Deploys the current static app and its sourced tournament data snapshot.
 
