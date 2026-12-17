@@ -12,40 +12,41 @@ OUT = ROOT / "data" / "pro_stats_2026.json"
 UA = {"User-Agent": "Mozilla/5.0 DRAFT-LAB-pro-stats/1.0"}
 READER = "https://r.jina.ai/http://"
 
+YEAR = datetime.now(timezone.utc).year
 SOURCES = {
-    "ewc2026": {
-        "label": "EWC 2026",
-        "url": "https://esports.op.gg/ewc/stats/champion?hl=en_US",
+    f"ewc{YEAR}": {
+        "label": f"EWC {YEAR}",
+        "url": f"https://esports.op.gg/ewc/stats/champion?year={YEAR}&hl=en_US",
         "fallback": "https://esports.op.gg/?hl=en_US",
-        "schedule": "https://esports.op.gg/ewc/schedules?year=2026",
+        "schedule": f"https://esports.op.gg/ewc/schedules?year={YEAR}",
         "kind": "tournament",
     },
-    "worlds2026": {
-        "label": "Worlds 2026",
-        "url": "https://esports.op.gg/worlds/stats/champion?hl=en_US",
+    f"worlds{YEAR}": {
+        "label": f"Worlds {YEAR}",
+        "url": f"https://esports.op.gg/worlds/stats/champion?year={YEAR}&hl=en_US",
         "fallback": "https://esports.op.gg/?hl=en_US",
-        "schedule": "https://esports.op.gg/worlds/schedules?year=2026",
+        "schedule": f"https://esports.op.gg/worlds/schedules?year={YEAR}",
         "kind": "tournament",
     },
-    "msi2026": {
-        "label": "MSI 2026",
-        "url": "https://esports.op.gg/msi/stats/champion?hl=en_US",
+    f"msi{YEAR}": {
+        "label": f"MSI {YEAR}",
+        "url": f"https://esports.op.gg/msi/stats/champion?year={YEAR}&hl=en_US",
         "fallback": "https://esports.op.gg/?hl=en_US",
-        "schedule": "https://esports.op.gg/msi/schedules?year=2026",
+        "schedule": f"https://esports.op.gg/msi/schedules?year={YEAR}",
         "kind": "tournament",
     },
-    "lck2026": {
-        "label": "LCK 2026",
-        "url": "https://esports.op.gg/lck/stats/champion?hl=en_US",
-        "fallback": "https://esports.op.gg/leagues/LCK/2026?hl=en_US",
-        "schedule": "https://esports.op.gg/leagues/LCK/2026",
+    f"lck{YEAR}": {
+        "label": f"LCK {YEAR}",
+        "url": f"https://esports.op.gg/lck/stats/champion?year={YEAR}&hl=en_US",
+        "fallback": f"https://esports.op.gg/leagues/LCK/{YEAR}?hl=en_US",
+        "schedule": f"https://esports.op.gg/leagues/LCK/{YEAR}",
         "kind": "league",
     },
-    "lpl2026": {
-        "label": "LPL 2026",
-        "url": "https://esports.op.gg/lpl/stats/champion?hl=en_US",
-        "fallback": "https://esports.op.gg/leagues/LPL/2026?hl=en_US",
-        "schedule": "https://esports.op.gg/lpl/schedules?year=2026&month=7",
+    f"lpl{YEAR}": {
+        "label": f"LPL {YEAR}",
+        "url": f"https://esports.op.gg/lpl/stats/champion?year={YEAR}&hl=en_US",
+        "fallback": f"https://esports.op.gg/leagues/LPL/{YEAR}?hl=en_US",
+        "schedule": f"https://esports.op.gg/lpl/schedules?year={YEAR}&month=7",
         "kind": "league",
     },
 }
@@ -113,6 +114,10 @@ def count_and_rate(value):
     m = re.search(r"^\s*(\d+)\s*$", value or "")
     return (int(m.group(1)), None) if m else (None, None)
 
+def roles_for(champ_id):
+    key = norm(champ_id)
+    return [lane for lane, ids in ROLE_HINTS.items() if key in ids]
+
 def role_for(champ_id, role_text=""):
     role = norm(role_text)
     roles = {"top": "TOP", "jungle": "JUNGLE", "jg": "JUNGLE", "mid": "MID", "middle": "MID",
@@ -170,7 +175,7 @@ def parse_stats_page(text, key, meta, champion_map):
             "id": champ_id,
             "name": name,
             "role": role_for(champ_id, cells[2] if len(cells) > 2 else ""),
-            "roles": [role_for(champ_id, cells[2] if len(cells) > 2 else "")] if role_for(champ_id, cells[2] if len(cells) > 2 else "") else [],
+            "roles": [role_for(champ_id, cells[2] if len(cells) > 2 else "")] if role_for(champ_id, cells[2] if len(cells) > 2 else "") else roles_for(champ_id),
             "picks": picks or 0,
             "bans": bans or 0,
             "pickRate": pick_rate,
@@ -236,7 +241,7 @@ def parse_summary_rankings(text, key, meta, champion_map):
             if m:
                 champ_id = champion_map.get(norm(m.group(1))) or ALIASES.get(norm(m.group(1)), "")
                 if champ_id:
-                    row = rows.setdefault(champ_id, {"id": champ_id, "name": m.group(1), "role": role_for(champ_id), "roles": [role_for(champ_id)] if role_for(champ_id) else [], "picks": 0, "bans": 0, "pickRate": None, "banRate": None, "wins": 0, "losses": 0, "winRate": None, "presence": None})
+                    row = rows.setdefault(champ_id, {"id": champ_id, "name": m.group(1), "role": role_for(champ_id), "roles": roles_for(champ_id), "picks": 0, "bans": 0, "pickRate": None, "banRate": None, "wins": 0, "losses": 0, "winRate": None, "presence": None})
                     row[mode] = int(m.group(2))
             elif line.startswith(("Rank", "순위")):
                 mode = None
@@ -319,7 +324,8 @@ def main():
         row["presence"] = (row["pickRate"] or 0) + (row["banRate"] or 0) if total_games else None
         combined_rows.append(row)
     combined_rows.sort(key=lambda x: ((x["pickRate"] or 0) + (x["banRate"] or 0) * .75), reverse=True)
-    comps["meta2026"] = {
+    meta_key = f"meta{YEAR}"
+    comps[meta_key] = {
         "label": "2026 통합 프로 메타",
         "shortLabel": "2026 META",
         "sourceLabel": "OP.GG Esports · EWC + Worlds + MSI + LCK + LPL",
@@ -333,7 +339,11 @@ def main():
         "sources": [{"label": SOURCES[k]["label"] + " 챔피언 통계", "url": SOURCES[k]["url"]} for k in SOURCES],
     }
     data = {
-        "schemaVersion": 2,
+        "schemaVersion": 3,
+        "currentYear": YEAR,
+        "activeCompetitionKeys": [*SOURCES.keys(), meta_key],
+        "defaultCompetitionKey": meta_key,
+        "combinedCompetitionKey": meta_key,
         "updatedAt": datetime.now(timezone.utc).date().isoformat(),
         "syncedAt": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "gameVersion": version,
@@ -355,7 +365,7 @@ def main():
     data["updatedAt"] = now.date().isoformat()
     data["syncedAt"] = now.isoformat(timespec="minutes")
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated OP.GG 2026 pro meta: {len(success)} sources, {total_games} games in weighted dataset")
+    print(f"Updated OP.GG {YEAR} pro meta: {len(success)} sources, {total_games} games in weighted dataset")
 
 if __name__ == "__main__":
     main()
