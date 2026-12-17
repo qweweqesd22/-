@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "patch": "16.24",
+  "gameVersion": "16.24.1",
+  "updatedAt": "2026-12-18",
+  "syncedAt": "2026-12-18",
+  "source": "OP.GG",
+  "sourceUrl": "https://op.gg/ko/lol/patch-notes",
+  "officialUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/",
+  "summary": "2026년 마지막 패치. 챔피언 17종 밸런스 변경과 아이템·게임 모드·시스템 변경이 포함됩니다.",
+  "championChanges": [
+    {
+      "id": "Akshan",
+      "name": "아크샨",
+      "type": "buff",
+      "label": "상향",
+      "summary": "E 피해량과 적중 시 효과 계수가 증가하고, R 탄환에도 적중 시·공격 시 효과가 적용됩니다."
+    },
+    {
+      "id": "Briar",
+      "name": "브라이어",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "Q 추가 공격력 계수와 E 지형 충돌 피해량·계수가 감소합니다."
+    },
+    {
+      "id": "Darius",
+      "name": "다리우스",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "기본 지속 효과의 중첩당 출혈 및 최대 출혈 피해에 적용되는 추가 공격력 계수가 감소합니다."
+    },
+    {
+      "id": "Ekko",
+      "name": "에코",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "레벨당 마나 증가량과 기본 체력 재생량이 감소합니다."
+    },
+    {
+      "id": "Ivern",
+      "name": "아이번",
+      "type": "buff",
+      "label": "상향",
+      "summary": "Q·W·E의 주문력 계수가 높아집니다. E의 일부 레벨 기본 보호막은 감소합니다."
+    },
+    {
+      "id": "Kaisa",
+      "name": "카이사",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "Q 기본 피해량과 주문력 계수가 낮아져 단일 대상 최대 피해량이 감소합니다."
+    },
+    {
+      "id": "Kennen",
+      "name": "케넨",
+      "type": "buff",
+      "label": "상향",
+      "summary": "E 공격 속도 효과가 오래 지속되고 증가량이 커지며, R 초반 레벨 피해량이 증가합니다."
+    },
+    {
+      "id": "Leona",
+      "name": "레오나",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "기본 방어력이 43에서 38로 감소합니다."
+    },
+    {
+      "id": "Neeko",
+      "name": "니코",
+      "type": "buff",
+      "label": "상향",
+      "summary": "공격 속도 계수가 높아지고 W에 추가 공격력 계수가 생기며 E 최소 속박 시간이 증가합니다."
+    },
+    {
+      "id": "Nocturne",
+      "name": "녹턴",
+      "type": "buff",
+      "label": "상향",
+      "summary": "레벨당 공격력·방어력·마법 저항력 증가량이 높아집니다."
+    },
+    {
+      "id": "Rumble",
+      "name": "럼블",
+      "type": "buff",
+      "label": "상향",
+      "summary": "R 이퀄라이저 미사일의 주문력 계수가 증가합니다."
+    },
+    {
+      "id": "Ryze",
+      "name": "라이즈",
+      "type": "buff",
+      "label": "상향",
+      "summary": "Q와 E의 주문력 계수가 높아집니다."
+    },
+    {
+      "id": "Shaco",
+      "name": "샤코",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "E 암습 추가 피해 상한과 W 주문력 계수가 낮아집니다. E에는 추가 공격력 계수가 추가됩니다."
+    },
+    {
+      "id": "Vayne",
+      "name": "베인",
+      "type": "buff",
+      "label": "상향",
+      "summary": "Q 구르기 후 기본 공격 추가 피해에 적용되는 공격력 계수가 높아집니다."
+    },
+    {
+      "id": "MonkeyKing",
+      "name": "오공",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "W 분신 피해량이 감소하고 R 2~3레벨 재사용 대기시간이 증가합니다."
+    },
+    {
+      "id": "Xayah",
+      "name": "자야",
+      "type": "nerf",
+      "label": "하향",
+      "summary": "레벨당 공격력 증가량이 감소합니다."
+    },
+    {
+      "id": "Ziggs",
+      "name": "직스",
+      "type": "buff",
+      "label": "상향",
+      "summary": "기본 마나는 감소하지만 레벨당 마나 증가량이 커지고 W 2레벨부터 피해량이 증가합니다."
+    }
+  ],
+  "itemChanges": [
+    {
+      "name": "얼어붙은 건틀릿",
+      "type": "buff",
+      "label": "상향",
+      "summary": "스킬 가속이 15에서 20으로 5 증가합니다."
+    }
+  ],
+  "systemChanges": [
+    {
+      "name": "아수라장",
+      "type": "adjust",
+      "label": "게임 모드 변경",
+      "summary": "증강체 여러 종의 피해량·회복량·효과가 조정됩니다."
+    },
+    {
+      "name": "클래식 대기열",
+      "type": "adjust",
+      "label": "종료 예정",
+      "summary": "클래식 대기열은 27.1 패치에서 비활성화될 예정입니다."
+    },
+    {
+      "name": "랭크 장식",
+      "type": "adjust",
+      "label": "시스템 변경",
+      "summary": "로딩 화면 테두리와 로비 문장에 현재 랭크와 2026년 최종 랭크 중 높은 랭크가 표시됩니다."
+    },
+    {
+      "name": "팀 음성 채팅",
+      "type": "adjust",
+      "label": "기능 추가",
+      "summary": "한국 서버를 포함한 일부 지역에 팀 음성 채팅이 도입됩니다."
+    },
+    {
+      "name": "macOS 최소 사양",
+      "type": "adjust",
+      "label": "시스템 변경",
+      "summary": "2027년 1월부터 최소 지원 macOS 버전이 13으로 올라갑니다."
+    }
+  ],
+  "rawText": ""
+}
