@@ -1,7 +1,18 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
+  "currentYear": 2026,
+  "activeCompetitionKeys": [
+    "meta2026",
+    "ewc2026",
+    "worlds2026",
+    "msi2026",
+    "lck2026",
+    "lpl2026"
+  ],
+  "defaultCompetitionKey": "meta2026",
+  "combinedCompetitionKey": "meta2026",
   "updatedAt": "2026-12-17",
-  "syncedAt": "2026-12-17T16:54+00:00",
+  "syncedAt": "2026-12-17T16:55+00:00",
   "gameVersion": "16.24.1",
   "source": "OP.GG Esports",
   "methodology": "각 대회·리그의 챔피언별 픽/밴 횟수와 비율을 OP.GG에서 수집합니다. 통합 메타는 경기 수 가중 집계이며, 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
@@ -1359,7 +1370,7 @@
       "sources": [
         {
           "label": "Worlds 2026 챔피언 통계",
-          "url": "https://esports.op.gg/worlds/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/worlds/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "Worlds 2026 경기 일정",
@@ -3026,7 +3037,7 @@
       "sources": [
         {
           "label": "LCK 2026 챔피언 통계",
-          "url": "https://esports.op.gg/lck/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/lck/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "LCK 2026 경기 일정",
@@ -3783,7 +3794,7 @@
       "sources": [
         {
           "label": "EWC 2026 챔피언 통계",
-          "url": "https://esports.op.gg/ewc/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/ewc/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "EWC 2026 경기 일정",
@@ -4890,7 +4901,7 @@
       "sources": [
         {
           "label": "MSI 2026 챔피언 통계",
-          "url": "https://esports.op.gg/msi/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/msi/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "MSI 2026 경기 일정",
@@ -6395,7 +6406,7 @@
       "sources": [
         {
           "label": "LPL 2026 챔피언 통계",
-          "url": "https://esports.op.gg/lpl/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/lpl/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "LPL 2026 경기 일정",
@@ -8364,23 +8375,23 @@
       "sources": [
         {
           "label": "EWC 2026 챔피언 통계",
-          "url": "https://esports.op.gg/ewc/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/ewc/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "Worlds 2026 챔피언 통계",
-          "url": "https://esports.op.gg/worlds/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/worlds/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "MSI 2026 챔피언 통계",
-          "url": "https://esports.op.gg/msi/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/msi/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "LCK 2026 챔피언 통계",
-          "url": "https://esports.op.gg/lck/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/lck/stats/champion?year=2026&hl=en_US"
         },
         {
           "label": "LPL 2026 챔피언 통계",
-          "url": "https://esports.op.gg/lpl/stats/champion?hl=en_US"
+          "url": "https://esports.op.gg/lpl/stats/champion?year=2026&hl=en_US"
         }
       ]
     }
