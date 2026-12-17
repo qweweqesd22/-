@@ -553,7 +553,16 @@ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');
 function champ(id){return state.champions.find(c=>norm(c.id)===norm(id))}
 function img(id){const c=champ(id);return c?CDN+state.version+'/img/champion/'+c.image.full:''}
 function champRoles(c){const id=norm(c.id);const found=LANES.filter(l=>ROLE_MAP[l].split(' ').includes(id));if(found.length)return found;const tags=c.tags||[];if(tags.includes('Marksman'))return ['ADC'];if(tags.includes('Support'))return ['SUPPORT'];if(tags.includes('Mage')||tags.includes('Assassin'))return ['MID'];if(tags.includes('Tank'))return ['TOP','JUNGLE'];return ['TOP']}
-function competitionFor(key){const comps=state.stats?.competitions||{};return comps[key]||comps.meta2026||comps.worlds2026||comps.lck2026||Object.values(comps)[0]||null}
+function competitionFor(key){const stats=state.stats||{},comps=stats.competitions||{};return comps[key]||comps[stats.combinedCompetitionKey]||comps[stats.defaultCompetitionKey]||comps.meta2026||comps.worlds2026||comps.lck2026||Object.values(comps)[0]||null}
+function renderCompetitionControls(){
+ const stats=state.stats;if(!stats)return;
+ const comps=stats.competitions||{},year=stats.currentYear||2026;
+ const keys=(stats.activeCompetitionKeys||Object.keys(comps).filter(k=>/^(meta|ewc|worlds|msi|lck|lpl)\d{4}$/.test(k))).filter(k=>comps[k]);
+ const label=k=>k.startsWith('meta')?year+' 통합 메타':k.startsWith('ewc')?'EWC '+year:k.startsWith('worlds')?'WORLDS '+year:k.startsWith('msi')?'MSI '+year:k.startsWith('lck')?'LCK '+year:k.startsWith('lpl')?'LPL '+year:k;
+ $('competitionTabs').innerHTML=keys.map(k=>'<button data-comp="'+k+'" class="'+(k===state.competition?'active':'')+'">'+label(k)+'</button>').join('');
+ $('recommendComp').innerHTML=keys.map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('');
+ $('recommendComp').value=state.competition;
+}
 function primaryRole(c){const comp=competitionFor(state.competition);const stat=comp?.champions?.find(x=>norm(x.id)===norm(c.id));return stat?.role||(stat?.roles||[])[0]||champRoles(c)[0]||'MID'}
 function currentStep(){return DRAFT_STEPS[state.entries.length]||null}
 function entryChamp(e){return champ(e.champId)}
@@ -685,9 +694,8 @@ async function refreshProStats(silent=false){
   const next=await r.json();
   if(next.syncedAt&&next.syncedAt!==state.stats?.syncedAt){
    state.stats=next;
-   if(!next.competitions?.[state.competition])state.competition=next.competitions?.meta2026?'meta2026':'worlds2026';
-   $('recommendComp').value=state.competition;
-   document.querySelectorAll('#competitionTabs [data-comp]').forEach(b=>b.classList.toggle('active',b.dataset.comp===state.competition));
+   if(!next.competitions?.[state.competition])state.competition=next.defaultCompetitionKey||next.combinedCompetitionKey||'worlds2026';
+   renderCompetitionControls();
    renderStats();renderRecommendations();
    if(!silent)toast('최신 OP.GG 밴픽 통계를 불러왔습니다.');
   }else if(!silent)toast('현재 최신 통계입니다.');
@@ -695,7 +703,7 @@ async function refreshProStats(silent=false){
  }catch(e){if(!silent)toast('최신 데이터 확인에 실패했습니다. 기존 데이터를 유지합니다.')}
 }
 
-async function load(){try{const [vRes,dRes]=await Promise.all([fetch('https://ddragon.leagueoflegends.com/api/versions.json'),fetch('./data/pro_stats_2026.json?t='+Date.now())]);if(!vRes.ok||!dRes.ok)throw new Error('데이터 요청 실패');const [versions,stats]=await Promise.all([vRes.json(),dRes.json()]);state.version=versions[0];state.stats=stats;state.competition=stats.competitions?.meta2026?'meta2026':(stats.competitions?.worlds2026?'worlds2026':'lck2026');$('recommendComp').value=state.competition;document.querySelectorAll('#competitionTabs [data-comp]').forEach(b=>b.classList.toggle('active',b.dataset.comp===state.competition));try{const pRes=await fetch('./data/patch_notes.json');if(pRes.ok)state.patchNotes=await pRes.json()}catch(patchError){console.warn('Patch note snapshot unavailable',patchError)}const cRes=await fetch(CDN+state.version+'/data/ko_KR/champion.json');if(!cRes.ok)throw new Error('챔피언 정보 요청 실패');const json=await cRes.json();state.champions=Object.values(json.data);try{const saved=JSON.parse(localStorage.getItem('draftlab2026')||'[]');if(Array.isArray(saved))state.entries=saved.filter(e=>e&&e.champId&&state.champions.some(c=>norm(c.id)===norm(e.champId))).slice(0,20)}catch(e){}$('patchPill').textContent='PATCH '+state.version;renderDraft();renderStats();renderPatchNotes();renderRecommendations();renderComposition()}catch(e){$('patchPill').textContent='DATA ERROR';$('champGrid').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</div>';$('statsRows').innerHTML='<tr><td colspan="7" class="empty">통계 데이터 로딩 실패</td></tr>';console.error(e)}}
+async function load(){try{const [vRes,dRes]=await Promise.all([fetch('https://ddragon.leagueoflegends.com/api/versions.json'),fetch('./data/pro_stats_2026.json?t='+Date.now())]);if(!vRes.ok||!dRes.ok)throw new Error('데이터 요청 실패');const [versions,stats]=await Promise.all([vRes.json(),dRes.json()]);state.version=versions[0];state.stats=stats;state.competition=stats.defaultCompetitionKey||stats.combinedCompetitionKey||(stats.competitions?.meta2026?'meta2026':'worlds2026');renderCompetitionControls();$('statsSyncLabel').textContent='OP.GG · 마지막 갱신 '+(stats.syncedAt||stats.updatedAt||'확인 불가')+' · 30분 자동 확인';try{const pRes=await fetch('./data/patch_notes.json');if(pRes.ok)state.patchNotes=await pRes.json()}catch(patchError){console.warn('Patch note snapshot unavailable',patchError)}const cRes=await fetch(CDN+state.version+'/data/ko_KR/champion.json');if(!cRes.ok)throw new Error('챔피언 정보 요청 실패');const json=await cRes.json();state.champions=Object.values(json.data);try{const saved=JSON.parse(localStorage.getItem('draftlab2026')||'[]');if(Array.isArray(saved))state.entries=saved.filter(e=>e&&e.champId&&state.champions.some(c=>norm(c.id)===norm(e.champId))).slice(0,20)}catch(e){}$('patchPill').textContent='PATCH '+state.version;renderDraft();renderStats();renderPatchNotes();renderRecommendations();renderComposition()}catch(e){$('patchPill').textContent='DATA ERROR';$('champGrid').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</div>';$('statsRows').innerHTML='<tr><td colspan="7" class="empty">통계 데이터 로딩 실패</td></tr>';console.error(e)}}
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
 $('roleTabs').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;state.role=b.dataset.role;document.querySelectorAll('.role-tab').forEach(x=>x.classList.toggle('active',x===b));renderChampions()});
 $('champSearch').addEventListener('input',e=>{state.search=e.target.value;renderChampions()});
