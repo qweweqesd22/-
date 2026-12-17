@@ -32,7 +32,7 @@ for src in srcs:
   names=re.findall(r"\bquery\s+([A-Za-z][A-Za-z0-9_]*)",js)
   if names:
    print("[QUERIES]",src,json.dumps(names))
-  terms=["championStatisticsByTournament","championStatsByTournament","championStatistics","ChampionStats","championStats","statisticsByTournament"]
+  terms=["CoreChampionStatistic","championStatisticsByTournament","championStatsByTournament","championStatistics","ChampionStats","championStats","statisticsByTournament","matches/graphql","__query__"]
   for term in terms:
    pos=0;count=0
    while (pos:=js.find(term,pos))>=0 and count<12:
