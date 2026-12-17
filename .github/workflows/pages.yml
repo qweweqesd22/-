@@ -1,4 +1,5 @@
 name: Deploy DRAFT LAB to GitHub Pages
+# Deploys the current static app and its sourced tournament data snapshot.
 
 on:
   push:
