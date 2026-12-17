@@ -20,6 +20,7 @@ SOURCES = {
         "fallback": "https://esports.op.gg/?hl=en_US",
         "schedule": f"https://esports.op.gg/ewc/schedules?year={YEAR}",
         "kind": "tournament",
+        "stageHint": "Group B" if YEAR == 2026 else "OP.GG current stage",
     },
     f"worlds{YEAR}": {
         "label": f"Worlds {YEAR}",
@@ -27,6 +28,7 @@ SOURCES = {
         "fallback": "https://esports.op.gg/?hl=en_US",
         "schedule": f"https://esports.op.gg/worlds/schedules?year={YEAR}",
         "kind": "tournament",
+        "stageHint": "Play-In" if YEAR == 2026 else "OP.GG current stage",
     },
     f"msi{YEAR}": {
         "label": f"MSI {YEAR}",
@@ -34,6 +36,7 @@ SOURCES = {
         "fallback": "https://esports.op.gg/?hl=en_US",
         "schedule": f"https://esports.op.gg/msi/schedules?year={YEAR}",
         "kind": "tournament",
+        "stageHint": "Play-In" if YEAR == 2026 else "OP.GG current stage",
     },
     f"lck{YEAR}": {
         "label": f"LCK {YEAR}",
@@ -41,6 +44,7 @@ SOURCES = {
         "fallback": f"https://esports.op.gg/leagues/LCK/{YEAR}?hl=en_US",
         "schedule": f"https://esports.op.gg/leagues/LCK/{YEAR}",
         "kind": "league",
+        "stageHint": "OP.GG current stats view",
     },
     f"lpl{YEAR}": {
         "label": f"LPL {YEAR}",
@@ -48,6 +52,7 @@ SOURCES = {
         "fallback": f"https://esports.op.gg/leagues/LPL/{YEAR}?hl=en_US",
         "schedule": f"https://esports.op.gg/lpl/schedules?year={YEAR}&month=7",
         "kind": "league",
+        "stageHint": "OP.GG current stats view",
     },
 }
 
@@ -373,7 +378,7 @@ def main():
         "syncedAt": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "gameVersion": version,
         "source": "OP.GG Esports",
-        "methodology": "각 대회·리그의 챔피언별 픽/밴 횟수와 비율을 OP.GG에서 수집합니다. 통합 메타는 경기 수 가중 집계이며, 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
+        "methodology": "각 OP.GG 챔피언 통계 화면에서 표시되는 집계 구간의 픽/밴 횟수와 비율을 수집합니다. 대회 화면이 Play-In·Group B 등 특정 단계만 표시할 경우 전체 대회 수치로 간주하지 않고 단계명을 표시합니다. 통합 메타는 수집된 경기 수 가중 집계이며, 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
         "competitions": comps,
         "sync": {"successfulSources": success, "errors": errors, "schedule": "every 30 minutes"},
     }
