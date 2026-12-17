@@ -3,130 +3,18 @@
   "patch": "26.24",
   "gameVersion": "16.24.1",
   "updatedAt": "2026-12-17",
-  "syncedAt": "2026-12-17T17:11+00:00",
+  "syncedAt": "2026-12-17T17:14+00:00",
   "source": "OP.GG",
   "sourceUrl": "https://op.gg/ko/lol/patch-notes",
   "officialUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/",
-  "summary": "2026년 마지막 패치 26.24. 챔피언 17종 밸런스 변경과 아이템·게임 모드·시스템 변경을 포함합니다.",
+  "summary": "OP.GG 최신 패치 26.24 · 챔피언 1종 · 아이템 1건 · 기타 19건",
   "championChanges": [
     {
-      "id": "Akshan",
-      "name": "아크샨",
+      "id": "",
+      "name": "니코가 추가 공격력을 올리면 W",
       "type": "buff",
       "label": "상향",
-      "summary": "E 피해량과 적중 시 효과 계수가 증가하고, R 탄환에도 적중 시·공격 시 효과가 적용됩니다."
-    },
-    {
-      "id": "Briar",
-      "name": "브라이어",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "Q 추가 공격력 계수와 E 지형 충돌 피해량·계수가 감소합니다."
-    },
-    {
-      "id": "Darius",
-      "name": "다리우스",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "기본 지속 효과의 중첩당 출혈 및 최대 출혈 피해에 적용되는 추가 공격력 계수가 감소합니다."
-    },
-    {
-      "id": "Ekko",
-      "name": "에코",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "레벨당 마나 증가량과 기본 체력 재생량이 감소합니다."
-    },
-    {
-      "id": "Ivern",
-      "name": "아이번",
-      "type": "buff",
-      "label": "상향",
-      "summary": "Q·W·E의 주문력 계수가 높아집니다. E의 일부 레벨 기본 보호막은 감소합니다."
-    },
-    {
-      "id": "Kaisa",
-      "name": "카이사",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "Q 기본 피해량과 주문력 계수가 낮아져 단일 대상 최대 피해량이 감소합니다."
-    },
-    {
-      "id": "Kennen",
-      "name": "케넨",
-      "type": "buff",
-      "label": "상향",
-      "summary": "E 공격 속도 효과가 오래 지속되고 증가량이 커지며, R 초반 레벨 피해량이 증가합니다."
-    },
-    {
-      "id": "Leona",
-      "name": "레오나",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "기본 방어력이 43에서 38로 감소합니다."
-    },
-    {
-      "id": "Neeko",
-      "name": "니코",
-      "type": "buff",
-      "label": "상향",
-      "summary": "공격 속도 계수가 높아지고 W에 추가 공격력 계수가 생기며 E 최소 속박 시간이 증가합니다."
-    },
-    {
-      "id": "Nocturne",
-      "name": "녹턴",
-      "type": "buff",
-      "label": "상향",
-      "summary": "레벨당 공격력·방어력·마법 저항력 증가량이 높아집니다."
-    },
-    {
-      "id": "Rumble",
-      "name": "럼블",
-      "type": "buff",
-      "label": "상향",
-      "summary": "R 이퀄라이저 미사일의 주문력 계수가 증가합니다."
-    },
-    {
-      "id": "Ryze",
-      "name": "라이즈",
-      "type": "buff",
-      "label": "상향",
-      "summary": "Q와 E의 주문력 계수가 높아집니다."
-    },
-    {
-      "id": "Shaco",
-      "name": "샤코",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "E 암습 추가 피해 상한과 W 주문력 계수가 낮아집니다. E에는 추가 공격력 계수가 추가됩니다."
-    },
-    {
-      "id": "Vayne",
-      "name": "베인",
-      "type": "buff",
-      "label": "상향",
-      "summary": "Q 구르기 후 기본 공격 추가 피해에 적용되는 공격력 계수가 높아집니다."
-    },
-    {
-      "id": "MonkeyKing",
-      "name": "오공",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "W 분신 피해량이 감소하고 R 2~3레벨 재사용 대기시간이 증가합니다."
-    },
-    {
-      "id": "Xayah",
-      "name": "자야",
-      "type": "nerf",
-      "label": "하향",
-      "summary": "레벨당 공격력 증가량이 감소합니다."
-    },
-    {
-      "id": "Ziggs",
-      "name": "직스",
-      "type": "buff",
-      "label": "상향",
-      "summary": "기본 마나는 감소하지만 레벨당 마나 증가량이 커지고 W 2레벨부터 피해량이 증가합니다."
+      "summary": "!Image 10: 녹턴"
     }
   ],
   "itemChanges": [
@@ -253,5 +141,5 @@
       "summary": "신규 계정 채팅 기본 설정과 여진·빙결 강화·나서스·카이사 관련 오류 등을 수정합니다."
     }
   ],
-  "rawText": ""
+  "rawText": "Title: 롤 패치 노트 – 리그 오브 레전드 최신 패치 변경사항 | OP.GG\n\nURL Source: http://op.gg/ko/lol/patch-notes\n\nFinal URL: https://op.gg/ko/lol/patch-notes\n\nMarkdown Content:\n## 패치노트\n\n최신 챔피언, 아이템, 룬, 스펠, 증강체, 시스템 변경사항을 한눈에 확인하세요.\n\n변경사항 37개\n\n*   [챔피언 변경점 17](https://op.gg/ko/lol/patch-notes#champions)\n*   [아이템/룬/스펠 변경점 1](https://op.gg/ko/lol/patch-notes#items-runes-spells)\n*   [함께 볼 변경점 19](https://op.gg/ko/lol/patch-notes#other-changes)\n\n## 챔피언 변경점\n\n![Image 1: 아크샨](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Akshan.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**아크샨**상향\n\nE 피해량이 증가하고 R 탄환에 적중 시·공격 시 효과가 적용됩니다.\n\n신뢰도 95%\n\nE - 영웅의 비상 · 피해량 : 8/16/24/32/40 (+공격력의 25%) x (1+추가 공격 속도 100%당 0.3) ⇒ 12/21/30/39/48 (+공격력의 25%) x (1+추가 공격 속도 100%당 0.3)\n\nE - 영웅의 비상 · 적중 시 및 공격 시 효과 : 피해량의 25% ⇒ 피해량의 30%\n\nE - 영웅의 비상 · 버그 수정 : 이제 루난의 허리케인에 피해 감소 효과가 적용됩니다.\n\nR - 인과응보 · 신규 탄환 : 적중 시 및 공격 시 효과를 피해량의 30%로 적용합니다. (탄환 5/6/7발)\n\n**플레이할 때**\n\nE로 더 큰 피해를 주고 R로도 적중 시·공격 시 효과를 발동할 수 있습니다.\n\n**상대할 때**\n\n아크샨의 E나 R을 맞을 때 적중 시·공격 시 효과가 함께 적용될 수 있습니다.\n\n![Image 2: 브라이어](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Briar.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**브라이어**하향\n\nQ의 추가 공격력 계수와 E의 지형 충돌 피해량이 감소합니다.\n\n신뢰도 95%\n\nQ - 짜릿한 돌격 · 피해량 : 60/85/110/135/160 (+추가 공격력의 80%) (+주문력의 60%) ⇒ 60/85/110/135/160 (+추가 공격력의 60%) (+주문력의 60%)\n\nE - 오싹한 비명 · 지형 충돌 피해량 : 140/215/290/365/440 (+추가 공격력의 240%) (+주문력의 240%) ⇒ 120/185/250/315/380 (+추가 공격력의 200%) (+주문력의 240%)\n\nE - 오싹한 비명 · 최대 피해량 : 220/330/440/550/660 (+추가 공격력의 340%) (+주문력의 340%) ⇒ 200/300/400/500/600 (+추가 공격력의 300%) (+주문력의 340%)\n\n**플레이할 때**\n\n추가 공격력을 올려도 Q와 E의 지형 충돌 피해량이 이전만큼 늘지 않습니다.\n\n**상대할 때**\n\n추가 공격력을 올린 브라이어의 Q와 지형 충돌을 동반한 E 연계 피해가 줄어듭니다.\n\n![Image 3: 다리우스](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Darius.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**다리우스**하향\n\n기본 지속 효과의 중첩당 출혈과 최대 출혈 피해량에 적용되는 추가 공격력 계수가 낮아집니다.\n\n신뢰도 95%\n\n기본 지속 효과 - 과다출혈 · 중첩당 출혈 피해량 : 13~30 (+추가 공격력의 30%) ⇒ 13~30 (+추가 공격력의 25%)\n\n기본 지속 효과 - 과다출혈 · 출혈 최대 피해량 : 65~150 (+추가 공격력의 150%) ⇒ 65~150 (+추가 공격력의 125%)\n\n**플레이할 때**\n\n추가 공격력을 올렸을 때 출혈 피해량이 이전보다 적게 증가합니다.\n\n**상대할 때**\n\n다리우스의 출혈은 최대 중첩에서도 추가 공격력의 영향을 덜 받습니다.\n\n![Image 4: 에코](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Ekko.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**에코**하향\n\n레벨당 마나 증가량과 기본 체력 재생량이 감소합니다.\n\n신뢰도 95%\n\n기본 능력치 · 마나 증가량 : 레벨당 70 ⇒ 레벨당 60\n\n기본 능력치 · 5초당 체력 재생 : 9 + 레벨당 0.9 ⇒ 8 + 레벨당 0.9\n\n**플레이할 때**\n\n레벨이 올라도 마나가 이전만큼 늘지 않고 체력이 더 천천히 회복됩니다.\n\n**상대할 때**\n\n에코는 레벨이 올라도 마나가 적고 체력도 더 천천히 회복합니다.\n\n![Image 5: 아이번](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Ivern.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**아이번**상향\n\nQ·W·E의 주문력 계수가 높아지고, E 2~5레벨의 기본 보호막 흡수량이 줄어듭니다.\n\n신뢰도 95%\n\nQ - 덩굴뿌리 · 주문력 계수 : 70% ⇒ 80%\n\nW - 수풀 가꾸기 · 아이번이 입히는 적중 시 피해량 : 20/27.5/35/42.5/50 + 주문력의 20% ⇒ 20/30/40/50/60 + 주문력의 30%\n\nE - 보호의 씨앗 · 보호막 흡수량 : 75/115/155/195/235 + 주문력의 50% ⇒ 75/110/145/180/215 + 주문력의 60%\n\n**플레이할 때**\n\n주문력이 Q와 자신의 W 적중 시 피해, E의 보호막 흡수량에 더 크게 반영됩니다.\n\n**상대할 때**\n\n아이번의 주문력이 Q 피해와 자신이 W로 입히는 적중 시 피해, E의 보호막 흡수량에 더 크게 반영됩니다.\n\n![Image 6: 카이사](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Kaisa.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**카이사**하향\n\nQ의 기본 피해량과 주문력 계수가 낮아져 진화 전후의 단일 대상 최대 피해량이 모두 감소합니다.\n\n신뢰도 95%\n\nQ - 이케시아 폭우 · 피해량 : 40/55/70/85/100 (+추가 공격력의 55%) (+주문력의 20%) ⇒ 35/50/65/80/95 (+추가 공격력의 55%) (+주문력의 15%)\n\nQ - 이케시아 폭우 · 진화 전 단일 대상 최대 피해량 : 90/123.75/157.5/191.25/225 (+추가 공격력의 123.75%) (+주문력의 45%) ⇒ 78.75/112.5/146.25/180/213.75 (+추가 공격력의 123.75%) (+주문력의 33.75%)\n\nQ - 이케시아 폭우 · 진화 후 단일 대상 최대 피해량 : 150/206.25/262.5/318.75/375 (+추가 공격력의 206.25%) (+주문력의 75%) ⇒ 131.25/187.5/243.75/300/356.25 (+추가 공격력의 206.25%) (+주문력의 56.25%)\n\n**플레이할 때**\n\nQ의 피해량이 진화 전후 모두 줄어듭니다.\n\n**상대할 때**\n\n카이사의 Q를 혼자 맞을 때 받는 최대 피해량도 줄어듭니다.\n\n![Image 7: 케넨](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Kennen.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**케넨**상향\n\nE의 공격 속도 증가 효과가 더 오래 지속되고, R 1~2레벨의 피해량이 증가합니다.\n\n신뢰도 95%\n\nE - 번개 질주 · 공격 속도 지속시간 : 4 ⇒ 5\n\nE - 번개 질주 · 공격 속도 증가 효과 : 50/60/70/80/90% ⇒ 50/65/80/95/110%\n\nR - 날카로운 소용돌이 · 타격당 피해량 : 40/80/120 ⇒ 50/85/120\n\nR - 날카로운 소용돌이 · 최대 피해량 : 300/600/900 ⇒ 375/637.5/900\n\n**플레이할 때**\n\nE의 공격 속도 증가 효과가 오래가고 2레벨부터 증가량도 커집니다. R은 초반 레벨에 더 강해집니다.\n\n**상대할 때**\n\n케넨의 E 공격 속도 증가 효과가 더 오래가고, 초반 레벨의 R 피해가 커집니다.\n\n![Image 8: 레오나](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Leona.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**레오나**하향\n\n레오나의 기본 방어력이 43에서 38로 감소합니다.\n\n신뢰도 95%\n\n기본 능력치 · 방어력 : 43 ⇒ 38\n\n**플레이할 때**\n\n방어 효과가 없을 때 물리 피해를 더 많이 받습니다.\n\n**상대할 때**\n\n레오나의 기본 방어력이 낮아져 방어 효과가 없는 동안 물리 피해에 더 취약합니다.\n\n![Image 9: 니코](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Neeko.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**니코**상향\n\n공격 속도 계수가 높아지고, W 적중 시 피해량에 추가 공격력 계수가 생기며 E의 최소 속박 시간이 늘어납니다.\n\n신뢰도 95%\n\n기본 능력치 · 공격 속도 계수 : 0.67 ⇒ 0.7\n\nW - 형상 분리 · 적중 시 피해량 : 30/65/100/135/170 (+주문력의 60%) ⇒ 30/65/100/135/170 (+주문력의 60%) (+추가 공격력의 30%)\n\nE - 칭칭올가미 · 속박 최소 지속시간 : 0.7/0.9/1.1/1.3/1.5초 ⇒ 0.9/1.1/1.3/1.5/1.7초\n\n**플레이할 때**\n\n추가 공격력이 W 적중 시 피해에 반영되고 E의 최소 속박이 더 오래갑니다.\n\n**상대할 때**\n\n니코가 추가 공격력을 올리면 W 강화 공격이 더 강해지고, E의 최소 속박 시간도 길어집니다.\n\n![Image 10: 녹턴](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Nocturne.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**녹턴**상향\n\n레벨당 공격력·방어력·마법 저항력 증가량이 높아집니다.\n\n신뢰도 95%\n\n기본 능력치 · 공격력 증가량 : 2.6 ⇒ 3\n\n기본 능력치 · 방어력 증가량 : 4.2 ⇒ 4.6\n\n기본 능력치 · 마법 저항력 증가량 : 1.55 ⇒ 2.05\n\n**플레이할 때**\n\n레벨이 오를수록 공격력과 내구력이 이전보다 많이 증가합니다.\n\n**상대할 때**\n\n녹턴은 레벨이 오를 때 공격력과 저항력을 이전보다 많이 얻습니다.\n\n![Image 11: 럼블](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Rumble.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**럼블**상향\n\nR의 0.25초당 피해와 최대 피해에 적용되는 주문력 계수가 높아집니다.\n\n신뢰도 95%\n\nR - 이퀄라이저 미사일 · 0.25초당 피해량 : 30/50/70 (+주문력의 10%) ⇒ 30/50/70 (+주문력의 12%)\n\nR - 이퀄라이저 미사일 · 최대 피해량 : 600/1,000/1,400 (+주문력의 200%) ⇒ 600/1,000/1,400 (+주문력의 240%)\n\n**플레이할 때**\n\n주문력을 올리면 R의 틱당 피해와 최대 피해가 더 많이 증가합니다.\n\n**상대할 때**\n\n럼블이 주문력을 올릴수록 R 범위 안에서 받는 피해가 이전보다 커집니다.\n\n![Image 12: 라이즈](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Ryze.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**라이즈**상향\n\nQ와 E 모두 주문력 계수가 높아집니다.\n\n신뢰도 95%\n\nQ - 과부하 · 주문력 계수 : 55% ⇒ 60%\n\nE - 주문 전이 · 주문력 계수 : 50% ⇒ 60%\n\n**플레이할 때**\n\n주문력을 올리면 Q와 E의 피해량이 이전보다 크게 증가합니다.\n\n**상대할 때**\n\n라이즈가 주문력을 올릴수록 Q와 E가 더 강해집니다.\n\n![Image 13: 샤코](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Shaco.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**샤코**하향\n\nE 암습의 기본 추가 피해량 상한이 낮아지고 추가 공격력 계수가 생깁니다. W의 주문력 계수는 낮아집니다.\n\n신뢰도 95%\n\n기본 지속 효과 - 암습 · E - 양날 독 추가 피해량 : 15~50 + 주문력의 10% ⇒ 15~30 + 주문력의 10% + 추가 공격력의 10%\n\nW - 깜짝 상자 · 다수 대상 주문력 계수 : 12% ⇒ 10%\n\nW - 깜짝 상자 · 단일 대상 주문력 계수 : 18% ⇒ 15%\n\n**플레이할 때**\n\nE로 암습을 발동하면 추가 공격력이 피해에 반영됩니다. W는 주문력을 올려도 피해량이 이전보다 적게 증가합니다.\n\n**상대할 때**\n\n샤코의 상자는 주문력의 영향을 덜 받지만 E 암습 피해에는 추가 공격력이 반영됩니다.\n\n![Image 14: 베인](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Vayne.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**베인**상향\n\nQ 사용 후 추가 피해에 적용되는 공격력 계수가 높아집니다.\n\n신뢰도 95%\n\nQ - 구르기 · 추가 피해량 : 공격력의 75/85/95/105/115% (+주문력의 50%) ⇒ 공격력의 85/95/105/115/125% (+주문력의 50%)\n\n**플레이할 때**\n\n구르기 직후 기본 공격의 추가 피해가 공격력에 따라 더 크게 증가합니다.\n\n**상대할 때**\n\n베인이 Q로 구른 직후 이어지는 기본 공격이 공격력에 따라 더 강해집니다.\n\n![Image 15: 오공](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/MonkeyKing.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**오공**하향\n\nW 분신 피해량이 감소하고 R 2~3레벨의 재사용 대기시간이 늘어납니다.\n\n신뢰도 95%\n\nW - 분신 전사 · 분신 피해량 : 40/45/50/55/60% ⇒ 35/40/45/50/55%\n\nR - 회전격 · 재사용 대기시간 : 130/110/90초 ⇒ 130/120/110초\n\n**플레이할 때**\n\n분신의 피해가 줄고 R은 2레벨부터 더 늦게 다시 사용할 수 있습니다.\n\n**상대할 때**\n\n오공 분신의 피해가 낮아지고, 후반에는 오공의 R을 다시 쓰기까지 시간이 더 걸립니다.\n\n![Image 16: 자야](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Xayah.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**자야**하향\n\n레벨당 공격력 증가량이 감소합니다.\n\n신뢰도 95%\n\n기본 능력치 · 공격력 증가량 : 레벨당 3.5 ⇒ 레벨당 3\n\n**플레이할 때**\n\n레벨당 공격력 증가량이 3.5에서 3으로 줄어듭니다.\n\n**상대할 때**\n\n자야는 레벨이 오를 때 얻는 공격력이 소폭 감소합니다.\n\n![Image 17: 직스](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/champion/Ziggs.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**직스**상향\n\n기본 마나는 감소하고 레벨당 마나는 증가합니다. W는 2레벨부터 피해량이 높아집니다.\n\n신뢰도 95%\n\n기본 능력치 · 마나 : 480 + 레벨당 23.5 ⇒ 420 + 레벨당 40\n\nW - 휴대용 폭약 · 기본 피해량 : 70/105/140/175/210 ⇒ 70/115/160/205/250\n\n**플레이할 때**\n\n초반에는 마나가 적지만 레벨당 마나가 더 많이 오르고 W 2레벨부터 피해가 증가합니다.\n\n**상대할 때**\n\n직스는 초반 마나가 적지만 레벨당 마나 증가량이 높고 W 2레벨부터 피해가 커집니다.\n\n## 아이템/룬/스펠 변경점\n\n![Image 18: 얼어붙은 건틀릿](https://opgg-static.akamaized.net/meta/images/lol/16.24.1/item/6662.png?image=q_auto:good,f_webp,w_64,h_64&v=1624)\n\n**얼어붙은 건틀릿**상향\n\n얼어붙은 건틀릿의 스킬 가속이 5 증가합니다.\n\n신뢰도 95%\n\n스킬 가속 : 15 ⇒ 20\n\n**플레이할 때**\n\n얼어붙은 건틀릿을 구매하면 스킬 가속을 20 얻습니다.\n\n**상대할 때**\n\n얼어붙은 건틀릿을 구매한 상대는 아이템에서 스킬 가속을 5 더 얻습니다.\n\n## 함께 볼 변경점\n\n### 무작위 총력전: 아수라장\n\n![Image 19: 아티스트 보호](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/Bonk_large.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**아티스트 보호**상향 게임 모드 한정\n\n아티스트 보호의 최대 사거리 적중 시 추가 피해량이 증가합니다.\n\n신뢰도 95%\n\n최대 사거리 적중 시 추가 피해량 : 추가 공격력의 15% + 주문력의 20% ⇒ 추가 공격력의 22% + 주문력의 20%\n\n**플레이할 때**\n\n최대 사거리에서 공격할 때 추가 공격력이 적중 시 피해에 더 많이 반영됩니다.\n\n**상대할 때**\n\n이 증강을 보유한 상대가 최대 사거리에서 공격하면 적중 시 추가 피해를 더 입습니다.\n\n![Image 20: 트럼펫 폭발](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/db90914543cd3838.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**트럼펫 폭발**조정 게임 모드 한정\n\n트럼펫 폭발의 피해 범위와 추가 공격력·주문력 계수가 조정됩니다.\n\n신뢰도 95%\n\n피해량 : 120~140 (+추가 공격력의 70%) (+주문력의 50%) ~ 200~600 (+추가 공격력의 115%) (+주문력의 80%) ⇒ 90~160 (+추가 공격력의 80%) (+주문력의 60%) ~ 200~700 (+추가 공격력의 125%) (+주문력의 90%)\n\n**플레이할 때**\n\n피해량 범위가 달라지고 추가 공격력과 주문력 계수가 높아집니다.\n\n**상대할 때**\n\n트럼펫 폭발의 피해 범위가 바뀌며 상대의 추가 공격력과 주문력이 피해에 더 크게 반영됩니다.\n\n![Image 21: 갈라진 하늘 업그레이드](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/UpgradeIE_small.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**갈라진 하늘 업그레이드**상향 게임 모드 한정\n\n갈라진 하늘 업그레이드의 잃은 체력 비례 회복량이 증가합니다.\n\n신뢰도 95%\n\n잃은 체력 비례 체력 회복량 : 9% ⇒ 15%\n\n**플레이할 때**\n\n업그레이드 효과로 잃은 체력의 15%를 회복합니다.\n\n**상대할 때**\n\n이 증강을 가진 상대의 잃은 체력 비례 회복량이 늘어납니다.\n\n![Image 22: 궁극의 히드라](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/UltraHydra_small.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**궁극의 히드라**하향 게임 모드 한정\n\n궁극의 히드라의 사용 효과와 기본 지속 효과 피해량이 감소합니다.\n\n신뢰도 95%\n\n사용 시 피해량 : 대상에게 최대 체력의 6%에 해당하는 추가 물리 피해 + 다른 적에게 최대 체력의 10%에 해당하는 추가 물리 피해 ⇒ 대상에게 최대 체력의 4%에 해당하는 추가 물리 피해 + 다른 적에게 최대 체력의 7%에 해당하는 물리 피해\n\n기본 지속 효과 피해량 : 공격력의 80% + 최대 체력의 2%에 해당하는 물리 피해 ⇒ 공격력의 60% + 최대 체력의 2%에 해당하는 물리 피해\n\n**플레이할 때**\n\n사용 시 최대 체력 비례 피해와 기본 지속 효과의 공격력 계수가 낮아집니다.\n\n**상대할 때**\n\n궁극의 히드라의 사용 효과와 기본 지속 효과로 받는 피해가 줄어듭니다.\n\n![Image 23: 전부 다 무너뜨려](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/586dc22aa2950b15.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**전부 다 무너뜨려**조정 게임 모드 한정\n\n전부 다 무너뜨려의 발동 피해에 고정 수치가 더해지고 잃은 체력 비례 계수가 낮아집니다.\n\n신뢰도 95%\n\n발동 시 피해량: 잃은 체력의 17% ⇒ (75~275) + 잃은 체력의 10%\n\n**플레이할 때**\n\n발동 시 일정 수치의 피해와 잃은 체력의 10%에 해당하는 피해를 줍니다.\n\n**상대할 때**\n\n이 증강의 발동 피해에는 일정 수치가 더해지고 잃은 체력의 영향이 줄어듭니다.\n\n![Image 24: 거인의 결의](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/IAmTheJuggernaut_small.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**거인의 결의**조정 게임 모드 한정\n\n전쟁기계 출동의 레벨당 중첩 수가 7에서 8로 변경됩니다.\n\n신뢰도 95%\n\n전쟁기계 출동 레벨당 중첩 : 7 ⇒ 8\n\n**플레이할 때**\n\n전쟁기계 출동을 확인할 때 변경된 레벨당 중첩 수 8을 기준으로 보세요.\n\n**상대할 때**\n\n상대의 전쟁기계 출동에도 레벨당 중첩 수 8이 적용됩니다.\n\n![Image 25: 묵직한 한 방](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/8653f2331cde606f.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**묵직한 한 방**조정 게임 모드 한정\n\n묵직한 한 방으로 추가 공격력 40과 추가 공격력의 10%를 얻습니다.\n\n신뢰도 95%\n\n추가 공격력 : 추가 공격력 25% ⇒ 추가 공격력 10% + 40의 추가 공격력\n\n**플레이할 때**\n\n공격력 증가에 일정 수치가 더해지고 추가 공격력 비례 계수는 낮아집니다.\n\n**상대할 때**\n\n묵직한 한 방으로 얻는 공격력에 일정 수치가 추가되고, 기존 추가 공격력의 영향은 줄어듭니다.\n\n![Image 26: 원 히트 원더](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/GenericAbilityAugmentIcon_Gold.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**원 히트 원더**조정 게임 모드 한정\n\n원 히트 원더가 일반 스킬 가속과 스킬별 스킬 가속을 모두 변환합니다.\n\n신뢰도 95%\n\n신규 효과 : 스킬 가속에 더해 스킬별 스킬 가속도 변환합니다.\n\n**플레이할 때**\n\n개별 스킬에 적용되는 스킬 가속도 변환에 포함됩니다.\n\n**상대할 때**\n\n상대의 원 히트 원더에 개별 스킬 가속도 반영될 수 있습니다.\n\n![Image 27: 방출 역장](https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/SurgeField_small.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**방출 역장**조정 게임 모드 한정\n\n방출 역장이 이동 속도와 스킬 가속을 높이고 투사체를 발사하는 영역을 만드는 소환사 주문을 부여합니다.\n\n신뢰도 95%\n\n신규 효과 : 방출 역장 소환사 주문을 얻습니다. 사용 시, 10초간 지속되는 영역을 생성합니다. 영역 내부에 있는 동안 이동 속도가 40%, 스킬 가속이 150 증가합니다. 또한 투사체를 발사해 적에게 입힌 피해량의 30%만큼 피해를 입힙니다. (재사용 대기시간 60초)\n\n**플레이할 때**\n\n영역 안에 있으면 이동 속도와 스킬 가속이 증가합니다. 투사체는 적에게 입힌 피해의 30%만큼 피해를 줍니다.\n\n**상대할 때**\n\n상대가 영역 안에 있으면 이동 속도와 스킬 가속이 증가하고 투사체를 발사합니다.\n\n![Image 28: 버그 수정](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/aram/icon-aram-new.png?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**버그 수정**버그 수정 게임 모드 한정\n\n아수라장에서 증강 발동, 헤드라이너 업그레이드, 시각 효과 관련 오류를 수정합니다.\n\n신뢰도 95%\n\n### 클래식\n\n![Image 29: 우르곳](https://opgg-static.akamaized.net/meta/images/lol/16.24/classic/releases/afecc4fb87d5cc29e9bf14a08827614e7caddd8c939ddfe0cce1e3e10e0d514a/v1/champion-icons/60006.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**우르곳**상향 게임 모드 한정\n\n클래식 우르곳의 기본 공격 투사체가 빨라지고 W에 최대 마나 계수가 추가됩니다. R의 마나 소모와 2~3레벨 재사용 대기시간이 감소합니다.\n\n신뢰도 95%\n\n기본 능력치 · 기본 공격 투사체 속도 : 1,300 ⇒ 1,600\n\nQ - 산성 추적탄 · 버그 수정 : 소환수에 자동 조준되지 않던 버그를 수정했습니다.\n\nW - 공포 축전기 · 보호막 흡수량 : 80/130/180/230/280 ⇒ 60/100/140/180/220 + 최대 마나의 8% (주문력 계수 80%는 변경 없음)\n\nR - 초동역학 위치전환기 · 재사용 대기시간 : 120초 ⇒ 120/100/80초\n\nR - 초동역학 위치전환기 · 마나 소모량 : 120 ⇒ 100\n\n**플레이할 때**\n\nQ가 소환수를 자동 조준하고, W에 최대 마나가 반영되며 R을 더 적은 마나로 사용할 수 있습니다.\n\n**상대할 때**\n\n클래식 우르곳의 기본 공격 투사체가 빨라지고, 2~3레벨 R을 더 자주 사용할 수 있습니다.\n\n![Image 30: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**클래식**시스템 게임 모드 한정\n\n클래식 대기열은 1월 27.1 패치에 비활성화될 예정입니다.\n\n신뢰도 95%\n\n**클래식**\n\nLoL 클래식의 마지막 패치에서는 저조한 성능을 보이는 우르곳을 상향했고 몇 가지 소규모 버그를 수정했습니다. 함께 리그 오브 레전드의 역사를 다시 조명해 주셔서 감사합니다. 앞서 말씀드렸듯이, 내년 1월 27.1 패치와 함께 클래식 대기열이 비활성화될 예정입니다. 그러니 예전에 즐겨 하시던 챔피언을 아직 다시 플레이해 보지 않으셨다면 지금이 바로 기회입니다.\n\n![Image 31: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**버그 수정**버그 수정 게임 모드 한정\n\n클래식에서 속박 중 오공 W를 사용할 수 있게 하고 아트록스 Q는 사용할 수 없게 수정했습니다. 피즈 Q에는 주문 흡혈이 다시 적용됩니다.\n\n신뢰도 95%\n\n**챔피언**\n\n![Image 32: 아트록스](https://opgg-static.akamaized.net/meta/images/lol/16.24/classic/releases/afecc4fb87d5cc29e9bf14a08827614e7caddd8c939ddfe0cce1e3e10e0d514a/v1/champion-icons/60266.png?image=c_crop,h_103,w_103,x_9,y_9/q_auto:good,f_webp,w_160,h_160&v=1624)\n\n**아트록스**\n\n아트록스가 속박 상태에서 Q - 어둠 강림을 사용할 수 있던 버그를 수정했습니다.\n\n**버그 수정**\n\n피즈의 Q - 성게 찌르기에 주문 흡혈이 적용되지 않던 버그를 수정했습니다.\n\n오공이 속박 상태에서 W - 분신술을 사용할 수 없던 버그를 수정했습니다.\n\n### 기타 변경점\n\n![Image 33: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**랭크 장식**시스템\n\n로딩 화면 테두리와 로비 문장에 해당 기준에 따른 현재 랭크와 2026년 최종 랭크 중 높은 랭크가 표시됩니다.\n\n신뢰도 95%\n\n**랭크 장식**\n\n이제 랭크 게임 로딩 화면 테두리에 해당 대기열의 현재 랭크와 2026년 최종 랭크 중 더 높은 랭크가 표시됩니다. 랭크 게임이 아닌 로비에서는 장착한 랭크 문장에 모든 대기열 중 2026년에 달성한 가장 높은 최종 랭크와 현재 최고 랭크 중 더 높은 랭크가 표시됩니다.\n\n![Image 34: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**2026 랭크 시즌 종료**시스템\n\n2026 소환사의 협곡 랭크 시즌 3은 서버 현지 시각 2027년 1월 6일 23:59에 종료됩니다.\n\n신뢰도 95%\n\n**2026 랭크 시즌 종료**\n\n2026 소환사의 협곡 랭크 시즌 3은 현지 서버 시각 기준으로 26.24 패치 기간의 마지막 날인 2027년 1월 6일 23:59:00에 종료됩니다. 서버 이전 서비스는 시즌이 끝나기 전에 일시적으로 비활성화되며, 27.1 패치에서 랭크 보상 지급이 완료된 후 다시 활성화됩니다. 2026 시즌 3과 2027 시즌 1 랭크 질주 시작 사이에는 랭크 게임 대기열이 일시적으로 비활성화됩니다. 2027 시즌 1 랭크 질주에 대한 자세한 정보는 27.1 패치 노트에서 확인하실 수 있습니다.\n\n![Image 35: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**시스템 요구사항**시스템\n\n1월부터 리그 오브 레전드의 macOS 최소 지원 버전이 13으로 올라갑니다.\n\n신뢰도 95%\n\n**시스템 요구사항**\n\n1월부터 macOS 최소 시스템 사양이 macOS 버전 12에서 버전 13으로 업데이트됩니다. 자세한 내용은 최소 및 권장 사양 고객지원 문서 를 참조해 주세요.\n\n![Image 36: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**앞으로 나올 스킨 및 크로마**시스템\n\n26.24 패치 기간에 스킨 4종과 크로마 8종이 추가됩니다.\n\n신뢰도 95%\n\n![Image 37: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**팀 음성 채팅**시스템\n\n한국·브라질·라틴 아메리카 북부·라틴 아메리카 남부 서버에 팀 음성 채팅이 도입됩니다.\n\n신뢰도 95%\n\n![Image 38: 버그 수정 및 편의성 개선](https://c-lol-web.op.gg/app-router/releases/production-940-1-a3cc44ee/assets/images/home/icon-lol.svg?image=q_auto:good,f_webp,w_80&v=1797504382)\n\n**버그 수정 및 편의성 개선**버그 수정\n\n신규 계정의 기본 채팅 공개 범위가 확대되고 룬 재사용 대기시간, 나서스, 카이사 관련 오류가 수정됩니다.\n\n신뢰도 95%\n\n**버그 수정 및 편의성 개선**\n\n이제 신규 계정의 기본 채팅 공개 설정이 사전 구성 팀만(파티)에서 전체(파티/아군/전체)로 변경되었습니다.\n\n부활 상태 이후 여진 및 빙결 강화의 재사용 대기시간이 초기화되던 버그를 수정했습니다.\n\n나서스 R - 사막의 분노 사용 중 크기가 커져도 오라 범위가 증가하지 않던 버그를 수정했습니다.\n\nWASD 방식으로 카이사를 조작할 때 E - 고속 충전으로 충전되는 동안 E 키를 반복해서 누르면 이동이 멈추던 버그를 수정했습니다.\n"
 }
