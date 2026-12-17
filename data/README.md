@@ -1,7 +1,7 @@
 # DRAFT LAB — 2026 pro draft data
 
 ## Files
-- `pro_stats_2026.json`: curated 2026 Worlds and LCK champion-level snapshot consumed by the static site.
+- `pro_stats_current.json`: current-year OP.GG Esports champion pick/ban snapshot for EWC, Worlds, MSI, LCK, and LPL. The sync job updates it every 30 minutes and the app reads this season-independent path.
 
 ## Worlds 2026
 - 98 games, 46 series, 19 teams.
