@@ -235,6 +235,94 @@ h1{color:#142e50}
 @media(max-width:780px){.champ-intel{width:min(300px,calc(100vw - 20px));max-height:58vh}}
 @media(max-width:560px){.champ-intel{width:calc(100vw - 20px);left:10px!important;right:10px;top:auto!important;bottom:10px;max-height:52vh;transform:translateY(8px)}.champ-intel.visible{transform:translateY(0)}}
 
+
+/* Larger typography and a cinematic champion spotlight */
+.view-heading h1{font-size:clamp(29px,3.3vw,38px)}
+.subtext{font-size:14px;line-height:1.7}
+.heading-note{font-size:12px}
+.panel-title{font-size:15px}.panel-kicker{font-size:10px}
+.team-banner{font-size:15px}.team-banner small{font-size:10px}
+.turn-clock strong{font-size:29px}.turn-clock span{font-size:10px}
+.team-picks-head{font-size:13px}.team-picks-head small{font-size:10px}
+.pick-slot .pick-name{font-size:13px}.pick-slot .pick-role{font-size:10px}.pick-slot .pick-placeholder{font-size:11px}.pick-slot .slot-index{font-size:10px}
+.role-tab{font-size:13px;padding:9px 16px}
+.search{font-size:14px;padding:13px 14px}
+.pool-meta{font-size:10px}
+.champ-card{padding:5px 5px 7px;border-radius:10px}
+.champ-card span{font-size:11px;margin-top:6px}
+.next-turn{font-size:14px;padding:14px}
+.draft-actions small{font-size:11px}
+.btn{font-size:12px;padding:10px 14px}
+.patch-pill{font-size:10px}
+.stat-card span{font-size:11px}.stat-card strong{font-size:24px}.stat-card small{font-size:10px}
+.stats-table th{font-size:10px}.stats-table td{font-size:12px}
+.insight-card h3,.comp-team h3{font-size:14px}.insight-card p{font-size:12px}
+.recommend-controls label{font-size:12px}.recommend-item strong{font-size:13px}.recommend-item p{font-size:11px}.score-pill{font-size:12px}
+.attr-row span{font-size:11px}.attr-row b{font-size:10px}.comp-notes{font-size:12px}
+.empty{font-size:12px}
+.champ-showcase{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/7;min-height:190px;max-height:300px;border-radius:17px;margin:0 0 14px;background:linear-gradient(120deg,#8bbde9,#315c94);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(39,91,157,.13)}
+.champ-showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:opacity .2s,transform .55s;transform:scale(1.015)}
+.champ-showcase:hover img{transform:scale(1.045)}
+.champ-showcase-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,24,48,.10),rgba(7,24,48,.04) 35%,rgba(7,24,48,.58)),linear-gradient(0deg,rgba(5,18,38,.68),transparent 58%);z-index:1}
+.champ-showcase-info{position:absolute;z-index:2;right:22px;bottom:19px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;color:white;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.champ-showcase-info span{font:10px "DM Mono",monospace;letter-spacing:.2em;opacity:.85}
+.champ-showcase-info strong{font-size:clamp(30px,4.2vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.05em;margin:4px 0}
+.champ-showcase-info small{font-size:12px;font-weight:600;opacity:.9}
+.champ-showcase-hint{position:absolute;z-index:2;left:15px;top:14px;color:#fff;font:9px "DM Mono",monospace;letter-spacing:.15em;text-shadow:0 1px 5px #0008}
+.team-picks{grid-template-rows:auto repeat(5,minmax(69px,1fr))}
+@media(max-width:1050px){.champ-showcase{aspect-ratio:16/8;min-height:170px}}
+@media(max-width:780px){
+ .draft-layout{grid-template-columns:1fr;gap:9px}
+ .center-pool{grid-column:1;grid-row:1}
+ .team-picks{display:block;grid-row:auto;padding:10px}
+ .team-picks-head{padding:2px 4px 8px}
+ .pick-slots-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow-x:auto}
+ .pick-slot{min-width:0;min-height:66px;padding:6px;gap:5px;justify-content:center}
+ .pick-slot img{width:38px;height:38px}
+ .pick-slot .slot-index{display:none}
+ .pick-slot .pick-name{font-size:11px}
+ .pick-slot .pick-role{font-size:9px}
+ .pick-slot .pick-placeholder{font-size:10px;text-align:center}
+ .champ-showcase{aspect-ratio:16/8;min-height:180px;max-height:260px}
+ .champ-grid{grid-template-columns:repeat(6,minmax(0,1fr));max-height:390px}
+}
+@media(max-width:560px){
+ .shell{padding:12px 10px 30px}
+ .view-heading h1{font-size:30px}
+ .subtext{font-size:13px}
+ .heading-note{font-size:12px}
+ .draft-top{grid-template-columns:1fr 76px 1fr;min-height:68px}
+ .team-banner{font-size:12px;padding:10px}
+ .team-banner small{font-size:9px}
+ .turn-clock strong{font-size:20px}
+ .ban-row{gap:6px}
+ .ban-slot{width:34px;height:34px}
+ .role-tab{font-size:12px;padding:8px 9px}
+ .search{font-size:14px;padding:12px}
+ .pool-meta{font-size:10px}
+ .champ-showcase{aspect-ratio:16/9;min-height:165px;max-height:220px;border-radius:13px;margin-bottom:12px}
+ .champ-showcase-info{right:14px;bottom:13px}
+ .champ-showcase-info strong{font-size:34px}
+ .champ-showcase-info span{font-size:8px}
+ .champ-showcase-info small{font-size:10px}
+ .champ-showcase-hint{font-size:8px;left:11px;top:10px}
+ .champ-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-height:330px}
+ .champ-card span{font-size:10px}
+ .team-picks{padding:9px}
+ .pick-slots-grid{grid-template-columns:repeat(5,minmax(64px,1fr));gap:5px}
+ .pick-slot{min-height:72px;flex-direction:column;text-align:center;border-radius:10px}
+ .pick-slot img{width:37px;height:37px}
+ .pick-slot .pick-name{font-size:10px}
+ .pick-slot .pick-role{font-size:8px;margin-top:2px}
+ .pick-slot .pick-placeholder{font-size:9px}
+ .team-picks-head{font-size:12px}
+ .team-picks-head small{font-size:10px}
+ .next-turn{font-size:13px}
+ .draft-actions small{font-size:10px}
+ .btn{font-size:11px;padding:9px 11px}
+ .champ-intel{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -268,6 +356,12 @@ h1{color:#142e50}
             <button class="role-tab active" data-role="ALL">전체</button><button class="role-tab" data-role="TOP">TOP</button><button class="role-tab" data-role="JUNGLE">JUNGLE</button><button class="role-tab" data-role="MID">MID</button><button class="role-tab" data-role="ADC">ADC</button><button class="role-tab" data-role="SUPPORT">SUP</button>
           </div>
           <input class="search" id="champSearch" placeholder="챔피언 검색" autocomplete="off">
+          <div class="champ-showcase" id="champShowcase">
+            <img id="champSplash" alt="" loading="lazy">
+            <div class="champ-showcase-shade"></div>
+            <div class="champ-showcase-info"><span>CHAMPION SPOTLIGHT</span><strong id="champShowcaseName">챔피언을 선택하세요</strong><small id="champShowcaseRole">마우스를 올려 스플래시 아트를 미리보기</small></div>
+            <div class="champ-showcase-hint">HOVER TO PREVIEW</div>
+          </div>
           <div class="pool-meta"><span id="currentTurnText">블루팀 밴 차례</span><span id="champCount">챔피언 불러오는 중</span></div>
           <div class="champ-grid" id="champGrid"><div class="empty">챔피언 데이터를 불러오는 중...</div></div>
           <div class="next-turn" id="nextTurn">데이터를 불러오는 중입니다.</div>
@@ -359,7 +453,7 @@ function loadSaved(){try{const v=JSON.parse(localStorage.getItem('draftlab2026')
 function view(name){state.view=name;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));if(name==='stats')renderStats();if(name==='firstpick')renderRecommendations();if(name==='composition')renderComposition()}
 function selectChampion(id){const step=currentStep();if(!step){toast('밴픽이 모두 완료됐습니다.');return}if(state.entries.some(e=>norm(e.champId)===norm(id))){toast('이미 선택되거나 밴된 챔피언입니다.');return}state.entries.push({kind:step[0],team:step[1],champId:id});saveDraft();renderDraft();renderComposition();renderRecommendations();toast((step[1]==='blue'?'블루팀':'레드팀')+(step[0]==='ban'?' 밴':' 픽')+' · '+(champ(id)?.name||id))}
 function renderBanSlots(team){const entries=state.entries.filter(e=>e.team===team&&e.kind==='ban');const el=$(team+'Bans');el.innerHTML=Array.from({length:5},(_,i)=>{const e=entries[i],c=e&&entryChamp(e);return '<div class="ban-slot '+(team==='red'?'red ':'')+(c?'':'empty')+'">'+(c?'<img src="'+img(c.id)+'" alt="'+c.name+'"><span class="ban-x">×</span>':'')+'</div>'}).join('')}
-function renderPickSlots(team){const entries=state.entries.filter(e=>e.team===team&&e.kind==='pick');const title=team==='blue'?'BLUE PICKS':'RED PICKS';let html='<div class="team-picks-head"><span>'+title+'</span><small>'+entries.length+'/5</small></div>';html+=Array.from({length:5},(_,i)=>{const e=entries[i],c=e&&entryChamp(e);return '<div class="pick-slot '+(team==='blue'?'blue-slot':'red-slot')+'"><span class="slot-index">'+(i+1)+'</span>'+(c?'<img src="'+img(c.id)+'" alt=""><div style="min-width:0"><div class="pick-name">'+c.name+'</div><div class="pick-role">'+LANE_KO[primaryRole(c)]+'</div></div>':'<span class="pick-placeholder">챔피언 대기</span>')+'</div>'}).join('');$(team+'Picks').innerHTML=html}
+function renderPickSlots(team){const entries=state.entries.filter(e=>e.team===team&&e.kind==='pick');const title=team==='blue'?'BLUE PICKS':'RED PICKS';let html='<div class="team-picks-head"><span>'+title+'</span><small>'+entries.length+'/5</small></div>';html+='<div class="pick-slots-grid">'+Array.from({length:5},(_,i)=>{const e=entries[i],c=e&&entryChamp(e);return '<div class="pick-slot '+(team==='blue'?'blue-slot':'red-slot')+'"><span class="slot-index">'+(i+1)+'</span>'+(c?'<img src="'+img(c.id)+'" alt=""><div style="min-width:0"><div class="pick-name">'+c.name+'</div><div class="pick-role">'+LANE_KO[primaryRole(c)]+'</div></div>':'<span class="pick-placeholder">챔피언 대기</span>')+'</div>'}).join('')+'</div>';$(team+'Picks').innerHTML=html}
 function renderDraft(){renderBanSlots('blue');renderBanSlots('red');renderPickSlots('blue');renderPickSlots('red');const step=currentStep(),n=state.entries.length+1;$('clockStep').textContent=String(n).padStart(2,'0')+' / 20';$('clockPhase').textContent=step?(step[0]==='ban'?'BAN PHASE':'PICK PHASE'):'COMPLETE';$('currentTurnText').textContent=step?(step[1]==='blue'?'블루팀':'레드팀')+' '+(step[0]==='ban'?'밴':'픽')+' 차례':'밴픽 완료';$('draftProgress').textContent=state.entries.length+' / 20 단계 완료';$('nextTurn').textContent=step?(step[1]==='blue'?'블루팀':'레드팀')+' 차례입니다 · '+(step[0]==='ban'?'챔피언 밴':'챔피언 픽'):'모든 밴픽이 완료됐습니다.';$('nextTurn').className='next-turn '+(step?step[1]:'');$('undoBtn').disabled=!state.entries.length;$('champSearch').disabled=!step;renderChampions()}
 
 function safeText(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
@@ -433,7 +527,8 @@ function showChampionIntel(id,card){
  tip.style.visibility='';requestAnimationFrame(()=>tip.classList.add('visible'));
 }
 
-function renderChampions(){const q=state.search.trim().toLowerCase(),step=currentStep();const list=state.champions.filter(c=>(state.role==='ALL'||champRoles(c).includes(state.role))&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));$('champCount').textContent=list.length+' CHAMPIONS';$('poolCount').textContent=state.version?'PATCH '+state.version:'DATA';$('champGrid').innerHTML=list.map(c=>{const used=state.entries.some(e=>norm(e.champId)===norm(c.id));return '<button class="champ-card" data-id="'+c.id+'" '+(!step||used?'disabled':'')+'><img loading="lazy" src="'+img(c.id)+'" alt="'+safeText(c.name)+'"><span>'+safeText(c.name)+'</span></button>'}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';$('champGrid').querySelectorAll('[data-id]:not(:disabled)').forEach(b=>{b.addEventListener('click',()=>{hideChampionIntel();selectChampion(b.dataset.id)});b.addEventListener('pointerenter',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('pointerleave',hideChampionIntel);b.addEventListener('focus',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('blur',hideChampionIntel)})}
+function setChampionShowcase(id){const c=id?champ(id):null,hero=$('champSplash'),name=$('champShowcaseName'),role=$('champShowcaseRole');if(!hero||!name||!role)return;if(!c){hero.removeAttribute('src');hero.style.opacity='0';name.textContent='챔피언을 선택하세요';role.textContent='마우스를 올려 스플래시 아트를 미리보기';return}hero.style.opacity='1';hero.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/'+c.id+'_0.jpg';hero.alt=c.name+' 스플래시 아트';name.textContent=c.name;role.textContent=champRoles(c).map(r=>LANE_KO[r]).join(' · ')+'  /  '+(c.title||'CHAMPION');}
+function renderChampions(){const q=state.search.trim().toLowerCase(),step=currentStep();const list=state.champions.filter(c=>(state.role==='ALL'||champRoles(c).includes(state.role))&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));$('champCount').textContent=list.length+' CHAMPIONS';$('poolCount').textContent=state.version?'PATCH '+state.version:'DATA';$('champGrid').innerHTML=list.map(c=>{const used=state.entries.some(e=>norm(e.champId)===norm(c.id));return '<button class="champ-card" data-id="'+c.id+'" '+(!step||used?'disabled':'')+'><img loading="lazy" src="'+img(c.id)+'" alt="'+safeText(c.name)+'"><span>'+safeText(c.name)+'</span></button>'}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';const preview=state.entries.length?state.entries[state.entries.length-1].champId:(list[0]?.id||state.champions[0]?.id);setChampionShowcase(preview);$('champGrid').querySelectorAll('[data-id]:not(:disabled)').forEach(b=>{b.addEventListener('click',()=>{hideChampionIntel();selectChampion(b.dataset.id)});b.addEventListener('pointerenter',()=>{setChampionShowcase(b.dataset.id);showChampionIntel(b.dataset.id,b)});b.addEventListener('pointerleave',hideChampionIntel);b.addEventListener('focus',()=>{setChampionShowcase(b.dataset.id);showChampionIntel(b.dataset.id,b)});b.addEventListener('blur',hideChampionIntel)})}
 function statFor(comp,id){return comp.champions.find(x=>norm(x.id)===norm(id))}
 function metrics(comp,s){if(comp===state.stats?.competitions?.worlds2026){const p=s.picks/comp.games*100,b=s.bans==null?null:s.bans/comp.games*100,w=s.picks?(s.wins/s.picks*100):null;return {pickRate:p,banRate:b,winRate:w,presence:b==null?null:p+b}}return {pickRate:s.pickRate,banRate:s.banRate,winRate:s.winRate,presence:s.pickRate==null||s.banRate==null?null:s.pickRate+s.banRate}} 
 function pct(v){return v==null?'—':v.toFixed(1)+'%'}
