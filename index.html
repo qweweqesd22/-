@@ -460,10 +460,13 @@ h1{color:#142e50}
 
 
 
-/* Keep only the draft / ban-pick workspace at its previous 90% scale. */
+
+
+
+/* Use one page-level zoom per active tab. Draft returns to the former 90% canvas;
+   analytics, patch notes, recommendations and composition stay at 135%. */
 @media(min-width:1100px){
-  #view-draft{zoom:.6666667;width:150%}
-  .champ-intel{zoom:.6666667}
+  body:has(#view-draft.active){zoom:.9}
 }
 
 </style>
