@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync 2026 League of Legends pro draft statistics from OP.GG Esports."""
+"""Sync current-season League of Legends pro draft statistics from OP.GG Esports."""
 import json
 import re
 from datetime import datetime, timezone
@@ -346,14 +346,15 @@ def main():
         row["presence"] = (row["pickRate"] or 0) + (row["banRate"] or 0) if event_count else None
         combined_rows.append(row)
     combined_rows.sort(key=lambda x: ((x["pickRate"] or 0) + (x["banRate"] or 0) * .75), reverse=True)
-    comps["meta2026"] = {
-        "label": "2026 OP.GG 선택 구간 종합 메타",
-        "shortLabel": "2026 META",
+    meta_key = f"meta{YEAR}"
+    comps[meta_key] = {
+        "label": f"{YEAR} OP.GG 선택 구간 종합 메타",
+        "shortLabel": f"{YEAR} META",
         "sourceLabel": "OP.GG Esports · 5개 대회/리그 균등 가중 평균",
         "games": total_games,
         "championsPicked": sum(1 for x in combined_rows if x["picks"] > 0),
         "blueWinRate": None,
-        "dateRange": "각 OP.GG 페이지의 기본 선택 구간 · 2026",
+        "dateRange": f"각 OP.GG 페이지의 기본 선택 구간 · {YEAR}",
         "phase": "EWC · Worlds · MSI · LCK · LPL · event-balanced",
         "scopeNote": "각 페이지의 기본 선택 구간만 포함합니다. EWC/Worlds/MSI의 모든 스테이지와 LCK/LPL의 모든 스플릿을 합친 연간 전체 통계라고 단정하지 않습니다.",
         "includedCompetitions": included,
@@ -372,7 +373,7 @@ def main():
         "syncedAt": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "gameVersion": version,
         "source": "OP.GG Esports",
-        "methodology": "각 OP.GG 챔피언 통계 화면에서 표시되는 집계 구간의 픽/밴 횟수와 비율을 수집합니다. 대회 화면이 Play-In·Group B 등 특정 단계만 표시할 경우 전체 대회 수치로 간주하지 않고 단계명을 표시합니다. 통합 메타는 수집된 경기 수 가중 집계이며, 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
+        "methodology": "각 OP.GG 챔피언 통계 화면에서 표시되는 집계 구간의 픽/밴 횟수와 비율을 수집합니다. 대회 화면이 Play-In·Group B 등 특정 단계만 표시할 경우 전체 대회 수치로 간주하지 않고 단계명을 표시합니다. 통합 메타는 각 수집 대회·리그의 픽률과 밴률을 동일 비중으로 평균하고, 승률은 선택 경기 수 기준으로 합산합니다. 솔로랭크 데이터와 합산하지 않습니다. 상위 5개 요약 fallback에는 비율을 추정하지 않고 표시하지 않습니다.",
         "competitions": comps,
         "sync": {"successfulSources": success, "errors": errors, "schedule": "every 30 minutes"},
     }
