@@ -198,13 +198,7 @@ def parse_stats_page(text, key, meta, champion_map):
     if not rows:
         return None
     if not phase:
-        phase = {
-            "ewc2026": "Group B · OP.GG 기본 선택 구간",
-            "worlds2026": "Play-In · OP.GG 기본 선택 구간",
-            "msi2026": "Play-In · OP.GG 기본 선택 구간",
-            "lck2026": "2026 LCK · OP.GG 기본 리그 구간",
-            "lpl2026": "2026 LPL · OP.GG 기본 리그 구간",
-        }.get(key, "OP.GG 기본 선택 구간")
+        phase = meta.get("stageHint", "OP.GG 기본 선택 구간")
     games = parse_game_count(text, rows)
     if games:
         for row in rows:
