@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-17",
+  "methodology": {
+    "worlds2026": "2026 World Championship, 98 games across Play-In, Swiss, and Knockout stages. Pick rate and ban rate are counts divided by 98 games. Win rate is wins divided by picks.",
+    "lck2026": "LCK 2026 season snapshot, 502 games, last match listed 2026-09-13. Pick/ban/win rates are copied as published by the cited esports statistics source; displayed rates are rounded."
+  },
+  "competitions": {
+    "worlds2026": {
+      "label": "월드 챔피언십 2026",
+      "shortLabel": "WORLDS 2026",
+      "games": 98,
+      "series": 46,
+      "teams": 19,
+      "championsPicked": 103,
+      "blueWins": 56,
+      "blueWinRate": 57.1,
+      "dateRange": "2026.10.15 – 2026.11.14",
+      "sourceLabel": "GGEZ · Leaguepedia 집계",
+      "sources": [
+        {
+          "label": "GGEZ Worlds 2026 in numbers",
+          "url": "https://ggez.gg/worlds/in-numbers"
+        },
+        {
+          "label": "Liquipedia Worlds 2026 statistics",
+          "url": "https://liquipedia.net/leagueoflegends/World_Championship/2026/Statistics"
+        },
+        {
+          "label": "PickPhase Worlds 2026 drafts",
+          "url": "https://pickphase.gg/lol/champions"
+        }
+      ],
+      "champions": [
+        {
+          "id": "LeeSin",
+          "name": "리 신",
+          "role": "JUNGLE",
+          "picks": 30,
+          "bans": 21,
+          "wins": 16,
+          "losses": 14
+        },
+        {
+          "id": "Ezreal",
+          "name": "이즈리얼",
+          "role": "ADC",
+          "picks": 29,
+          "bans": 24,
+          "wins": 12,
+          "losses": 17
+        },
+        {
+          "id": "JarvanIV",
+          "name": "자르반 4세",
+          "role": "JUNGLE",
+          "picks": 26,
+          "bans": 25,
+          "wins": 14,
+          "losses": 12
+        },
+        {
+          "id": "Rumble",
+          "name": "럼블",
+          "role": "TOP",
+          "picks": 26,
+          "bans": 22,
+          "wins": 6,
+          "losses": 20
+        },
+        {
+          "id": "Nautilus",
+          "name": "노틸러스",
+          "role": "SUPPORT",
+          "picks": 25,
+          "bans": 18,
+          "wins": 17,
+          "losses": 8
+        },
+        {
+          "id": "Alistar",
+          "name": "알리스타",
+          "role": "SUPPORT",
+          "picks": 25,
+          "bans": null,
+          "wins": 8,
+          "losses": 17
+        },
+        {
+          "id": "Syndra",
+          "name": "신드라",
+          "role": "MID",
+          "picks": 24,
+          "bans": 31,
+          "wins": 14,
+          "losses": 10
+        },
+        {
+          "id": "Orianna",
+          "name": "오리아나",
+          "role": "MID",
+          "picks": 24,
+          "bans": 25,
+          "wins": 16,
+          "losses": 8
+        },
+        {
+          "id": "Ambessa",
+          "name": "암베사",
+          "role": "TOP",
+          "picks": 24,
+          "bans": null,
+          "wins": 10,
+          "losses": 14
+        },
+        {
+          "id": "Lulu",
+          "name": "룰루",
+          "role": "SUPPORT",
+          "picks": 23,
+          "bans": null,
+          "wins": 12,
+          "losses": 11
+        },
+        {
+          "id": "Nocturne",
+          "name": "녹턴",
+          "role": "JUNGLE",
+          "picks": 17,
+          "bans": 69,
+          "wins": 10,
+          "losses": 7
+        },
+        {
+          "id": "Vi",
+          "name": "바이",
+          "role": "JUNGLE",
+          "picks": 17,
+          "bans": 57,
+          "wins": 11,
+          "losses": 6
+        },
+        {
+          "id": "Renata",
+          "name": "레나타 글라스크",
+          "role": "SUPPORT",
+          "picks": 17,
+          "bans": 54,
+          "wins": 8,
+          "losses": 9
+        },
+        {
+          "id": "Cassiopeia",
+          "name": "카시오페아",
+          "role": "MID",
+          "picks": 18,
+          "bans": 45,
+          "wins": 12,
+          "losses": 6
+        },
+        {
+          "id": "Olaf",
+          "name": "올라프",
+          "role": "TOP",
+          "picks": 19,
+          "bans": 39,
+          "wins": 13,
+          "losses": 6
+        },
+        {
+          "id": "Qiyana",
+          "name": "키아나",
+          "role": "MID",
+          "picks": 22,
+          "bans": 36,
+          "wins": 11,
+          "losses": 11
+        },
+        {
+          "id": "Akali",
+          "name": "아칼리",
+          "role": "MID",
+          "picks": 15,
+          "bans": 35,
+          "wins": 3,
+          "losses": 12
+        },
+        {
+          "id": "Jayce",
+          "name": "제이스",
+          "role": "TOP",
+          "picks": 15,
+          "bans": 33,
+          "wins": 8,
+          "losses": 7
+        }
+      ]
+    },
+    "lck2026": {
+      "label": "LCK 2026 시즌",
+      "shortLabel": "LCK 2026",
+      "games": 502,
+      "dateRange": "2026 시즌 · 마지막 기록 경기 2026.09.13",
+      "sourceLabel": "Nerfplz · Liquipedia · esportsvalue",
+      "sources": [
+        {
+          "label": "Nerfplz LCK 2026 pick & ban",
+          "url": "https://www.nerfplz.com/lol-pro-meta/lck/"
+        },
+        {
+          "label": "Liquipedia LCK 2026 statistics",
+          "url": "https://liquipedia.net/leagueoflegends/LCK/2026/Statistics"
+        },
+        {
+          "label": "esportsvalue LCK 2026 meta",
+          "url": "https://esportsvalue.com/en/meta?league=LCK&year=2026"
+        }
+      ],
+      "champions": [
+        {
+          "id": "JarvanIV",
+          "name": "자르반 4세",
+          "role": "JUNGLE",
+          "picks": 151,
+          "pickRate": 30.1,
+          "banRate": 22,
+          "winRate": 53.6
+        },
+        {
+          "id": "Ryze",
+          "name": "라이즈",
+          "role": "MID",
+          "picks": 147,
+          "pickRate": 29.3,
+          "banRate": 16,
+          "winRate": 55.8
+        },
+        {
+          "id": "XinZhao",
+          "name": "신 짜오",
+          "role": "JUNGLE",
+          "picks": 134,
+          "pickRate": 26.7,
+          "banRate": 13,
+          "winRate": 47
+        },
+        {
+          "id": "Ezreal",
+          "name": "이즈리얼",
+          "role": "ADC",
+          "picks": 132,
+          "pickRate": 26.3,
+          "banRate": 20,
+          "winRate": 43.2
+        },
+        {
+          "id": "Pantheon",
+          "name": "판테온",
+          "role": "JUNGLE",
+          "picks": 126,
+          "pickRate": 25.1,
+          "banRate": 22,
+          "winRate": 46.8
+        },
+        {
+          "id": "Yunara",
+          "name": "유나라",
+          "role": "ADC",
+          "picks": 118,
+          "pickRate": 23.5,
+          "banRate": 11,
+          "winRate": 45.8
+        },
+        {
+          "id": "Jhin",
+          "name": "진",
+          "role": "ADC",
+          "picks": 110,
+          "pickRate": 21.9,
+          "banRate": 6,
+          "winRate": 50.9
+        },
+        {
+          "id": "Gnar",
+          "name": "나르",
+          "role": "TOP",
+          "picks": 105,
+          "pickRate": 20.9,
+          "banRate": 11,
+          "winRate": 57.1
+        },
+        {
+          "id": "Jayce",
+          "name": "제이스",
+          "role": "TOP",
+          "picks": 104,
+          "pickRate": 20.7,
+          "banRate": 35,
+          "winRate": 44
+        },
+        {
+          "id": "Vi",
+          "name": "바이",
+          "role": "JUNGLE",
+          "picks": 103,
+          "pickRate": 20.5,
+          "banRate": 34,
+          "winRate": 52
+        },
+        {
+          "id": "Ambessa",
+          "name": "암베사",
+          "role": "TOP",
+          "picks": 100,
+          "pickRate": 19.9,
+          "banRate": 14,
+          "winRate": 39
+        },
+        {
+          "id": "Bard",
+          "name": "바드",
+          "role": "SUPPORT",
+          "picks": 97,
+          "pickRate": 19.3,
+          "banRate": 41,
+          "winRate": 53
+        }
+      ]
+    }
+  }
+}
