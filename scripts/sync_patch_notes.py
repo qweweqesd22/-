@@ -2,7 +2,6 @@
 """Refresh the DRAFT LAB patch-note snapshot from OP.GG via Jina Reader."""
 import json
 import re
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -22,11 +21,11 @@ def get_text(url):
         return response.read().decode("utf-8", "replace")
 
 def clean(line):
-    line = re.sub(r"^\\s*[-*]\\s*", "", line.strip())
-    line = re.sub(r"^Image:\\s*", "", line, flags=re.I)
-    line = re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", line)
-    line = re.sub(r"!\\[[^\\]]*\\]\\([^)]+\\)", "", line)
-    return re.sub(r"\\s+", " ", line).strip(" #|")
+    line = re.sub(r"^\s*[-*]\s*", "", line.strip())
+    line = re.sub(r"^Image:\s*", "", line, flags=re.I)
+    line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+    line = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", line)
+    return re.sub(r"\s+", " ", line).strip(" #|")
 
 def main():
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
@@ -42,9 +41,9 @@ def main():
     if len(raw) < 1000:
         raise RuntimeError("OP.GG patch notes could not be fetched: " + "; ".join(errors))
 
-    version_match = re.search(r"\\bv\\s*(\\d{1,2}\\.\\d{1,2})\\b", raw, re.I)
+    version_match = re.search(r"\bv\s*(\d{1,2}\.\d{1,2})\b", raw, re.I)
     if not version_match:
-        version_match = re.search(r"(?:패치|patch)\\s*(\\d{1,2}\\.\\d{1,2})", raw, re.I)
+        version_match = re.search(r"(?:패치|patch)\s*(\d{1,2}\.\d{1,2})", raw, re.I)
     patch = version_match.group(1) if version_match else old.get("patch")
     if not patch:
         raise RuntimeError("Could not identify the latest patch version")
@@ -55,7 +54,7 @@ def main():
     current_image = ""
     changes = []
     seen = set()
-    status_re = re.compile(r"^(.+?)\\s+(상향|하향|조정|강화|약화|buff|nerf|adjustment)$", re.I)
+    status_re = re.compile(r"^(.+?)\s+(상향|하향|조정|강화|약화|buff|nerf|adjustment)$", re.I)
     for idx, line in enumerate(lines):
         low = line.lower()
         if "챔피언 변경점" in line or "champion changes" in low:
@@ -128,7 +127,7 @@ def main():
         "rawText": raw[:120000],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Synced OP.GG patch {patch}: {len(changes)} champion changes")
 
 if __name__ == "__main__":
