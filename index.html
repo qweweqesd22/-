@@ -357,6 +357,28 @@ h1{color:#142e50}
  .pick-slot.has-champ{background-position:center 25%}
 }
 
+
+/* Dynamic pick-card sizing: locked picks expand, empty slots stay compact */
+.team-picks{height:max-content;min-height:0;align-self:start;display:block}
+.pick-slots-grid{display:grid;grid-template-rows:none;grid-auto-rows:min-content;align-content:start;gap:8px;height:auto;min-height:0}
+.pick-slot{height:auto;min-height:78px}
+.pick-slot:not(.has-champ){min-height:78px}
+.pick-slot.has-champ{min-height:132px}
+@media(max-width:780px){
+ .team-picks{height:max-content;min-height:0;align-self:start}
+ .pick-slots-grid{grid-template-rows:none;grid-auto-rows:min-content;gap:7px}
+ .pick-slot{min-height:76px}
+ .pick-slot:not(.has-champ){min-height:76px}
+ .pick-slot.has-champ{min-height:124px}
+}
+@media(max-width:560px){
+ .team-picks{height:max-content;min-height:0;align-self:start}
+ .pick-slots-grid{grid-template-rows:none;grid-auto-rows:min-content;gap:7px}
+ .pick-slot{min-height:74px}
+ .pick-slot:not(.has-champ){min-height:74px}
+ .pick-slot.has-champ{min-height:126px}
+}
+
 </style>
 </head>
 <body>
