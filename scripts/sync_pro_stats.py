@@ -149,7 +149,7 @@ def parse_stats_page(text, key, meta, champion_map):
         stripped = line.strip()
         if not phase and any(x in stripped.lower() for x in ("play-in", "group a", "group b", "swiss", "knockout", "playoffs", "rounds 1-2", "rounds 3-4")):
             phase = clean_cell(stripped.strip("# *"))
-        if not stripped.startswith("|"):
+        if not re.match(r"^\\|?\\s*\\d+\\s*\\|", stripped):
             continue
         cells = [clean_cell(x) for x in stripped.strip("|").split("|")]
         if len(cells) < 9 or not cells[0].strip().isdigit():
@@ -341,6 +341,18 @@ def main():
         "competitions": comps,
         "sync": {"successfulSources": success, "errors": errors, "schedule": "hourly"},
     }
+    # Avoid a needless commit/deploy every hour when OP.GG has not changed.
+    comparable = dict(data)
+    comparable.pop("updatedAt", None)
+    comparable.pop("syncedAt", None)
+    old_comparable = dict(old)
+    old_comparable.pop("updatedAt", None)
+    old_comparable.pop("syncedAt", None)
+    if comparable == old_comparable:
+        print("OP.GG tournament snapshot unchanged; no file write needed.")
+        return
+    data["updatedAt"] = now.date().isoformat()
+    data["syncedAt"] = now.isoformat(timespec="minutes")
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated OP.GG 2026 pro meta: {len(success)} sources, {total_games} games in weighted dataset")
 
