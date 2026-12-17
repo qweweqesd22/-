@@ -24,19 +24,19 @@ if m:
      series.append({"serieId":ser.get("id"),"season":ser.get("season"),"tournaments":[{"id":t.get("id"),"name":t.get("name")} for t in ser.get("tournaments",[])]})
    print("[LEAGUE_STAGES]",league.get("shortName"),json.dumps(series,ensure_ascii=False))
 srcs=re.findall(r'<script[^>]+src="([^"]+)"',html)
-print("[SCRIPT_COUNT]",len(srcs))
+print("[SCRIPT_URLS]",json.dumps(srcs))
 for src in srcs:
  if src.startswith("/"): src="https://esports.op.gg"+src
  try:
   js=fetch(src)
   names=re.findall(r"\bquery\s+([A-Za-z][A-Za-z0-9_]*)",js)
-  interesting=[n for n in names if any(k in n.lower() for k in ["champ","stat","tournament","league","match"])]
-  if interesting or "stats/champion" in js:
-   print("[CHUNK]",src,"bytes",len(js),"queryNames",interesting)
-   for term in ["championStatisticsByTournament","championStatsByTournament","championStatistics","ChampionStats","championStats"]:
-    pos=0;count=0
-    while (pos:=js.find(term,pos))>=0 and count<8:
-     print("[SNIP]",term,js[max(0,pos-500):pos+1500])
-     pos+=len(term);count+=1
+  if names:
+   print("[QUERIES]",src,json.dumps(names))
+  terms=["championStatisticsByTournament","championStatsByTournament","championStatistics","ChampionStats","championStats","statisticsByTournament"]
+  for term in terms:
+   pos=0;count=0
+   while (pos:=js.find(term,pos))>=0 and count<12:
+    print("[SNIP]",src,term,js[max(0,pos-450):pos+1300])
+    pos+=len(term);count+=1
  except Exception as e:
   print("[CHUNK_ERROR]",src,str(e))
