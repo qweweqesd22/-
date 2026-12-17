@@ -1,4 +1,5 @@
 name: Deploy DRAFT LAB to GitHub Pages
+# Publish adaptive pick-card sizing for the live draft room.
 # Publish selected champion splash art inside blue/red pick slots.
 # Publish the champion splash showcase and responsive typography refresh.
 # Rebuild the Pages artifact after the liquid-glass draft UI refresh.
