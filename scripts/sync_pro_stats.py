@@ -264,6 +264,7 @@ def parse_summary_rankings(text, key, meta, champion_map):
         "blueWinRate": None,
         "dateRange": "상위 픽·밴 집계만 제공 · 세부 비율 미제공",
         "phase": "Top 5 only",
+        "scopeNote": "OP.GG 리그 요약의 상위 픽·밴 순위만 제공됩니다. 전체 챔피언 통계와 픽률·밴률은 포함되지 않습니다.",
         "kind": meta["kind"],
         "champions": sorted(rows.values(), key=lambda x: x["picks"] + x["bans"], reverse=True),
         "sources": [
