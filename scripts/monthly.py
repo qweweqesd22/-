@@ -38,14 +38,17 @@ def download(year):
 
 def collect(year):
     games=collections.defaultdict(dict)
-    leagues={'LCK':'LCK','LCKCUP':'LCK','LPL':'LPL','MSI':'MSI','WCS':'Worlds','WORLDS':'Worlds','EWC':'EWC'}
+    leagues={'LCK':'LCK','LCKCUP':'LCK','LPL':'LPL','MSI':'MSI','WLD':'Worlds','WLDS':'Worlds','WCS':'Worlds','WC':'Worlds','WORLDSMAIN':'Worlds','WORLDS':'Worlds','EWC':'EWC'}
     with download(year) as response:
         reader=csv.DictReader(io.TextIOWrapper(response,encoding='utf-8-sig'))
         if 'gameid' not in reader.fieldnames: raise ValueError('Invalid CSV')
+        events=collections.Counter()
         for row in reader:
+            if row['position']=='team' and row['side']=='Blue' and row['date'][5:7]>='09': events[row['league']]+=1
             league=leagues.get(re.sub('[^A-Z]','',row['league'].upper()))
             if not league or not row['gameid']: continue
             games[league,row['gameid']][row['side'].lower(),row['position'].lower()]=row
+    print('Fall events',events)
     out=[]
     for (league,_),rows in games.items():
         try:
