@@ -496,10 +496,13 @@ h1{color:#142e50}
 .pick-why{font-size:18px;line-height:1.52;color:#213c5e}
 .pick-sample{border-top:1px solid #d7e4f4;margin-top:12px;padding-top:10px;color:#435f7e;font-size:14px;line-height:1.5}
 .champ-card.combo-card{position:relative;border-color:#008c68;box-shadow:inset 0 0 0 1px #008c68}
-.combo-card:after{content:'조합 추천';position:absolute;top:5px;left:5px;background:#00694f;color:white;font-size:clamp(10px,1vw,13px);border-radius:5px;padding:3px 5px;font-weight:750}
+.combo-card:after,.opening-card:after{content:'조합 추천';position:absolute;top:5px;left:5px;background:#00694f;color:white;font-size:clamp(10px,1vw,13px);border-radius:5px;padding:3px 5px;font-weight:750}
 .toast.combo{z-index:100;white-space:pre-line;word-break:keep-all;text-align:center;width:max-content;max-width:94%;font-size:17px;line-height:1.5;padding:14px 20px;background:#f6fffc;color:#15483d;border-color:#9cddcb}
 .toast.combo::first-line{font-size:22px;font-weight:850;color:#006448;line-height:1.7}
-@media(max-width:560px){.combo-card:after{content:'조합';top:3px;left:3px;padding:2px 3px}.toast.combo{font-size:15px}.toast.combo::first-line{font-size:18px}}
+.champ-card.opening-card{position:relative;border-color:#1763be;box-shadow:inset 0 0 0 1px #1763be}
+.opening-card:after{content:'선픽 추천';background:#125cb4}
+.pick-top .opening-label{background:#e1efff;color:#104f9f}
+@media(max-width:560px){.opening-card:after{content:'선픽';top:3px;left:3px;padding:2px 3px}.combo-card:after{content:'조합';top:3px;left:3px;padding:2px 3px}.toast.combo{font-size:15px}.toast.combo::first-line{font-size:18px}}
 </style>
 </head>
 <body>
@@ -875,13 +878,14 @@ function showChampionIntel(id,card){
  tip.classList.toggle('ban-mode',kind==='ban');
  tip.classList.toggle('pick-mode',kind==='pick');
  if(kind==='ban')return showBanIntel(tip,card,c,own,teamPicks(team==='blue'?'red':'blue'),comp);
- const link=pickLink(c,own),stat=statFor(comp,id),role=state.role==='ALL'?primaryRole(c):state.role;
+ const opening=card.dataset?.opening;
+ const link=pickLink(c,own),stat=statFor(comp,id),role=opening||(state.role==='ALL'?primaryRole(c):state.role);
  const count=stat?.lanes[role]?.first||0;
  const title=link?link.ally.name+' + '+c.name:c.name+' · '+LANE_KO[role];
  const tips={TOP:'사이드 운영과 한타 중 우리 팀에 필요한 역할을 확인하세요.',JUNGLE:'아군이 먼저 적을 묶을 수 있는 라인을 살펴보세요.',MID:'정글과 함께 움직일 때 누가 먼저 싸움을 열지 확인하세요.',ADC:'상대가 파고들 때 나를 지켜 줄 아군이 있는지 보세요.',SUPPORT:'원딜을 지킬지, 먼저 싸움을 열지 조합을 보고 정하세요.'};
- const why=link?link.why:norm(id)==='bard'?'원딜이 혼자 버틸 수 있다면 다른 라인을 도우러 가기 좋아요.':tips[role];
+ const why=opening?Number(month.slice(5))+'월 '+LANE_KO[role]+' 선픽 추천 '+card.dataset.rank+'위 · 해당 라인에서 '+stat.lanes[role].picks+'회 선택'+(stat.lanes[role].picks<5?' (표본 적음)':''):link?link.why:norm(id)==='bard'?'원딜이 혼자 버틸 수 있다면 다른 라인을 도우러 가기 좋아요.':tips[role];
  const info=comp?month.replace('-','년 ')+'월 · '+comp.games+'경기 중 픽 '+(stat?.picks||0)+'회'+(count&&!own.length?' · 블루 1픽 '+count+'회':comp.banGames?' · 밴 '+(stat?.bans||0)+'회':''):'';
- tip.innerHTML='<div class="pick-top"><img src="'+img(c.id)+'" alt="">'+(link?'<img src="'+img(link.ally.id)+'" alt="">':'')+'<b>'+safeText(link?'조합 추천':own.length?'다음 픽':'첫 픽')+'</b></div><div class="pick-headline">'+safeText(title)+'</div><div class="pick-why">'+safeText(why)+'</div>'+(info?'<div class="pick-sample">'+safeText(info)+'</div>':'');
+ tip.innerHTML='<div class="pick-top"><img src="'+img(c.id)+'" alt="">'+(link?'<img src="'+img(link.ally.id)+'" alt="">':'')+'<b class="'+(opening?'opening-label':'')+'">'+safeText(opening?'선픽 추천':link?'조합 추천':own.length?'다음 픽':'첫 픽')+'</b></div><div class="pick-headline">'+safeText(title)+'</div><div class="pick-why">'+safeText(why)+'</div>'+(info?'<div class="pick-sample">'+safeText(info)+'</div>':'');
  positionIntel(tip,card)
 }
 function positionIntel(tip,card){
@@ -897,7 +901,7 @@ function positionIntel(tip,card){
  tip.style.visibility='';requestAnimationFrame(()=>tip.classList.add('visible'));
 }
 
-function renderChampions(){const q=state.search.trim().toLowerCase(),step=currentStep();const list=state.champions.filter(c=>(state.role==='ALL'||champRoles(c).includes(state.role))&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));$('champCount').textContent=list.length+' CHAMPIONS';$('poolCount').textContent=state.version?'PATCH '+state.version:'DATA';const allies=step?.[0]==='pick'?teamPicks(step[1]):[];$('champGrid').innerHTML=list.map(c=>{const used=state.entries.some(e=>norm(e.champId)===norm(c.id));const linked=!used&&pickLink(c,allies);return '<button class="champ-card'+(linked?' combo-card':'')+'" data-id="'+c.id+'" '+(!step||used?'disabled':'')+'><img loading="lazy" src="'+img(c.id)+'" alt="'+safeText(c.name)+'"><span>'+safeText(c.name)+'</span></button>'}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';$('champGrid').querySelectorAll('[data-id]:not(:disabled)').forEach(b=>{b.addEventListener('click',()=>{hideChampionIntel();selectChampion(b.dataset.id)});b.addEventListener('pointerenter',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('pointerleave',hideChampionIntel);b.addEventListener('focus',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('blur',hideChampionIntel)})}
+function renderChampions(){const q=state.search.trim().toLowerCase(),step=currentStep();const allies=step?.[0]==='pick'?teamPicks(step[1]):[];const openings=openingPicks(step,allies);const list=state.champions.filter(c=>(state.role==='ALL'||champRoles(c).includes(state.role)||openings.has(c.id))&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));$('champCount').textContent=list.length+' CHAMPIONS';$('poolCount').textContent=state.version?'PATCH '+state.version:'DATA';$('champGrid').innerHTML=list.map(c=>{const used=state.entries.some(e=>norm(e.champId)===norm(c.id));const linked=!used&&pickLink(c,allies),opening=!used&&openings.get(c.id);return '<button class="champ-card'+(linked?' combo-card':opening?' opening-card':'')+'" data-id="'+c.id+'" '+(opening?'data-opening="'+opening.role+'" data-rank="'+opening.rank+'" aria-label="'+safeText(c.name)+' 선픽 추천" ':'')+(!step||used?'disabled':'')+'><img loading="lazy" src="'+img(c.id)+'" alt="'+safeText(c.name)+'"><span>'+safeText(c.name)+'</span></button>'}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';$('champGrid').querySelectorAll('[data-id]:not(:disabled)').forEach(b=>{b.addEventListener('click',()=>{hideChampionIntel();selectChampion(b.dataset.id)});b.addEventListener('pointerenter',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('pointerleave',hideChampionIntel);b.addEventListener('focus',()=>showChampionIntel(b.dataset.id,b));b.addEventListener('blur',hideChampionIntel)})}
 function statFor(comp,id){return (comp?.champions||[]).find(x=>norm(x.id)===norm(id))}
 function metrics(comp,s){const pickRate=s.pickRate!=null?s.pickRate:(comp?.games&&s.picks!=null?s.picks/comp.games*100:null);const banRate=s.banRate!=null?s.banRate:(comp?.games&&s.bans!=null?s.bans/comp.games*100:null);const winRate=s.winRate!=null?s.winRate:((s.wins||0)+(s.losses||0)>0?(s.wins||0)/((s.wins||0)+(s.losses||0))*100:null);const presence=s.presence!=null?s.presence:(pickRate!=null&&banRate!=null?pickRate+banRate:null);return {pickRate,banRate,winRate,presence}} 
 function pct(v){return v==null?'—':v.toFixed(1)+'%'}
@@ -933,16 +937,30 @@ function renderPatchNotes(){
 }
 
 function recommendationScore(c,comp,role,team,pickNumber){const stat=statFor(comp,c.id),m=stat?metrics(comp,stat):{pickRate:null,banRate:null,winRate:null,presence:null};const p=profile(c),roles=champRoles(c),roleFit=roles.includes(role)?20:0;const priority=Math.min(24,(m.pickRate||0)*.32+(m.banRate||0)*.12);const flex=Math.min(12,Math.max(0,roles.length-1)*6);const t=teamAverage(team);let gap=0;if(t.cs.length){const target=[3,2,2.5,2.5,2,3,2,2.5,2,3,3,2];gap=ATTRS.reduce((n,_,i)=>n+Math.max(0,target[i]-t.avg[i])*(p[i]/5),0)*1.25}const winAdj=m.winRate==null?0:Math.max(-4,Math.min(4,(m.winRate-50)*.12));const firstPickBonus=pickNumber<=2?Math.min(9,flex*.55+((m.presence||0)>=50?3:0)+((m.winRate||0)>=55?1:0)):(roles.length===1?2:0);const patchChange=null,patchAdj=0;return {score:Math.round(roleFit+priority+flex+Math.min(18,gap)+winAdj+firstPickBonus+patchAdj),stat,m,roles,gap,pickNumber,firstPickBonus,patchChange,patchAdj}}
-function renderRecommendations(){
- if(!sample)return;
- const role=$('recommendRole').value,ctx=nextPickContext(),used=new Set(state.entries.map(e=>norm(e.champId)));
- const ranked=sample.champions.filter(x=>x.lanes[role]&&champ(x.id)&&!used.has(norm(x.id))).map(x=>{
+function rankLane(role){
+ if(!sample)return [];
+ const ctx=nextPickContext(),used=new Set(state.entries.map(e=>norm(e.champId)));
+ return sample.champions.filter(x=>x.lanes[role]&&champ(x.id)&&!used.has(norm(x.id))).map(x=>{
   const c=champ(x.id),lane=x.lanes[role],m=metrics(sample,x);
   const partners=Object.entries(lane.partners).filter(([id,n])=>n>=2&&champ(id)&&!used.has(norm(id))).sort((a,b)=>b[1]-a[1]).slice(0,2);
   const fit=recommendationScore(c,sample,role,ctx.team,ctx.pickNumber).gap;
   const score=Math.round(40*Math.sqrt(lane.first/Math.max(1,sample.known))+30*Math.sqrt(lane.picks/sample.games)+15*(m.banRate||0)/100+10*(x.wins+5)/(x.picks+10)+Math.min(5,fit));
   return {c,lane,m,partners,score}
  }).sort((a,b)=>b.score-a.score||b.lane.first-a.lane.first||b.lane.picks-a.lane.picks).slice(0,8);
+};
+function openingPicks(step,allies){
+ const picks=new Map();
+ if(!sample||step?.[0]!=='pick'||allies.length)return picks;
+ for(const role of state.role==='ALL'?LANES:[state.role]){
+  rankLane(role).slice(0,3).forEach(({c},i)=>{
+   if(!picks.has(c.id)||picks.get(c.id).rank>i+1)picks.set(c.id,{role,rank:i+1})
+  })
+ }
+ return picks
+}
+function renderRecommendations(){
+ if(!sample)return;
+ const role=$('recommendRole').value,ranked=rankLane(role);
  $('recommendResults').innerHTML=ranked.map(({c,lane,m,partners,score},i)=>
  '<div class="recommend-item"><img src="'+img(c.id)+'" alt=""><div><span class="rec-stamp">'+month.replace('-','년 ')+'월 · '+sample.games+'경기</span><strong>'+(i+1)+'. '+safeText(c.name)+'</strong><p>'+LANE_KO[role]+' '+lane.picks+'회 · 블루 1픽 '+(sample.known?lane.first+'회':'기록 없음')+(lane.picks<5?' · 표본 적음':'')+'<br>전체 라인 픽률 '+pct(m.pickRate)+' · 밴률 '+pct(m.banRate)+' · 승률 '+pct(m.winRate)+(partners.length?'<br>함께 나온 픽　'+partners.map(([id,n])=>safeText(champ(id).name)+' '+n+'회').join(' · '):'')+'</p></div><span class="score-pill">'+score+' P</span></div>').join('')||'<div class="empty">이 기간에 해당 라인에서 픽된 후보가 없습니다.</div>'
 }
