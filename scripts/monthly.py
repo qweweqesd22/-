@@ -1,13 +1,42 @@
 """Build compact game records for independent monthly draft samples."""
 import csv, io, json, urllib.request, datetime, collections, pathlib, re
-from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urljoin
+from html import unescape
+
+def read(url):
+    return urllib.request.urlopen(url,timeout=45).read().decode()
+
+def download(year):
+    filename=f'{year}_LoL_esports_match_data_from_OraclesElixir.csv'
+    try:
+        base='https://oracleselixir.com/tools/downloads'
+        html=read(base)
+        for src in re.findall(r'src="([^"]+\.js)"',html):
+            if not src.startswith(('/static/js/','static/js/')): continue
+            js=read(urljoin('https://oracleselixir.com/',src))
+            folders=re.findall(r'drive.google.com/drive/(?:u/\d+/)?folders/([\w-]+)',js)
+            for folder in set(folders):
+                print('Public data folder',folder)
+                listing=unescape(read('https://drive.google.com/drive/folders/'+folder)).replace('\\x22','"')
+                for hit in re.finditer(re.escape(filename),listing):
+                    ids=re.findall(r'(?:data-id="|\[")([\w-]{25,})"',listing[:hit.start()][-2000:])
+                    if ids:
+                        url='https://drive.usercontent.google.com/download?export=download&confirm=t&id='+ids[-1]
+                        return urllib.request.urlopen(url,timeout=120)
+        print('No public file found')
+    except Exception as exc: print('Drive unavailable',exc)
+    if year==2026:
+        print('Trying archived OE mirror')
+        return urllib.request.urlopen('https://raw.githubusercontent.com/chrisvu1007/league-of-legends-match-predictor/main/data/'+filename,timeout=100)
+    raise ValueError('Season not yet published')
 
 def collect(year):
-    url=f"https://oracleselixir-downloadable-match-data.s3.us-east-2.amazonaws.com/{year}_LoL_esports_match_data_from_OraclesElixir.csv"
     games=collections.defaultdict(dict)
     leagues={'LCK':'LCK','LCKCUP':'LCK','LPL':'LPL','MSI':'MSI','WCS':'Worlds','WORLDS':'Worlds','EWC':'EWC'}
-    with urllib.request.urlopen(url,timeout=90) as response:
-        for row in csv.DictReader(io.TextIOWrapper(response,encoding='utf-8-sig')):
+    with download(year) as response:
+        reader=csv.DictReader(io.TextIOWrapper(response,encoding='utf-8-sig'))
+        print(reader.fieldnames[:33])
+        for row in reader:
             league=leagues.get(re.sub('[^A-Z]','',row['league'].upper()))
             if not league or not row['gameid']: continue
             games[league,row['gameid']][row['side'].lower(),row['position'].lower()]=row
