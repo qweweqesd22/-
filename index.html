@@ -518,7 +518,7 @@ h1{color:#142e50}
     <div class="stats-toolbar"><select class="select-dark" aria-label="분석 월" id="statMonth"></select><select class="select-dark" aria-label="대회 패치" id="statPatch"></select><div class="segment" id="competitionTabs"></div><div class="stats-live-tools"><span class="stats-live-label" id="statsSyncLabel">경기 불러오는 중</span><button class="btn" id="statsRefreshBtn">최신 데이터 확인</button></div><select class="select-dark" id="statRole"><option value="ALL">전체 라인</option><option value="TOP">탑</option><option value="JUNGLE">정글</option><option value="MID">미드</option><option value="ADC">원딜</option><option value="SUPPORT">서포터</option></select></div>
     <div class="stat-strip" id="statSummary"></div>
     <div class="panel">
-      <div class="panel-head"><div><div class="panel-title">챔피언 픽 · 밴 통계</div><div class="panel-kicker" id="statsCaption">MONTHLY 2026</div></div><div class="segment" id="sortTabs"><button class="active" data-sort="priority">우선도</button><button data-sort="picks">픽 수</button><button data-sort="bans">밴 수</button><button data-sort="winRate">승률</button></div></div>
+      <div class="panel-head"><div><div class="panel-title">챔피언 픽 · 밴 통계</div><div class="panel-kicker" id="statsCaption">MONTHLY</div></div><div class="segment" id="sortTabs"><button class="active" data-sort="priority">우선도</button><button data-sort="picks">픽 수</button><button data-sort="bans">밴 수</button><button data-sort="winRate">승률</button></div></div>
       <div class="panel-body"><div class="table-wrap"><table class="stats-table"><thead><tr><th>챔피언</th><th>픽</th><th>밴</th><th>픽률</th><th>밴률</th><th>승률</th><th>픽+밴 등장률</th></tr></thead><tbody id="statsRows"><tr><td colspan="7" class="empty">통계 데이터를 불러오는 중입니다.</td></tr></tbody></table></div>
       <div class="source-note" id="statsSource"></div></div>
     </div>
@@ -668,7 +668,7 @@ function filterMonth(){
   const b=document.createElement('button');b.textContent=v||'전체 대회';b.classList.toggle('active',v===state.competition);
   b.onclick=()=>{state.competition=v;patch='';filterMonth()};return b
  }));
- $('monthInfo').textContent=sample.label+' · '+sample.games+'경기'+(sample.games<30?' · 표본 적음':'')+' · 블루 1픽 기록 '+sample.known+'경기';
+ $('monthInfo').textContent=sample.label+' · '+sample.games+'경기'+(sample.games<30?' · 표본 적음':'')+' · 블루 1픽 기록 '+sample.known+'경기 · 최근 수록일 '+games.at(-1)[0];
  $('statsSyncLabel').textContent='최근 경기 '+games.at(-1)[0]+' · 한국 시간';
  renderStats();renderRecommendations();renderDraft();renderComposition()
 }
@@ -724,13 +724,13 @@ function showChampionIntel(id,card){
  const stat=statFor(comp,candidate.id),m=stat?metrics(comp,stat):null;
  const pickNumber=own.length+1;
  const scored=recommendationScore(candidate,comp,role,team,pickNumber);
- const patch=null;
+ const patch=patchChangeFor(candidate);
  const matchups=matchupReasons(candidate,enemy),synergies=synergyReasons(candidate,own);
  let status='상황별 후보',statusClass='warn';
  if(kind==='ban'){status='밴 고려';statusClass=(m?.banRate||0)>=20?'good':'warn'}
  else if(stat?.picks&&pickNumber<=2&&scored.score>=28){status='선픽 추천';statusClass='good'}
  else if(matchups.length||synergies.length){status='조합 시너지';statusClass='good'}
- else if(pickNumber<=2&&roles.length>1){status='범용 선픽 후보';statusClass='good'}
+ else if(stat?.picks&&pickNumber<=2&&roles.length>1){status='범용 선픽 후보';statusClass='good'}
  const reasons=[];
  if(kind==='ban'){
   reasons.push((m?.banRate!=null?'선택한 대회 밴률 '+pct(m.banRate)+'로 밴 우선도를 참고할 수 있습니다.':'선택한 대회의 밴 집계가 없어 챔피언 특성 중심으로 판단해야 합니다.'));
@@ -738,7 +738,7 @@ function showChampionIntel(id,card){
  }else{
   reasons.push((roles.length>1?'멀티 포지션: '+roles.map(r=>LANE_KO[r]).join(' / ')+'로 상대가 라인을 확정하기 어렵게 만들 수 있습니다.':'현재 선택 라인 '+LANE_KO[role]+'에 맞춘 후보입니다.'));
   if(pickNumber<=2)reasons.push(m?'초반 픽 단계입니다. 대회 우선도와 라인 유연성을 함께 보는 것이 좋습니다.':'대회 집계 표본이 없어 범용성과 팀 조합을 중심으로 평가합니다.');
-  if(patch)reasons.push('현재 패치 '+patch.label+': '+patch.summary);
+
   else if(enemy.length===0)reasons.push('상대 픽이 아직 없어 특정 챔피언 카운터보다 전체 조합 균형을 우선합니다.');
  }
  const matchupHtml=matchups.length?matchups.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join(''):'<div class="intel-reason">'+(enemy.length?'현재 상대 픽과 뚜렷한 속성상 우위가 확인되지 않았습니다.':'상대 픽이 들어오면 대응 근거를 이곳에 표시합니다.')+'</div>';
@@ -748,7 +748,7 @@ function showChampionIntel(id,card){
  '<div class="intel-section"><div class="intel-label">'+(kind==='ban'?'BAN PRIORITY':'PICK POINT')+'</div>'+reasons.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join('')+'</div>'+
  '<div class="intel-section"><div class="intel-label">VS OPPONENT PICKS · 상대 픽 대응</div>'+matchupHtml+'</div>'+
  '<div class="intel-section"><div class="intel-label">TEAM SYNERGY · 아군 조합</div>'+synergyHtml+'</div>'+
- '<div class="intel-section"><div class="intel-label">PATCH '+safeText(state.patchNotes?.patch||'CURRENT')+' · PATCH IMPACT</div>'+(patch?'<div class="intel-reason"><b>'+safeText(patch.label)+'</b> · '+safeText(patch.summary)+'</div>':'<div class="intel-reason">현재 패치에서 별도 밸런스 변경이 확인되지 않은 챔피언입니다.</div>')+'</div>'+
+ '<div class="intel-section"><div class="intel-label">PATCH '+safeText(state.patchNotes?.patch||'CURRENT')+' · 최신 패치 참고</div>'+(patch?'<div class="intel-reason"><b>'+safeText(patch.label)+'</b> · '+safeText(patch.summary)+'</div>':'<div class="intel-reason">현재 패치에서 별도 밸런스 변경이 확인되지 않은 챔피언입니다.</div>')+'</div>'+
  '<div class="intel-section"><div class="intel-label">'+safeText(comp.label)+' · PRO DATA</div>'+statsHtml+'</div>'+
  '<div class="intel-foot">추천은 현재 픽 순서·대회 집계·챔피언 전술 속성을 결합한 참고 지표입니다. 직접적인 라인전 상성 승률이나 실제 경기 예측값은 아닙니다.</div>';
  tip.classList.remove('visible');
