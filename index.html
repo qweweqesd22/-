@@ -482,6 +482,12 @@ h1{color:#142e50}
 .rec-filters summary{cursor:pointer;padding:5px 0}
 .rec-filters[open] summary{margin-bottom:8px}
 .rec-stamp{display:block;font-weight:600;margin-bottom:3px}
+.champ-intel.ban-mode{width:min(360px,calc(100vw - 24px));padding:18px;background:rgba(249,253,255,.98);word-break:keep-all;overflow-wrap:anywhere;max-height:calc(100dvh - 24px)}
+.ban-top{display:flex;align-items:center;gap:10px;color:#203f66;font-size:19px}
+.ban-top img{width:44px;height:44px;border-radius:11px}
+.ban-top span{margin-left:auto;border-radius:16px;padding:5px 10px;background:#ffeed7;color:#8c5008;font-weight:700;font-size:14px}
+.ban-title{margin:15px 0 6px;color:#135bb8;font-size:clamp(20px,2vw,24px);font-weight:800;line-height:1.35;letter-spacing:-.04em}
+.ban-why{color:#344f70;font-size:17px;line-height:1.5;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -753,12 +759,55 @@ function synergyReasons(candidate,allies){
  return [...new Set(out)].slice(0,2);
 }
 function hideChampionIntel(){const tip=$('champIntel');if(tip)tip.classList.remove('visible')}
+function banAdvice(c,own,enemy,comp){
+ const id=norm(c.id),tags=c.tags||[],has=list=>list.split(' ').includes(id);
+ const used=new Set(state.entries.map(e=>norm(e.champId)));
+ const pairs=SYNERGIES.map(s=>({...s,partner:norm(s.a)===id?s.b:norm(s.b)===id?s.a:null})).filter(s=>s.partner);
+ const match=pairs.find(s=>enemy.some(x=>norm(x.id)===norm(s.partner)));
+ if(match)return ['상대 '+champ(match.partner).name+' 연계 차단',match.text+' 조합을 막을 수 있어요.'];
+ const melee=own.filter(x=>profile(x)[0]<=2&&(x.tags||[]).some(t=>['Fighter','Tank','Assassin'].includes(t)));
+ const carry=own.find(x=>profile(x)[7]<=2&&(x.tags||[]).some(t=>['Marksman','Mage'].includes(t)));
+ const diver=own.find(x=>profile(x)[2]>=4);
+ const dive=has('vi jarvaniv nocturne malphite camille hecarim zac wukong monkeyking diana')||tags.includes('Assassin');
+ const peel=has('janna poppy alistar lulu milio renata thresh braum gragas');
+ const hook=has('nautilus blitzcrank pyke thresh');
+ if(id==='aatrox'&&melee.length>=2)return ['우리 팀에 근접 챔피언이 많아요',melee.slice(0,2).map(x=>x.name).join(' · ')+' 둘 다 아트록스의 광역 공격과 회복에 취약해요.'];
+ if(carry&&(dive||hook))return ['우리 '+carry.name+' 보호',hook?'이동기가 부족한 딜러가 끌려가면 빠져나오기 어려워요.':'뒷라인을 파고드는 상대에게 딜러가 먼저 잡힐 수 있어요.'];
+ if(diver&&peel)return ['우리 '+diver.name+' 진입 보호','상대가 진입을 끊으면 뒤따라가는 아군도 위험해져요.'];
+ const counts=new Map();
+ for(const lane of Object.values(statFor(comp,c.id)?.lanes||{})){
+  for(const [other,n] of Object.entries(lane.partners))counts.set(other,(counts.get(other)||0)+n)
+ }
+ const common=[...counts].filter(([other,n])=>n>=2&&enemy.some(x=>norm(x.id)===norm(other))).sort((a,b)=>b[1]-a[1])[0];
+ if(common)return ['상대 '+champ(common[0]).name+' 조합 차단',Number(month.slice(5))+'월에 두 챔피언이 같은 팀에서 '+common[1]+'번 함께 나왔어요.'];
+ if(id==='aatrox')return ['우리 팀이 근접 위주라면 밴','여럿이 붙어 싸우면 아트록스가 체력을 회복하며 오래 버텨요.'];
+ const pair=pairs.find(s=>!used.has(norm(s.partner))&&champ(s.partner));
+ if(pair)return ['상대가 '+champ(pair.partner).name+'까지 노린다면 밴',pair.text+' 연계를 막을 수 있어요.'];
+ if(hook)return ['우리 딜러에게 이동기가 없다면 밴','한 번 끌려가면 아군이 구하기 어려워요.'];
+ if(dive)return ['우리 딜러를 지키기 어렵다면 밴','상대가 뒷라인에 들어와 딜러부터 노릴 수 있어요.'];
+ if(peel)return ['우리 팀이 돌진 조합이라면 밴','먼저 들어간 아군이 막히면 후속 공격도 어려워요.'];
+ if(has('vayne fiora gwen kogmaw trundle'))return ['우리 팀이 탱커 위주라면 밴','체력이 많은 앞라인도 빠르게 무너질 수 있어요.'];
+ if(has('xerath ziggs jayce velkoz varus lux zoe caitlyn'))return ['우리 팀 사거리가 짧다면 밴','싸움을 걸기 전에 원거리 견제로 체력이 깎여요.'];
+ if(has('soraka sona yuumi nami taric'))return ['우리 팀이 견제 위주라면 밴','멀리서 깎아 둔 체력을 상대가 다시 채울 수 있어요.'];
+ if(tags.includes('Marksman'))return ['상대 원딜을 물기 어렵다면 밴','안전하게 계속 공격하면 우리 앞라인이 먼저 쓰러져요.'];
+ if(tags.includes('Mage'))return ['우리 팀이 근접 위주라면 밴','상대가 멀리서 스킬을 쓰면 접근하기 어려워요.'];
+ if(tags.includes('Tank'))return ['우리 팀에 지속 딜이 부족하면 밴','앞라인을 빨리 못 뚫으면 상대 딜러가 편하게 공격해요.'];
+ if(tags.includes('Support'))return ['상대 원딜을 먼저 노린다면 밴','서포터의 도움으로 상대 원딜이 살아남을 수 있어요.'];
+ return ['우리 팀에 발을 묶을 스킬이 부족하면 밴','근접전을 오래 허용하면 우리 딜러가 위험해져요.']
+}
+function showBanIntel(tip,card,c,own,enemy,comp){
+ const [title,reason]=banAdvice(c,own,enemy,comp);
+ tip.innerHTML='<div class="ban-top"><img src="'+img(c.id)+'" alt=""><strong>'+safeText(c.name)+'</strong><span>밴 고려</span></div><div class="ban-title">'+safeText(title)+'</div><div class="ban-why">'+safeText(reason)+'</div>';
+ positionIntel(tip,card)
+}
 function showChampionIntel(id,card){
  const tip=$('champIntel'),candidate=champ(id),step=currentStep();
- if(!tip||!candidate||!state.stats)return;
+ if(!tip||!candidate)return;
  const comp=competitionFor(state.competition),team=step?.[1]||'blue',kind=step?.[0]||'pick';
- if(!comp)return;
  const own=teamPicks(team),enemy=teamPicks(team==='blue'?'red':'blue');
+ tip.classList.toggle('ban-mode',kind==='ban');
+ if(kind==='ban')return showBanIntel(tip,card,candidate,own,enemy,comp);
+ if(!comp)return;
  const roles=champRoles(candidate),role=state.role!=='ALL'&&roles.includes(state.role)?state.role:primaryRole(candidate);
  const stat=statFor(comp,candidate.id),m=stat?metrics(comp,stat):null;
  const pickNumber=own.length+1;
@@ -766,15 +815,11 @@ function showChampionIntel(id,card){
  const patch=patchChangeFor(candidate);
  const matchups=matchupReasons(candidate,enemy),synergies=synergyReasons(candidate,own);
  let status='상황별 후보',statusClass='warn';
- if(kind==='ban'){status='밴 고려';statusClass=(m?.banRate||0)>=20?'good':'warn'}
- else if(stat?.picks&&pickNumber<=2&&scored.score>=28){status='선픽 추천';statusClass='good'}
+ if(stat?.picks&&pickNumber<=2&&scored.score>=28){status='선픽 추천';statusClass='good'}
  else if(matchups.length||synergies.length){status='조합 시너지';statusClass='good'}
  else if(stat?.picks&&pickNumber<=2&&roles.length>1){status='범용 선픽 후보';statusClass='good'}
  const reasons=[];
- if(kind==='ban'){
-  reasons.push((m?.banRate!=null?'선택한 대회 밴률 '+pct(m.banRate)+'로 밴 우선도를 참고할 수 있습니다.':'선택한 대회의 밴 집계가 없어 챔피언 특성 중심으로 판단해야 합니다.'));
-  if(m?.pickRate!=null)reasons.push('픽률 '+pct(m.pickRate)+' · 승률 '+pct(m.winRate)+'도 함께 비교하세요.');
- }else{
+ {
   reasons.push((roles.length>1?'멀티 포지션: '+roles.map(r=>LANE_KO[r]).join(' / ')+'로 상대가 라인을 확정하기 어렵게 만들 수 있습니다.':'현재 선택 라인 '+LANE_KO[role]+'에 맞춘 후보입니다.'));
   if(pickNumber<=2)reasons.push(m?'초반 픽 단계입니다. 대회 우선도와 라인 유연성을 함께 보는 것이 좋습니다.':'대회 집계 표본이 없어 범용성과 팀 조합을 중심으로 평가합니다.');
 
@@ -784,12 +829,15 @@ function showChampionIntel(id,card){
  const synergyHtml=synergies.length?synergies.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join(''):'<div class="intel-reason">'+(own.length?'현재 아군 픽과 명시적인 시너지 규칙은 없지만 역할·속성 보완을 함께 확인하세요.':'아군 픽이 추가되면 연계와 역할 보완을 분석합니다.')+'</div>';
  const statsHtml=m?'<div class="intel-stats"><div class="intel-stat"><strong>'+pct(m.pickRate)+'</strong><span>픽률</span></div><div class="intel-stat"><strong>'+pct(m.banRate)+'</strong><span>밴률</span></div><div class="intel-stat"><strong>'+pct(m.presence)+'</strong><span>밴픽 등장률</span></div><div class="intel-stat"><strong>'+pct(m.winRate)+'</strong><span>승률</span></div></div><div class="intel-reason">픽 '+(stat.picks??'—')+'회 · 밴 '+(stat.bans??'—')+'회 · 표본 '+(comp.games||'—')+'경기</div>':'<div class="intel-reason">선택한 대회 통계 표본에 포함되지 않은 챔피언입니다.</div>';
  tip.innerHTML='<div class="intel-head"><img src="'+img(candidate.id)+'" alt=""><div><div class="intel-title">'+safeText(candidate.name)+'</div><div class="intel-meta">'+LANE_KO[role]+' · '+roles.length+' POSITION FLEX</div></div><span class="intel-status '+statusClass+'">'+status+'</span></div>'+
- '<div class="intel-section"><div class="intel-label">'+(kind==='ban'?'BAN PRIORITY':'PICK POINT')+'</div>'+reasons.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join('')+'</div>'+
+ '<div class="intel-section"><div class="intel-label">'+'PICK POINT'+'</div>'+reasons.map(x=>'<div class="intel-reason">'+safeText(x)+'</div>').join('')+'</div>'+
  '<div class="intel-section"><div class="intel-label">VS OPPONENT PICKS · 상대 픽 대응</div>'+matchupHtml+'</div>'+
  '<div class="intel-section"><div class="intel-label">TEAM SYNERGY · 아군 조합</div>'+synergyHtml+'</div>'+
  '<div class="intel-section"><div class="intel-label">PATCH '+safeText(state.patchNotes?.patch||'CURRENT')+' · 최신 패치 참고</div>'+(patch?'<div class="intel-reason"><b>'+safeText(patch.label)+'</b> · '+safeText(patch.summary)+'</div>':'<div class="intel-reason">현재 패치에서 별도 밸런스 변경이 확인되지 않은 챔피언입니다.</div>')+'</div>'+
  '<div class="intel-section"><div class="intel-label">'+safeText(comp.label)+' · PRO DATA</div>'+statsHtml+'</div>'+
  '<div class="intel-foot">추천은 현재 픽 순서·대회 집계·챔피언 전술 속성을 결합한 참고 지표입니다. 직접적인 라인전 상성 승률이나 실제 경기 예측값은 아닙니다.</div>';
+ positionIntel(tip,card)
+}
+function positionIntel(tip,card){
  tip.classList.remove('visible');
  tip.style.visibility='hidden';tip.style.display='block';tip.style.left='12px';tip.style.top='12px';
  const rect=card.getBoundingClientRect(),box=tip.getBoundingClientRect(),mobile=window.matchMedia('(max-width:560px)').matches;
