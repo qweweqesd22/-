@@ -4,7 +4,7 @@ from urllib.parse import urlencode
 from html import unescape
 from http.cookiejar import CookieJar
 
-def download(year):
+def drive(year):
     filename=f'{year}_LoL_esports_match_data_from_OraclesElixir.csv'
     folder='1gLSw0RLjBbtaNy0dgnGQDAZOHIgCe-HH'
     opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
@@ -27,6 +27,14 @@ def download(year):
             print('Found public CSV',filename,file_id)
             return res
     raise ValueError('Season not available')
+
+def download(year):
+    try:
+        return drive(year)
+    except Exception as exc:
+        if year!=2026: raise
+        print('Using archived 2026 CSV:',exc)
+        return urllib.request.urlopen('https://raw.githubusercontent.com/BOLINAKT/gabinete-lol/91473e3e1662c1b8b8ce4ebd716c8691659fb9e9/CSV_DIARIO/2026_LoL_esports_match_data_from_OraclesElixir.csv',timeout=120)
 
 def collect(year):
     games=collections.defaultdict(dict)
@@ -71,5 +79,5 @@ if __name__=='__main__':
             if year==now and str(year) in data: raise
             continue
         if len(rows)<len(data.get(str(year),[]))*.95: raise ValueError('Unexpected loss of games')
-        data[str(year)]=rows
+        if rows and (not data.get(str(year)) or rows[-1][0]>=data[str(year)][-1][0]): data[str(year)]=rows
     path.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
