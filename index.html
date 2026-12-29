@@ -469,6 +469,19 @@ h1{color:#142e50}
   body:has(#view-draft.active){zoom:.9}
 }
 
+.recommend-controls{display:block;min-width:0}
+.recommend-controls select{width:100%;margin:0 0 12px}
+.recommend-controls label{margin:0 0 6px}
+.month-nav{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:4px}
+.month-nav button{border:1px solid #d1def1;border-radius:9px;color:#1b6ec8;background:#f4f9ff;font:20px/1 system-ui;cursor:pointer}
+.month-nav button:disabled{opacity:.4;cursor:default}
+#recMonth{margin:0;min-width:0;padding:7px 2px;text-align:center;font-size:12px;font-weight:700;min-height:36px}
+#recScope,.rec-stamp{font-size:11px;line-height:1.6;color:#2165ae}
+#recScope{margin:5px 0 14px}
+.rec-filters{font-size:12px;color:#49678d;margin:0 0 12px}
+.rec-filters summary{cursor:pointer;padding:5px 0}
+.rec-filters[open] summary{margin-bottom:8px}
+.rec-stamp{display:block;font-weight:600;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -555,7 +568,22 @@ h1{color:#142e50}
   <section class="view" id="view-firstpick">
     <div class="view-heading"><div><div class="eyebrow">FIRST PICK LAB</div><h1>월별 선픽 추천</h1><p class="subtext" id="monthInfo" aria-live="polite">월별 경기 불러오는 중</p></div><div class="heading-note"><b>추천 기준</b><br>선택한 달의 블루 1픽 빈도, 라인별 픽률, 밴률, 표본을 보정한 승률과 아군 조합을 반영합니다.</div></div>
     <div class="recommend-layout">
-      <div class="recommend-controls"><label for="recMonth">분석 월 · 대회 패치</label><select class="select-dark" aria-label="분석 월" id="recMonth"></select><select class="select-dark" aria-label="대회 패치" id="recPatch"></select><label for="recommendComp">대회</label><select class="select-dark" id="recommendComp"></select><label for="recommendRole">추천 라인</label><select class="select-dark" id="recommendRole"><option value="TOP">탑</option><option value="JUNGLE">정글</option><option value="MID">미드</option><option value="ADC">원딜</option><option value="SUPPORT">서포터</option></select><button class="btn primary" id="recommendRefresh" style="width:100%">추천 갱신</button><p class="source-note">같은 팀에서 2회 이상 함께 나온 챔피언을 최대 2명 표시합니다. 이미 밴하거나 픽한 챔피언은 제외합니다.<br>Oracle’s Elixir · 6시간마다 확인</p></div>
+      <div class="recommend-controls">
+        <label for="recMonth">통계 기준 월</label>
+        <div class="month-nav">
+          <button type="button" id="olderMonth" aria-label="이전 기록 월" disabled>‹</button>
+          <select class="select-dark" id="recMonth"><option>불러오는 중</option></select>
+          <button type="button" id="newerMonth" aria-label="다음 기록 월" disabled>›</button>
+        </div>
+        <p id="recScope" aria-live="polite"></p>
+        <label for="recommendRole">추천 라인</label><select class="select-dark" id="recommendRole"><option value="TOP">탑</option><option value="JUNGLE">정글</option><option value="MID">미드</option><option value="ADC">원딜</option><option value="SUPPORT">서포터</option></select>
+        <details class="rec-filters"><summary>대회 · 패치 필터</summary>
+          <label for="recommendComp">대회</label><select class="select-dark" id="recommendComp"></select>
+          <label for="recPatch">대회 패치</label><select class="select-dark" id="recPatch"></select>
+        </details>
+        <button class="btn primary" id="recommendRefresh" style="width:100%">추천 갱신</button>
+        <p class="source-note">선택한 달의 경기만 집계합니다. 함께 나온 픽은 같은 팀에서 2회 이상 등장한 챔피언입니다. 이미 밴하거나 픽한 챔피언은 제외합니다.<br>Oracle’s Elixir · 6시간마다 확인</p>
+      </div>
       <div class="recommend-list" id="recommendResults"><div class="empty">통계 데이터를 불러오는 중입니다.</div></div>
     </div>
   </section>
@@ -652,6 +680,11 @@ function options(el,values,selected,label){
 function filterMonth(){
  const months=[...new Set(games.map(g=>g[0].slice(0,7)))].reverse();
  if(!months.includes(month))month=months[0];
+ const pos=months.indexOf(month);
+ $('olderMonth').disabled=pos===months.length-1;
+ $('newerMonth').disabled=pos===0;
+ $('olderMonth').onclick=()=>chooseMonth(months[pos+1]);
+ $('newerMonth').onclick=()=>chooseMonth(months[pos-1]);
  const monthly=games.filter(g=>g[0].startsWith(month));
  const leagues=['',...new Set(monthly.map(g=>g[1]))];
  if(!leagues.includes(state.competition))state.competition='';
@@ -668,12 +701,18 @@ function filterMonth(){
   const b=document.createElement('button');b.textContent=v||'전체 대회';b.classList.toggle('active',v===state.competition);
   b.onclick=()=>{state.competition=v;patch='';filterMonth()};return b
  }));
+ $('recScope').textContent=(state.competition||'전체 대회')+' · '+(patch?(patch==='?'?'패치 미기록':'패치 '+patch):'전체 패치')+' · '+sample.games+'경기';
+ $('recommendRefresh').textContent=Number(month.slice(5))+'월 추천 갱신';
  $('monthInfo').textContent=sample.label+' · '+sample.games+'경기'+(sample.games<30?' · 표본 적음':'')+' · 블루 1픽 기록 '+sample.known+'경기 · 최근 수록일 '+games.at(-1)[0];
  $('statsSyncLabel').textContent='최근 경기 '+games.at(-1)[0]+' · 한국 시간';
  renderStats();renderRecommendations();renderDraft();renderComposition()
 }
+function chooseMonth(value){
+ if(!value)return;
+ month=value;patch='';state.competition='';filterMonth()
+}
 for(const prefix of ['stat','rec']){
- $(prefix+'Month').onchange=e=>{month=e.target.value;patch='';state.competition='';filterMonth()};
+ $(prefix+'Month').onchange=e=>chooseMonth(e.target.value);
  $(prefix+'Patch').onchange=e=>{patch=e.target.value;filterMonth()}
 }
 $('recommendComp').onchange=e=>{state.competition=e.target.value;patch='';filterMonth()};
@@ -810,7 +849,7 @@ function renderRecommendations(){
   return {c,lane,m,partners,score}
  }).sort((a,b)=>b.score-a.score||b.lane.first-a.lane.first||b.lane.picks-a.lane.picks).slice(0,8);
  $('recommendResults').innerHTML=ranked.map(({c,lane,m,partners,score},i)=>
- '<div class="recommend-item"><img src="'+img(c.id)+'" alt=""><div><strong>'+(i+1)+'. '+safeText(c.name)+'</strong><p>'+LANE_KO[role]+' '+lane.picks+'회 · 블루 1픽 '+(sample.known?lane.first+'회':'기록 없음')+(lane.picks<5?' · 표본 적음':'')+'<br>전체 라인 픽률 '+pct(m.pickRate)+' · 밴률 '+pct(m.banRate)+' · 승률 '+pct(m.winRate)+(partners.length?'<br>함께 나온 픽　'+partners.map(([id,n])=>safeText(champ(id).name)+' '+n+'회').join(' · '):'')+'</p></div><span class="score-pill">'+score+' P</span></div>').join('')||'<div class="empty">이 기간에 해당 라인에서 픽된 후보가 없습니다.</div>'
+ '<div class="recommend-item"><img src="'+img(c.id)+'" alt=""><div><span class="rec-stamp">'+month.replace('-','년 ')+'월 · '+sample.games+'경기</span><strong>'+(i+1)+'. '+safeText(c.name)+'</strong><p>'+LANE_KO[role]+' '+lane.picks+'회 · 블루 1픽 '+(sample.known?lane.first+'회':'기록 없음')+(lane.picks<5?' · 표본 적음':'')+'<br>전체 라인 픽률 '+pct(m.pickRate)+' · 밴률 '+pct(m.banRate)+' · 승률 '+pct(m.winRate)+(partners.length?'<br>함께 나온 픽　'+partners.map(([id,n])=>safeText(champ(id).name)+' '+n+'회').join(' · '):'')+'</p></div><span class="score-pill">'+score+' P</span></div>').join('')||'<div class="empty">이 기간에 해당 라인에서 픽된 후보가 없습니다.</div>'
 }
 async function refreshProStats(silent=false){
  for(const url of ['https://raw.githubusercontent.com/qweweqesd22/-/main/data/monthly.json','./data/monthly.json']){
