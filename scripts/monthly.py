@@ -9,11 +9,12 @@ def read(url):
 def download(year):
     filename=f'{year}_LoL_esports_match_data_from_OraclesElixir.csv'
     try:
-        base='https://oracleselixir.com/tools/downloads'
+        base='https://master.d36liwrx5rvjnc.amplifyapp.com/tools/downloads'
         html=read(base)
+        print("scripts",re.findall(r'src="([^"]+\\.js)"',html)[:8])
         for src in re.findall(r'src="([^"]+\.js)"',html):
             if not src.startswith(('/static/js/','static/js/')): continue
-            js=read(urljoin('https://oracleselixir.com/',src))
+            js=read(urljoin('https://master.d36liwrx5rvjnc.amplifyapp.com/',src))
             folders=re.findall(r'drive.google.com/drive/(?:u/\d+/)?folders/([\w-]+)',js)
             for folder in set(folders):
                 print('Public data folder',folder)
@@ -21,8 +22,10 @@ def download(year):
                 for hit in re.finditer(re.escape(filename),listing):
                     ids=re.findall(r'(?:data-id="|\[")([\w-]{25,})"',listing[:hit.start()][-2000:])
                     if ids:
+                        print('Found public CSV',filename,ids[-1])
                         url='https://drive.usercontent.google.com/download?export=download&confirm=t&id='+ids[-1]
-                        return urllib.request.urlopen(url,timeout=120)
+                        res=urllib.request.urlopen(url,timeout=120)
+                        if 'html' not in res.headers.get('Content-Type',''): return res
         print('No public file found')
     except Exception as exc: print('Drive unavailable',exc)
     if year==2026:
