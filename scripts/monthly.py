@@ -1,44 +1,39 @@
 """Build compact game records for independent monthly draft samples."""
 import csv, io, json, urllib.request, datetime, collections, pathlib, re
-from urllib.parse import urljoin
+from urllib.parse import urlencode
 from html import unescape
-
-def read(url):
-    return urllib.request.urlopen(url,timeout=45).read().decode()
+from http.cookiejar import CookieJar
 
 def download(year):
     filename=f'{year}_LoL_esports_match_data_from_OraclesElixir.csv'
-    try:
-        base='https://master.d36liwrx5rvjnc.amplifyapp.com/tools/downloads'
-        html=read(base)
-        print("scripts",re.findall(r'src="([^"]+\\.js)"',html)[:8])
-        for src in re.findall(r'src="([^"]+\.js)"',html):
-            if not src.startswith(('/static/js/','static/js/')): continue
-            js=read(urljoin('https://master.d36liwrx5rvjnc.amplifyapp.com/',src))
-            folders=re.findall(r'drive.google.com/drive/(?:u/\d+/)?folders/([\w-]+)',js)
-            for folder in set(folders):
-                print('Public data folder',folder)
-                listing=unescape(read('https://drive.google.com/drive/folders/'+folder)).replace('\\x22','"')
-                for hit in re.finditer(re.escape(filename),listing):
-                    ids=re.findall(r'(?:data-id="|\[")([\w-]{25,})"',listing[:hit.start()][-2000:])
-                    if ids:
-                        print('Found public CSV',filename,ids[-1])
-                        url='https://drive.usercontent.google.com/download?export=download&confirm=t&id='+ids[-1]
-                        res=urllib.request.urlopen(url,timeout=120)
-                        if 'html' not in res.headers.get('Content-Type',''): return res
-        print('No public file found')
-    except Exception as exc: print('Drive unavailable',exc)
-    if year==2026:
-        print('Trying archived OE mirror')
-        return urllib.request.urlopen('https://raw.githubusercontent.com/chrisvu1007/league-of-legends-match-predictor/main/data/'+filename,timeout=100)
-    raise ValueError('Season not yet published')
+    folder='1gLSw0RLjBbtaNy0dgnGQDAZOHIgCe-HH'
+    opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    listing=unescape(opener.open('https://drive.google.com/drive/folders/'+folder,timeout=40).read().decode()).replace('\\x22','"')
+    ids=[]
+    for hit in re.finditer(re.escape(filename),listing):
+        matches=re.findall(r'(?:data-id="|\[")([\w-]{25,})"',listing[:hit.start()][-2000:])
+        if matches and matches[-1] not in ids: ids.append(matches[-1])
+    for file_id in ids:
+        url='https://drive.usercontent.google.com/download?export=download&id='+file_id
+        res=opener.open(url,timeout=120)
+        if 'html' in res.headers.get('Content-Type',''):
+            html=res.read().decode()
+            fields=dict(re.findall(r'name="([\w-]+)" value="([^"]*)"',html))
+            if filename not in html or 'confirm' not in fields:
+                print('No matching CSV in form',file_id,re.findall('<title>(.*?)</title>',html))
+                continue
+            res=opener.open('https://drive.usercontent.google.com/download?'+urlencode(fields),timeout=120)
+        if 'html' not in res.headers.get('Content-Type','') and filename in res.headers.get('Content-Disposition',''):
+            print('Found public CSV',filename,file_id)
+            return res
+    raise ValueError('Season not available')
 
 def collect(year):
     games=collections.defaultdict(dict)
     leagues={'LCK':'LCK','LCKCUP':'LCK','LPL':'LPL','MSI':'MSI','WCS':'Worlds','WORLDS':'Worlds','EWC':'EWC'}
     with download(year) as response:
         reader=csv.DictReader(io.TextIOWrapper(response,encoding='utf-8-sig'))
-        print(reader.fieldnames[:33])
+        if 'gameid' not in reader.fieldnames: raise ValueError('Invalid CSV')
         for row in reader:
             league=leagues.get(re.sub('[^A-Z]','',row['league'].upper()))
             if not league or not row['gameid']: continue
